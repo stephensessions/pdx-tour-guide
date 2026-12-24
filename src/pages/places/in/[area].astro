@@ -1,0 +1,17 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PlaceRows from '../../../components/PlaceRows.astro';
+import { areas } from '../../../data/areas';
+import { allPlaces } from '../../../lib/places';
+export function getStaticPaths() { return areas.map((area) => ({ params: { area: area.slug }, props: { area } })); }
+const { area } = Astro.props;
+const places = (await allPlaces()).filter((p) => p.slug === area.slug);
+if (!places.length) throw new Error(`${area.full} has no places, so its page would be empty.`);
+---
+<Base title={`Places to see: ${area.full} | PDX Tour Guide`} description={`What to see in ${area.full}: ${places.map((p) => p.name).join(', ')}.`}>
+  <p class="crumb"><a href="/places/">Back to the map</a></p>
+  <h1>{area.full}</h1>
+  {area.trip && <p class="lead">{area.trip}</p>}
+  <PlaceRows places={places} />
+  <p><a href={`/neighborhoods/${area.slug}/`}>{area.kind === 'city' ? `Neighborhoods in ${area.full}` : `About ${area.full === 'Wine country' ? 'wine country' : area.full}`}</a></p>
+</Base>

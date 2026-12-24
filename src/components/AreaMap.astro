@@ -1,0 +1,49 @@
+---
+// The map people see first in Portland map, Neighborhood guides and Don't-miss places.
+interface Props {
+  title: string; prompt: string;
+  /** Where an area's button goes. "#" keeps people on the map and zooms in. */
+  to: string;
+  list?: { href: string; label: string };
+  pins?: { name: string; text: string; at: number[]; href: string; kind: string; area: string }[];
+}
+const { title, prompt, to, list, pins = [] } = Astro.props;
+---
+<div class="chooser">
+  <header>
+    <h1>{title}</h1>
+    <p id="prompt">{prompt}</p>
+  </header>
+  <div class="frame">
+    <div id="map" data-to={to} data-pins={JSON.stringify(pins)} data-prompt={prompt}></div>
+    <div class="top">
+      <button id="back" class="chip" type="button" hidden>All areas</button>
+      <button id="wide" class="chip" type="button">See beyond Portland</button>
+      <button id="find" class="chip" type="button" hidden={!pins.length}>Find me</button>
+    </div>
+    <p id="msg" role="status" hidden></p>
+    <aside id="card" hidden></aside>
+  </div>
+  {list && <p class="alt"><a href={list.href}>{list.label}</a></p>}
+</div>
+<script>
+  import { startAreaMap } from '../lib/area-map';
+  startAreaMap();
+</script>
+<style>
+  .chooser { position: fixed; inset: 0 0 calc(var(--bar) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  header { padding: calc(0.75rem + env(safe-area-inset-top)) 1rem 0.625rem; }
+  h1 { font-size: 1.625rem; } header p { color: var(--soft); line-height: 1.35; }
+  .frame { position: relative; flex: 1; min-height: 0; border-top: 1px solid var(--line); }
+  #map { position: absolute; inset: 0; }
+  .top { position: absolute; z-index: 2; left: 0.75rem; right: 3.5rem; top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; pointer-events: none; }
+  .chip { pointer-events: auto; min-height: 2.75rem; padding: 0.25rem 0.875rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--bridge); font-weight: 700; font-size: var(--small); }
+  .chip:hover { border-color: var(--bridge); }
+  #msg { position: absolute; z-index: 2; left: 0.75rem; right: 0.75rem; top: 4rem; background: var(--sign); padding: 0.625rem 0.875rem; border-radius: 4px; font-size: var(--small); }
+  #card { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-width: 42rem; margin: 0 auto; background: var(--card); border-top: 3px solid var(--bridge); padding: 0.75rem 1rem; }
+  #card :global(h2) { font-size: var(--h3); } #card :global(h2:focus) { outline: none; }
+  #card :global(p) { font-size: var(--small); color: var(--soft); }
+  #card :global(a) { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: 1.25rem; font-weight: 700; }
+  .alt { text-align: center; border-top: 1px solid var(--line); background: var(--card); }
+  .alt a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>

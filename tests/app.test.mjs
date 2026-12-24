@@ -222,26 +222,96 @@ await test('trivia: a full round, with right and wrong answers marked', async ()
   await context.close();
 });
 
-await test('map: pins open a card that links to the place', async () => {
-  const { context, page } = await phone({ geolocation: SQUARE, permissions: ['geolocation'] });
-  await page.goto(`${SITE}/map/`); await page.waitForTimeout(1500);
-  await page.getByRole('button', { name: 'Pittock Mansion' }).click();
-  await page.getByRole('link', { name: 'Pittock Mansion' }).waitFor(); await page.waitForTimeout(400);
-  await mapDrawn(page, false);
-  await shot(page, 'map');
-  await page.getByRole('button', { name: 'Find me' }).click();
-  await page.getByRole('img', { name: 'You are here' }).waitFor();
+const AREAS = ['North Portland', 'Northeast Portland', 'Southeast Portland', 'South Portland', 'Southwest Portland', 'Northwest Portland'];
+const REGIONS = ['Vancouver, Washington', 'Columbia River Gorge', 'Mt. Hood', 'Astoria', 'Oregon Coast', 'Wine country', 'Willamette Valley'];
+const overlaps = (page) => page.locator('.area:visible').evaluateAll((els) => {
+  const r = els.map((e) => [e.textContent, e.getBoundingClientRect()]), hits = [];
+  for (let i = 0; i < r.length; i++) {
+    if (r[i][1].left < 0 || r[i][1].right > innerWidth) hits.push(`${r[i][0]} is off the screen`);
+    for (let j = i + 1; j < r.length; j++) { const [a, b] = [r[i][1], r[j][1]]; if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) hits.push(`${r[i][0]} covers ${r[j][0]}`); }
+  }
+  return hits;
+});
+
+await test('all three sections open to the map with six parts, and zoom out to seven areas', async () => {
+  for (const [w, h] of [[390, 844], [360, 640]]) for (const [button, path] of [['Portland map', 'map'], ['Neighborhood guides', 'neighborhoods'], ["Don't-miss places", 'places']]) {
+    const { context, page } = await phone({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+    await page.goto(SITE);
+    await page.getByRole('link', { name: button }).click();
+    await page.waitForURL(`**/${path}/`); await page.waitForTimeout(900);
+    for (const a of AREAS) assert.ok(await page.getByRole('link', { name: a, exact: true }).isVisible(), `${path}: ${a}`);
+    await shot(page, `choose-${path}-${w}`);
+    assert.deepEqual(await overlaps(page), [], `${path} city view at ${w}`);
+    await page.getByRole('button', { name: 'See beyond Portland' }).click(); await page.waitForTimeout(700);
+    for (const a of REGIONS) assert.ok(await page.getByRole('link', { name: a, exact: true }).isVisible(), `${path}: ${a}`);
+    assert.equal(await page.getByRole('link', { name: 'North Portland', exact: true }).isVisible(), false);
+    await shot(page, `wide-${path}-${w}`);
+    assert.deepEqual(await overlaps(page), [], `${path} wide view at ${w}`);
+    await page.getByRole('button', { name: 'Back to Portland' }).click(); await page.waitForTimeout(500);
+    assert.ok(await page.getByRole('link', { name: 'South Portland', exact: true }).isVisible());
+    await context.close();
+  }
+});
+
+await test('tapping the colored shape itself opens that part', async () => {
+  const { context, page } = await phone({ reducedMotion: 'reduce' });
+  await page.goto(`${SITE}/places/`); await page.waitForTimeout(1200);
+  const b = await page.getByRole('link', { name: 'Southeast Portland', exact: true }).boundingBox();
+  await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height + 14);
+  await page.waitForURL('**/places/in/southeast/');
+  await page.getByRole('link', { name: /OMSI/ }).click();
+  await page.getByRole('heading', { name: 'OMSI science museum' }).waitFor();
   await context.close();
 });
 
-await test('places filter hides what does not match', async () => {
+await test('each place and neighborhood is in the right part of town', async () => {
+  const want = {
+    'places/in/north': ['Cathedral Park and the St. Johns Bridge'], 'places/in/northeast': ['The Grotto'], 'places/in/southeast': ['OMSI science museum'], 'places/in/south': ['Portland Aerial Tram'],
+    'places/in/southwest': ['Hoyt Arboretum', 'International Rose Test Garden', 'Oregon Zoo', 'Pioneer Courthouse Square', 'Portland Art Museum', 'Portland Japanese Garden', 'Tom McCall Waterfront Park'],
+    'places/in/northwest': ['Forest Park', 'Lan Su Chinese Garden', 'Pittock Mansion', "Powell's City of Books"],
+  };
+  const hoods = { north: ['Mississippi', 'St. Johns'], northeast: ['Alberta Arts District', 'Northeast Broadway'], southeast: ['Hawthorne'], south: ['South Waterfront'], southwest: ['Downtown', 'Waterfront and Saturday Market'], northwest: ['Forest Park', 'Northwest 23rd', 'Old Town Chinatown', 'Pearl District'] };
   const { context, page } = await phone();
-  await page.goto(`${SITE}/places/`); await shot(page, 'places');
+  for (const [p, names] of Object.entries(want)) { await page.goto(`${SITE}/${p}/`); assert.deepEqual((await page.locator('#places strong').allTextContents()).sort(), names, p); }
+  for (const [p, names] of Object.entries(hoods)) { await page.goto(`${SITE}/neighborhoods/${p}/`); assert.deepEqual((await page.locator('main section h2').allTextContents()).sort(), names, p); }
+  await context.close();
+});
+
+await test('every area has something to show in both sections', async () => {
+  const { context, page } = await phone();
+  for (const slug of ['north', 'northeast', 'southeast', 'south', 'southwest', 'northwest', 'vancouver', 'gorge', 'mt-hood', 'astoria', 'coast', 'wine-country', 'willamette-valley']) {
+    for (const base of ['neighborhoods', 'places/in']) { await page.goto(`${SITE}/${base}/${slug}/`); assert.ok(await page.locator('#places > li').count() > 0, `${base}/${slug}`); }
+  }
+  await page.goto(`${SITE}/neighborhoods/southeast/`); await shot(page, 'area-southeast');
+  await page.goto(`${SITE}/places/in/southwest/`); await shot(page, 'area-southwest');
+  await context.close();
+});
+
+await test('Portland map: pick a part, open a pin, go back, find me', async () => {
+  const { context, page } = await phone({ geolocation: SQUARE, permissions: ['geolocation'], reducedMotion: 'reduce' });
+  await page.goto(`${SITE}/map/`); await page.waitForTimeout(900);
+  await page.getByRole('link', { name: 'Southwest Portland', exact: true }).click(); await page.waitForTimeout(900);
+  await page.getByRole('heading', { name: 'Southwest Portland' }).waitFor();
+  await mapDrawn(page, false);
+  await page.getByRole('button', { name: 'Portland Art Museum' }).click();
+  await page.getByRole('link', { name: 'Portland Art Museum' }).waitFor(); await page.waitForTimeout(300);
+  await shot(page, 'map-southwest');
+  await page.getByRole('button', { name: 'Find me' }).click();
+  await page.getByRole('img', { name: 'You are here' }).waitFor();
+  await page.goBack(); await page.waitForTimeout(600);
+  assert.ok(await page.getByRole('link', { name: 'North Portland', exact: true }).isVisible());
+  assert.ok(page.url().endsWith('/map/'));
+  await context.close();
+});
+
+await test('places list: the filter hides what does not match', async () => {
+  const { context, page } = await phone();
+  await page.goto(`${SITE}/places/`);
+  await page.getByRole('link', { name: 'Show all places as a list' }).click();
   const all = await page.locator('#places > li:visible').count();
   await page.getByLabel('Free').check();
   const free = await page.locator('#places > li:visible').count();
   assert.ok(free > 0 && free < all, `${free} of ${all}`);
-  for (const p of ['places/pittock-mansion', 'neighborhoods', 'airport', 'walks/downtown-waterfront']) { await page.goto(`${SITE}/${p}/`); await page.waitForTimeout(200); await shot(page, p.split('/').at(-1)); }
   await context.close();
 });
 

@@ -1,9 +1,10 @@
 ---
 name: Multnomah Falls
 summary: A 620-foot waterfall in the Columbia River Gorge, east of the city.
-order: 11
+order: 21
 at: [-122.11536, 45.57595]
 area: Columbia River Gorge
+region: gorge
 entry: Free
 setting: Outdoors
 tip: From about late May to early September you need a timed permit to park off I-84 during the day. Check before you drive out.

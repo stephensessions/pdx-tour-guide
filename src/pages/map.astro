@@ -1,58 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import AreaMap from '../components/AreaMap.astro';
+import { allPlaces } from '../lib/places';
+import { areaOf } from '../lib/areas';
 import { walks } from '../data/walks';
-const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
 const pins = [
-  ...walks.map((w) => ({ name: `${w.title} walk`, text: `Starts here. ${w.distance}.`, at: w.stops[0].at, href: `/walks/${w.slug}/`, kind: 'walk' })),
-  ...places.map((p) => ({ name: p.data.name, text: p.data.summary, at: p.data.at, href: `/places/${p.id}/`, kind: 'place' })),
+  ...walks.map((w) => ({ name: `${w.title} walk`, text: `Starts here. ${w.distance}.`, at: w.stops[0].at, href: `/walks/${w.slug}/`, kind: 'walk', area: areaOf(w.title, w.stops[0].at) })),
+  ...(await allPlaces()).map((p) => ({ name: p.name, text: p.summary, at: p.at, href: `/places/${p.id}/`, kind: 'place', area: p.slug })),
 ];
 ---
-<Base title="Map of Portland, Oregon for visitors | PDX Tour Guide" description="A free map of places to see and walks to take in Portland, Oregon. Tap a pin to read more." wide>
-  <h1 class="skip">Portland map</h1>
-  <div id="map" data-pins={JSON.stringify(pins)}></div>
-  <button id="find" class="button plain" type="button">Find me</button>
-  <p id="msg" role="status" hidden></p>
+<Base title="Map of Portland, Oregon for visitors | PDX Tour Guide" description="A map of Portland's six parts, plus Mt. Hood, the Gorge, the coast, wine country and more. Tap an area to see places and walks." wide>
+  <AreaMap title="Portland map" prompt="Tap a part of the city." to="#" pins={pins} />
 </Base>
-<script>
-  import { Popup } from 'maplibre-gl';
-  import { createMap, Marker } from '../lib/map';
-  const box = document.getElementById('map')!;
-  const msg = document.getElementById('msg')!;
-  const say = (t: string) => { msg.textContent = t; msg.hidden = !t; };
-  const map = createMap(box, { center: [-122.688, 45.521], zoom: 12 });
-  map.on('error', (e) => { console.warn('Map:', e.error?.message); say(navigator.onLine ? 'Part of the map did not load.' : 'You need a signal for the full map. Walks you downloaded still work.'); });
-  for (const p of JSON.parse(box.dataset.pins!)) {
-    const el = document.createElement('button');
-    el.type = 'button';
-    el.className = `pin ${p.kind}`;
-    el.setAttribute('aria-label', p.name);
-    const body = document.createElement('div');
-    const link = document.createElement('a');
-    link.href = p.href; link.textContent = p.name; link.style.fontWeight = '800';
-    const text = document.createElement('p');
-    text.textContent = p.text;
-    body.append(link, text);
-    new Marker({ element: el }).setLngLat(p.at).setPopup(new Popup({ offset: 18, closeButton: false }).setDOMContent(body)).addTo(map);
-  }
-  let dot: InstanceType<typeof Marker> | undefined;
-  document.getElementById('find')!.onclick = () => {
-    if (!navigator.geolocation) return say('This browser cannot share your location.');
-    say('Finding you…');
-    navigator.geolocation.getCurrentPosition(({ coords }) => {
-      const at: [number, number] = [coords.longitude, coords.latitude];
-      if (!dot) {
-        const el = document.createElement('div');
-        el.className = 'me'; el.setAttribute('role', 'img'); el.setAttribute('aria-label', 'You are here');
-        dot = new Marker({ element: el }).setLngLat(at).addTo(map);
-      } else dot.setLngLat(at);
-      map.easeTo({ center: at, zoom: 15 });
-      say('');
-    }, () => say('Location is off or unavailable. You can allow it in your browser settings.'), { enableHighAccuracy: true, timeout: 15000 });
-  };
-</script>
-<style>
-  #map { position: fixed; inset: 0 0 calc(var(--bar) + env(safe-area-inset-bottom)); }
-  #find { position: fixed; right: 0.75rem; top: calc(0.75rem + env(safe-area-inset-top)); background: var(--card); min-height: 2.75rem; }
-  #msg { position: fixed; left: 0.75rem; right: 0.75rem; top: 4.25rem; background: var(--sign); padding: 0.625rem 0.875rem; border-radius: 4px; font-size: var(--small); }
-</style>

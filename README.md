@@ -22,10 +22,13 @@ Needs Node 22.12 or newer.
 |---|---|
 | `src/content/places/*.md` | One file for each don't-miss place |
 | `src/data/walks.ts`, `src/data/routes/` | Walks, their stops and route lines |
+| `src/data/areas.ts` | The six parts of Portland and seven areas beyond it |
+| `src/data/portland-parts.json` | The city's own boundaries for the six parts |
 | `src/data/neighborhoods.ts`, `guides.ts`, `trivia.ts` | Neighborhoods; airport, transit and tips; questions |
 | `src/data/events.ts` | The perennial events calendar |
 | `src/lib/offline.ts` | Downloading walks and reading saved maps |
 | `src/lib/map.ts` | Map colors and labels |
+| `src/lib/area-map.ts` | The map that opens Portland map, Neighborhood guides and Don't-miss places |
 | `scripts/` | Builds the service worker, which makes the app open without a signal |
 
 ## Updating events
@@ -36,8 +39,6 @@ Every event in `events.ts` stays in the list from year to year. Set `dates` only
 
 - [ ] Test on a real iPhone and a real Android phone, including airplane mode
 - [ ] Walk the downtown route, correct it, then set `walkedInPerson: true`
-- [ ] Write Hawthorne and Northeast Broadway
-- [ ] Write Portland Art Museum, OMSI, Hoyt Arboretum and the Oregon Zoo
 - [ ] Add the Old Town to Pearl walk and the Washington Park walk
 - [ ] Bring trivia up to 60 questions (20 now)
 - [ ] Photos, through Image-Dropper
@@ -48,4 +49,4 @@ Every event in `events.ts` stays in the list from year to year. Set `dates` only
 
 ## Credits
 
-Map data © OpenStreetMap contributors. Tiles by OpenFreeMap and OpenMapTiles. Typeface: Overpass.
+City boundaries: City of Portland open data. Map data © OpenStreetMap contributors. Tiles by OpenFreeMap and OpenMapTiles. Typeface: Overpass.

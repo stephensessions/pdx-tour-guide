@@ -1,0 +1,7 @@
+---
+import Base from '../../layouts/Base.astro';
+import AreaMap from '../../components/AreaMap.astro';
+---
+<Base title="Portland neighborhood guides for visitors | PDX Tour Guide" description="Pick a part of Portland, Oregon on the map to see what its neighborhoods are like, or zoom out to explore the region." wide>
+  <AreaMap title="Neighborhood guides" prompt="Which part of the city?" to="/neighborhoods/" list={{ href: '/neighborhoods/all/', label: 'Show all neighborhoods as a list' }} />
+</Base>

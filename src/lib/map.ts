@@ -24,7 +24,7 @@ const style: StyleSpecification = {
     { id: 'buildings', type: 'fill', source: 'map', 'source-layer': 'building', minzoom: 14, paint: { 'fill-color': '#dde3e0', 'fill-outline-color': '#cbd3cf' } },
     { id: 'paths', type: 'line', source: 'map', 'source-layer': 'transportation', minzoom: 14, filter: cls('path'), paint: { 'line-color': '#b3a58e', 'line-width': 1.4, 'line-dasharray': [2, 1.5] } },
     { id: 'streets', type: 'line', source: 'map', 'source-layer': 'transportation', minzoom: 12, filter: cls('minor', 'service', 'track'), layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': road(1.5, 20) } },
-    { id: 'main-streets', type: 'line', source: 'map', 'source-layer': 'transportation', filter: cls('primary', 'secondary', 'tertiary', 'trunk'), layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': road(4, 28) } },
+    { id: 'main-streets', type: 'line', source: 'map', 'source-layer': 'transportation', minzoom: 9, filter: cls('primary', 'secondary', 'tertiary', 'trunk'), layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': road(4, 28) } },
     { id: 'freeways', type: 'line', source: 'map', 'source-layer': 'transportation', filter: cls('motorway'), paint: { 'line-color': '#f3dfa9', 'line-width': road(5, 32) } },
     { id: 'rail', type: 'line', source: 'map', 'source-layer': 'transportation', minzoom: 13, filter: cls('rail', 'transit'), paint: { 'line-color': '#8d9a95', 'line-width': 1.2, 'line-dasharray': [4, 2] } },
     ...(['line', 'point'] as const).map((placement) => ({
@@ -38,9 +38,9 @@ const style: StyleSpecification = {
   ],
 };
 
-export function createMap(container: HTMLElement, options: { center: [number, number]; zoom: number }) {
+export function createMap(container: HTMLElement, options: { center: [number, number]; zoom: number; minZoom?: number }) {
   const map = new MapLibre({
-    container, style, ...options, minZoom: 9, maxZoom: 19, attributionControl: false,
+    container, style, minZoom: 9, ...options, maxZoom: 19, attributionControl: false,
     pitchWithRotate: false, dragRotate: false, touchPitch: false,
   });
   map.touchZoomRotate.disableRotation();
@@ -50,4 +50,4 @@ export function createMap(container: HTMLElement, options: { center: [number, nu
   }));
   return map;
 }
-export { Marker, LngLatBounds } from 'maplibre-gl';
+export { Marker, LngLatBounds, NavigationControl, Popup } from 'maplibre-gl';

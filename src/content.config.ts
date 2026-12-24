@@ -14,7 +14,8 @@ const places = defineCollection({
     order: z.number(),
     at: z.tuple([z.number(), z.number()]), // longitude, latitude
     area: z.string(),
-    entry: z.enum(['Free', 'Ticket needed', 'Free to browse']),
+    region: z.string().optional(), // only for places outside Portland; a slug from src/data/areas.ts
+    entry: z.enum(['Free', 'Ticket needed', 'Free to browse', 'Varies']),
     setting: z.enum(['Outdoors', 'Indoors', 'Both']),
     tip: z.string().optional(),
     official: z.object({ label: z.string(), url: z.url() }),

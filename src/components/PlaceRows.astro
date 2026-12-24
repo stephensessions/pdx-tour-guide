@@ -1,0 +1,11 @@
+---
+import type { allPlaces } from '../lib/places';
+interface Props { places: Awaited<ReturnType<typeof allPlaces>> }
+---
+<ul class="list" id="places">
+  {Astro.props.places.map((p) => (
+    <li data-free={p.entry.startsWith('Free') ? '' : undefined} data-indoors={p.setting !== 'Outdoors' ? '' : undefined}>
+      <a class="row" href={`/places/${p.id}/`}><strong>{p.name}</strong>{p.summary}<br /><span class="quiet">{p.area}. {p.entry === 'Varies' ? 'Cost varies' : p.entry}.</span></a>
+    </li>
+  ))}
+</ul>

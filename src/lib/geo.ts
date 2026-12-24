@@ -10,3 +10,14 @@ export function friendly(m: number): string {
   if (feet < 1000) return `${Math.max(10, Math.round(feet / 10) * 10)} feet`;
   return `${(m / 1609.34).toFixed(1)} miles`;
 }
+
+/** Is a point inside a closed ring? */
+export function inside([x, y]: LngLat, ring: LngLat[]): boolean {
+  let hit = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+  }
+  return hit;
+}

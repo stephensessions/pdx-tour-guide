@@ -8,7 +8,7 @@ const { data: p } = place;
 const { Content } = await render(place);
 const [lon, lat] = p.at;
 ---
-<Base title={`${p.name}, Portland | PDX Tour Guide`} description={p.summary}>
+<Base title={`${p.name} | PDX Tour Guide`} description={p.summary}>
   <h1>{p.name}</h1>
   <p class="lead">{p.summary}</p>
   <dl class="facts"><dt>Area</dt><dd>{p.area}</dd><dt>Entry</dt><dd>{p.entry}</dd><dt>Setting</dt><dd>{p.setting === 'Both' ? 'Indoors and outdoors' : p.setting}</dd></dl>
