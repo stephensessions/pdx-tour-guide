@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import AddToPhone from '../components/AddToPhone.astro';
 import { walks } from '../data/walks';
 const blocks = [
   { href: '/map/', label: 'Portland map', icon: 'map', c: 'water' },
@@ -40,8 +41,9 @@ const h = Math.ceil((y1 - y0) * k + 16);
       </a>
       {blocks.map((b) => <a class:list={['block', b.c]} href={b.href}><Icon name={b.icon} /><span>{b.label}</span></a>)}
     </nav>
-    <footer><a href="/saved/">Saved walks</a><a href="/about/">About and privacy</a></footer>
+    <footer><a href="/saved/">Saved walks</a><button id="add-link" type="button" hidden>Add to phone</button><a href="/about/">About and privacy</a></footer>
   </div>
+  <AddToPhone />
 </Base>
 <style>
   /* Portland is built from small blocks. So is this screen: nine of them, with streets between. */
@@ -69,5 +71,6 @@ const h = Math.ceil((y1 - y0) * k + 16);
     .block > :global(svg:first-child) { width: 1.5rem; height: 1.5rem; } .bridge { font-size: 1.3125rem; }
   }
   footer { display: flex; justify-content: space-between; padding: 0.25rem; }
-  footer a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--small); color: var(--bridge); }
+  footer button { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.15em; }
+  footer a, footer button { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--small); color: var(--bridge); }
 </style>

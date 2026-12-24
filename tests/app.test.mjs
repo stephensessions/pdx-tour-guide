@@ -48,9 +48,10 @@ process.on('exit', stop);
 for (let i = 0; ; i++) { try { if ((await fetch(SITE)).ok) break; } catch {} if (i > 60) throw new Error('server did not start'); await new Promise((r) => setTimeout(r, 500)); }
 const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
 const problems = [];
-async function phone(options = {}) {
+async function phone({ firstVisit = false, ...options } = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, ...options });
   await fakeMap(context);
+  if (!firstVisit) await context.addInitScript(() => localStorage.setItem('pdx-add-to-phone', 'seen'));
   const page = await context.newPage();
   page.on('pageerror', (e) => problems.push(`${page.url()}: ${e.message}`));
   page.on('console', (m) => { if (m.type() === 'error' && !airplane) problems.push(`${page.url()}: ${m.text()}`); });
@@ -113,6 +114,46 @@ await test('Home shows all nine buttons without scrolling', async () => {
     assert.equal(boxes.length, 9);
     assert.ok(Math.max(...boxes.map((b) => b.bottom)) <= h, `cut off at ${w}x${h}: ${Math.max(...boxes.map((b) => b.bottom))}`);
     assert.ok(boxes.every((b) => !b.cut), `label does not fit at ${w}x${h}`);
+  }
+});
+
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Mobile/15E148 Safari/604.1';
+const ANDROID = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Mobile Safari/537.36';
+await test('add to home screen: iPhone gets steps, once, and the link brings them back', async () => {
+  const { context, page } = await phone({ firstVisit: true, userAgent: IPHONE, viewport: { width: 320, height: 568 } });
+  await page.goto(SITE);
+  const box = page.locator('#add-box');
+  await box.waitFor(); await shot(page, 'add-iphone-320');
+  assert.match(await box.innerText(), /Share[\s\S]*Add to Home Screen/); assert.equal(await page.locator('#add-now').isVisible(), false);
+  assert.ok(await box.evaluate((e) => e.scrollHeight <= e.clientHeight + 1 && e.getBoundingClientRect().top >= 0), 'pop-up does not fit a small phone');
+  await page.evaluate(axe);
+  assert.deepEqual((await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] }))).violations.map((v) => v.id), []);
+  await page.locator('#add-close').tap(); await box.waitFor({ state: 'hidden' });
+  await page.reload(); await page.waitForTimeout(300); assert.equal(await box.isVisible(), false, 'pop-up came back');
+  await page.locator('#add-link').tap(); await box.waitFor();
+  await page.touchscreen.tap(160, 20); await box.waitFor({ state: 'hidden' });
+  await context.close();
+});
+
+await test('add to home screen: Android gets one tap when the browser allows it, steps when not', async () => {
+  const { context, page } = await phone({ firstVisit: true, userAgent: ANDROID });
+  await page.goto(SITE);
+  const box = page.locator('#add-box'); await box.waitFor();
+  assert.match(await box.innerText(), /browser's menu/);
+  const offer = () => page.evaluate(() => { const e = new Event('beforeinstallprompt', { cancelable: true }); e.prompt = async () => { window.asked = (window.asked ?? 0) + 1; }; e.userChoice = Promise.resolve({ outcome: 'accepted' }); dispatchEvent(e); });
+  await offer(); await shot(page, 'add-android');
+  assert.doesNotMatch(await box.innerText(), /browser's menu/);
+  await page.locator('#add-now').tap(); await box.waitFor({ state: 'hidden' });
+  assert.equal(await page.evaluate(() => window.asked), 1); assert.equal(await page.locator('#add-link').isVisible(), false);
+  await context.close();
+});
+
+await test('add to home screen: never on a computer, inside another app, or once added', async () => {
+  for (const o of [{ isMobile: false, hasTouch: false }, { userAgent: `${IPHONE} Instagram 400.0` }, { userAgent: IPHONE, added: true }]) {
+    const { added, ...options } = o; const { context, page } = await phone({ firstVisit: true, ...options });
+    if (added) await context.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
+    await page.goto(SITE); await page.waitForTimeout(300);
+    assert.equal(await page.locator('#add-box').isVisible(), false, JSON.stringify(o)); await context.close();
   }
 });
 

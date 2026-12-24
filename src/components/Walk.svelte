@@ -153,7 +153,7 @@
     <button class="button plain" onclick={saveWalk} disabled={save === 'checking'}>Download this walk</button>
   {/if}
   {#if save === 'failed'}<p class="saved" role="alert">The download did not finish. Check your connection and free space, then try again.</p>{/if}
-  {#if save === 'yes'}<p class="quiet">On an iPhone, add this app to your home screen. Safari can clear downloads after a week without a visit.</p>{/if}
+  {#if save === 'yes'}<p class="quiet">On an iPhone, add this guide to your home screen, then open it there and download the walk again. Safari can clear downloads after a week without a visit.</p>{/if}
 </div>
 
 {#if walking}

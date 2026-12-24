@@ -1,0 +1,42 @@
+---
+// Shown once, when Home first opens on a phone. The "Add to phone" link on Home opens it again.
+---
+<dialog id="add-box" aria-labelledby="add-title">
+  <div class="inside">
+    <div class="top">
+      <img src="/icon-192.png" alt="" width="56" height="56" />
+      <h2 id="add-title">Add this guide to your home screen</h2>
+    </div>
+    <p>Open it with one tap, like any other app. It's free, with no sign-up.</p>
+    <ol data-for="apple" hidden>
+      <li>Tap <strong>Share</strong> <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M8 10H5v11h14V10h-3" /></svg>. If you don't see it, tap the menu button next to the web address first.</li>
+      <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+      <li>Tap <strong>Add</strong>.</li>
+    </ol>
+    <ol data-for="android" hidden>
+      <li>Open your browser's menu, often three dots.</li>
+      <li>Tap <strong>Add to Home screen</strong> or <strong>Install</strong>.</li>
+    </ol>
+    <p data-for="inside-app" hidden>First open this page in Safari or Chrome. The app you are in now can't add it.</p>
+    <div class="buttons">
+      <button class="button" id="add-now" type="button" hidden>Add to home screen</button>
+      <button class="button plain" id="add-close" type="button">Close</button>
+    </div>
+  </div>
+</dialog>
+<script>
+  import { startAddToPhone } from '../lib/add-to-phone';
+  startAddToPhone();
+</script>
+<style>
+  dialog { width: min(100% - 1.5rem, 26rem); max-width: none; max-height: calc(100dvh - 1.5rem); overflow: auto; margin: auto auto calc(0.75rem + env(safe-area-inset-bottom)); padding: 0; border: 0; border-radius: 4px; background: var(--card); color: var(--ink); }
+  dialog::backdrop { background: rgb(19 35 30 / 0.6); }
+  .inside { padding: 1.25rem; display: grid; gap: 1rem; }
+  .top { display: flex; align-items: center; gap: 0.875rem; }
+  .top img { flex: none; border-radius: 12px; }
+  h2 { font-size: var(--h3); }
+  ol { padding-left: 1.35rem; display: grid; gap: 0.5rem; }
+  li::marker { font-weight: 800; color: var(--bridge); }
+  li svg { display: inline; vertical-align: -0.2em; color: var(--river); }
+  .buttons { display: grid; gap: 0.5rem; }
+</style>

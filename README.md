@@ -28,6 +28,7 @@ Needs Node 22.12 or newer.
 | `src/data/events.ts` | The perennial events calendar |
 | `src/lib/offline.ts` | Downloading walks and reading saved maps |
 | `src/lib/map.ts` | Map colors and labels |
+| `src/lib/add-to-phone.ts` | The "Add to your home screen" pop-up on Home |
 | `src/lib/area-map.ts` | The map that opens Portland map, Neighborhood guides and Don't-miss places |
 | `scripts/` | Builds the service worker, which makes the app open without a signal |
 
