@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import { events } from '../data/events';
+const shown = events.filter((e) => e.dates).sort((a, b) => a.dates!.start.localeCompare(b.dates!.start));
+const updated = events.map((e) => e.checked).sort().at(-1)!;
+const day = (d: string, year = false) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: year ? 'numeric' : undefined, timeZone: 'UTC' }).replace(/ (\d+)/, '\u00a0$1');
+---
+<Base title="Events in Portland, Oregon this week | PDX Tour Guide" description="Festivals, parades and markets in Portland, Oregon over the next seven days, plus what is coming up. Every date is confirmed with the organizer.">
+  <h1>Events happening this week</h1>
+  <div id="week">
+    <ul class="list"></ul>
+    <p id="none">Nothing on our own list in the next seven days. <a href="https://www.travelportland.com/events/">Travel Portland's calendar</a> has more, including concerts and shows.</p>
+  </div>
+  <h2 id="later-title">Coming up</h2>
+  <ul class="list" id="later">
+    {shown.map((e) => (
+      <li data-start={e.dates!.start} data-end={e.dates!.end}>
+        <a class="row" href={e.url}><strong>{e.name}</strong>
+          {day(e.dates!.start, true)}{e.dates!.end !== e.dates!.start && ` to ${day(e.dates!.end)}`}{e.dates!.note && `, ${e.dates!.note}`}<br />
+          {e.about} <span class="quiet">{e.where}.{e.free && ' Free.'}</span></a>
+      </li>
+    ))}
+  </ul>
+  <p class="quiet">List last checked {day(updated, true)}. Plans change, so look at the event's own page before you go.</p>
+</Base>
+<script>
+  // Sort events by today's date in Portland, wherever the visitor is.
+  const iso = (d: Date) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(d);
+  const today = iso(new Date());
+  const [y, m, d] = today.split('-').map(Number);
+  const weekEnd = new Date(Date.UTC(y, m - 1, d + 6)).toISOString().slice(0, 10);
+  const week = document.querySelector('#week ul')!;
+  const later = document.getElementById('later')!;
+  for (const li of [...later.children] as HTMLElement[]) {
+    if (li.dataset.end! < today) li.remove();
+    else if (li.dataset.start! <= weekEnd) week.append(li);
+  }
+  (week as HTMLElement).hidden = !week.children.length;
+  document.getElementById('none')!.hidden = !!week.children.length;
+  document.getElementById('later-title')!.hidden = later.hidden = !later.children.length;
+</script>

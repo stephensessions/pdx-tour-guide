@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+interface Props { title: string; description: string; bar?: boolean; wide?: boolean }
+const { title, description, bar = true, wide = false } = Astro.props;
+const path = Astro.url.pathname;
+const tabs = [
+  { href: '/', label: 'Home', icon: 'home' },
+  { href: '/map/', label: 'Map', icon: 'map' },
+  { href: '/saved/', label: 'Saved', icon: 'saved' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#17483a" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main" class:list={[!wide && 'page stack']}><slot /></main>
+    {bar && (
+      <nav class="bar" aria-label="Main">
+        {tabs.map((t) => (
+          <a href={t.href} aria-current={path === t.href ? 'page' : undefined}><Icon name={t.icon} size={24} />{t.label}</a>
+        ))}
+      </nav>
+    )}
+    <script>
+      if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('/sw.js');
+    </script>
+  </body>
+</html>

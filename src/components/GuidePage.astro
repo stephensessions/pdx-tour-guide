@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Sources from './Sources.astro';
+import type { Guide } from '../data/guides';
+interface Props { guide: Guide; description: string }
+const { guide, description } = Astro.props;
+---
+<Base title={`${guide.title} | PDX Tour Guide`} description={description}>
+  <h1>{guide.title}</h1>
+  <p class="lead">{guide.intro}</p>
+  <slot />
+  {guide.sections.map((s) => (
+    <section class="stack">
+      <h2>{s.heading}</h2>
+      {s.text.map((t) => <p>{t}</p>)}
+      {s.link && <p><a href={s.link.url}>{s.link.label}</a></p>}
+    </section>
+  ))}
+  <Sources sources={guide.sources} checked={guide.checked} />
+</Base>
+<style>section { margin-top: var(--s3); }</style>

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Saved walks | PDX Tour Guide" description="Walks you have downloaded to this phone, ready to use without a signal.">
+  <h1>Saved</h1>
+  <p id="empty" hidden>No downloads yet. Open a walk and tap "Download this walk" to use it without a signal. <a href="/walks/">See the walks</a>.</p>
+  <ul class="list" id="saved" hidden></ul>
+  <p id="gone" class="tip" hidden></p>
+</Base>
+<script>
+  import { isWalkSaved, removeWalk, savedWalks } from '../lib/offline';
+  const list = document.getElementById('saved')!;
+  const empty = document.getElementById('empty')!;
+  const gone = document.getElementById('gone')!;
+  async function draw() {
+    list.replaceChildren();
+    const lost: string[] = [];
+    for (const w of savedWalks()) {
+      if (!(await isWalkSaved(w.slug))) { lost.push(w.title); await removeWalk(w.slug); continue; }
+      const li = document.createElement('li');
+      const a = Object.assign(document.createElement('a'), { className: 'row', href: `/walks/${w.slug}/` });
+      a.append(Object.assign(document.createElement('strong'), { textContent: w.title }), 'Ready without a signal');
+      const b = Object.assign(document.createElement('button'), { className: 'button plain', type: 'button', textContent: 'Remove download' });
+      b.setAttribute('aria-label', `Remove download: ${w.title}`);
+      b.style.marginBottom = '1rem';
+      b.onclick = async () => { await removeWalk(w.slug); await draw(); };
+      li.append(a, b);
+      list.append(li);
+    }
+    list.hidden = !list.children.length;
+    empty.hidden = !!list.children.length;
+    gone.hidden = !lost.length;
+    if (lost.length) gone.textContent = `Your phone cleared this download to save space: ${lost.join(', ')}. Download it again while you have a signal.`;
+  }
+  draw();
+</script>

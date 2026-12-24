@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const places = (await getCollection('places')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Don't-miss places in Portland, Oregon | PDX Tour Guide" description="Gardens, viewpoints, a giant bookstore and a waterfall: places to see in and around Portland, Oregon, and the stories behind them.">
+  <h1>Don't-miss places</h1>
+  <p class="lead">Start with these if you are here for a few days.</p>
+  <fieldset>
+    <legend>Show</legend>
+    <label><input type="radio" name="show" value="all" checked /> All</label>
+    <label><input type="radio" name="show" value="free" /> Free</label>
+    <label><input type="radio" name="show" value="indoors" /> Out of the rain</label>
+  </fieldset>
+  <ul class="list" id="places">
+    {places.map(({ id, data: p }) => (
+      <li data-free={p.entry !== 'Ticket needed' ? '' : undefined} data-indoors={p.setting !== 'Outdoors' ? '' : undefined}>
+        <a class="row" href={`/places/${id}/`}><strong>{p.name}</strong>{p.summary}<br /><span class="quiet">{p.area}. {p.entry}.</span></a>
+      </li>
+    ))}
+  </ul>
+</Base>
+<script>
+  const items = document.querySelectorAll<HTMLElement>('#places > li');
+  document.querySelectorAll<HTMLInputElement>('input[name=show]').forEach((r) => {
+    const apply = () => { if (r.checked) items.forEach((li) => (li.hidden = r.value !== 'all' && !(r.value in li.dataset))); };
+    r.addEventListener('change', apply); apply();
+  });
+</script>
+<style>
+  fieldset { border: 0; padding: 0; margin-inline: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; } legend { float: left; font-weight: 700; margin-right: 1rem; padding: 0; }
+  label { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; } input { width: 1.25rem; height: 1.25rem; accent-color: var(--bridge); margin: 0; }
+</style>

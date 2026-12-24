@@ -1,0 +1,65 @@
+@font-face {
+  font-family: 'Overpass'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2') format('woff2-variations');
+}
+/* Colors come from the city: the St. Johns Bridge, brick, the river, park grass, and wet pavement. */
+:root {
+  --paper: #eef2f0; --card: #fbfdfc; --ink: #13231e; --soft: #4a5a54; --line: #c6d0cb;
+  --bridge: #17483a; --brick: #a33e2b; --river: #1d5472; --park: #cfe0c8; --water: #bcd8e5; --sign: #f4bd3a;
+  --s1: 0.5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem;
+  --small: 0.9375rem; --body: 1.0625rem; --h3: 1.25rem; --h2: 1.5rem; --h1: 2.125rem;
+  --bar: 3.75rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--body)/1.55 'Overpass', 'Trebuchet MS', sans-serif; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+h1, h2, h3 { line-height: 1.15; font-weight: 800; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: var(--h1); } h2 { font-size: var(--h2); } h3 { font-size: var(--h3); }
+p { text-wrap: pretty; }
+a { color: var(--river); text-underline-offset: 0.15em; }
+img, svg { display: block; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--river); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--ink); color: #fff; padding: var(--s1) var(--s2); z-index: 9; }
+.skip:focus { left: 0; }
+.page { max-width: 42rem; margin: 0 auto; padding: var(--s3) var(--s2) calc(var(--bar) + var(--s4) + env(safe-area-inset-bottom)); }
+.stack > * + * { margin-top: var(--s2); }
+.stack > * + h2 { margin-top: var(--s4); }
+.lead { font-size: var(--h3); line-height: 1.4; color: var(--soft); }
+.quiet { color: var(--soft); font-size: var(--small); }
+
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0.5rem 1.25rem; border: 2px solid var(--bridge); border-radius: 4px; background: var(--bridge); color: #fff; font-weight: 700; text-decoration: none; text-align: center; }
+.button:hover { background: #0f3429; }
+.button:active { transform: translateY(1px); }
+.button.plain { background: transparent; color: var(--bridge); }
+.button.plain:hover { background: #dbe6e0; }
+.button:disabled { opacity: 0.55; cursor: default; }
+
+.list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.list > li { border-bottom: 1px solid var(--line); }
+.row { display: block; padding: 1rem 0; color: inherit; text-decoration: none; }
+.row strong { display: block; font-size: var(--h3); line-height: 1.25; color: var(--bridge); }
+.row:hover strong { text-decoration: underline; }
+
+.facts { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 1rem; margin: 0; padding: var(--s2) 0; border-block: 1px solid var(--line); }
+.facts dt { font-weight: 700; } .facts dd { margin: 0; }
+.stack > .facts { margin-top: var(--s2); }
+.tip { background: var(--sign); padding: 0.875rem 1rem; border-radius: 4px; }
+.sources { font-size: var(--small); color: var(--soft); border-top: 1px solid var(--line); padding-top: var(--s2); overflow-wrap: anywhere; }
+.sources ul { padding-left: 1.1rem; }
+
+.bar { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; min-height: var(--bar); font-size: var(--small); font-weight: 600; color: var(--soft); text-decoration: none; }
+.bar a[aria-current] { color: var(--bridge); box-shadow: inset 0 3px 0 var(--bridge); }
+.bar a:focus-visible { outline-offset: -3px; }
+
+.pin { width: 2rem; height: 2rem; display: grid; place-items: center; padding: 0.1rem 0 0; border: 2px solid #fff; border-radius: 50%; background: var(--bridge); color: #fff; font: 800 1rem/1 'Overpass', sans-serif; box-shadow: 0 1px 3px rgb(19 35 30 / 0.5); }
+.pin.walk { background: var(--brick); }
+.pin.now { background: var(--sign); color: var(--ink); width: 2.5rem; height: 2.5rem; }
+.me { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #1766d1; border: 3px solid #fff; box-shadow: 0 0 0 2px #1766d1; }
+.maplibregl-ctrl-attrib { font-size: 0.6875rem; }
+.maplibregl-popup-content { border-radius: 4px; font: 400 var(--small)/1.4 'Overpass', sans-serif; padding: 0.875rem 1rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

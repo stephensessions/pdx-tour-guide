@@ -1,0 +1,261 @@
+// End-to-end checks on a phone-sized screen. Run `npm run build` first, then `npm test`.
+// The map server is replaced with a small made-up map, so this needs no internet.
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { mkdir, readFile, readdir } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { gzipSync } from 'node:zlib';
+import { chromium } from 'playwright-core';
+import geojsonvt from 'geojson-vt';
+import { fromGeojsonVt } from '@maplibre/vt-pbf';
+
+const PORT = 8799, SITE = `http://localhost:${PORT}`;
+const require = createRequire(import.meta.url);
+const axe = await readFile(require.resolve('axe-core/axe.min.js'), 'utf8');
+await mkdir('tests/shots', { recursive: true });
+
+// --- a made-up map ---
+const f = (type, coordinates, properties) => ({ type: 'Feature', geometry: { type, coordinates }, properties });
+const streets = [];
+for (let i = 0; i < 40; i++) streets.push(f('LineString', [[-122.69 + i * 0.001, 45.505], [-122.682 + i * 0.001, 45.535]], { class: i % 5 ? 'minor' : 'primary' }), f('LineString', [[-122.70, 45.507 + i * 0.0007], [-122.66, 45.5 + i * 0.0007]], { class: 'minor' }));
+const layers = {
+  water: [f('Polygon', [[[-122.6722, 45.50], [-122.668, 45.535], [-122.663, 45.535], [-122.667, 45.50], [-122.6722, 45.50]]], { class: 'river' })],
+  park: [f('Polygon', [[[-122.6735, 45.512], [-122.6697, 45.525], [-122.6693, 45.525], [-122.6728, 45.512], [-122.6735, 45.512]]], { class: 'park' })],
+  transportation: streets,
+};
+const index = Object.fromEntries(Object.entries(layers).map(([k, features]) => [k, new geojsonvt({ type: 'FeatureCollection', features }, { maxZoom: 14, extent: 4096 })]));
+const tile = (z, x, y) => {
+  const got = Object.fromEntries(Object.entries(index).map(([k, i]) => [k, i.getTile(z, x, y)]).filter(([, t]) => t));
+  return Buffer.from(fromGeojsonVt(got, { version: 2, extent: 4096 }));
+};
+let mapRequests = 0, airplane = false;
+async function fakeMap(context) {
+  await context.route('https://tiles.openfreemap.org/**', (route) => {
+    if (airplane) return route.abort('internetdisconnected');
+    mapRequests++;
+    const headers = { 'access-control-allow-origin': '*' };
+    const p = new URL(route.request().url()).pathname;
+    if (p === '/planet') return route.fulfill({ headers, json: { tiles: ['https://tiles.openfreemap.org/planet/test/{z}/{x}/{y}.pbf'] } });
+    const m = p.match(/\/(\d+)\/(\d+)\/(\d+)\.pbf$/);
+    return route.fulfill({ headers, contentType: 'application/x-protobuf', body: m ? tile(+m[1], +m[2], +m[3]) : Buffer.alloc(0) });
+  });
+}
+
+// --- helpers ---
+const server = spawn('npx', ['wrangler', 'dev', '--port', `${PORT}`, '--log-level', 'error'], { stdio: 'inherit', detached: true, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' } });
+const stop = () => { try { process.kill(-server.pid); } catch {} };
+process.on('exit', stop);
+for (let i = 0; ; i++) { try { if ((await fetch(SITE)).ok) break; } catch {} if (i > 60) throw new Error('server did not start'); await new Promise((r) => setTimeout(r, 500)); }
+const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
+const problems = [];
+async function phone(options = {}) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, ...options });
+  await fakeMap(context);
+  const page = await context.newPage();
+  page.on('pageerror', (e) => problems.push(`${page.url()}: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error' && !airplane) problems.push(`${page.url()}: ${m.text()}`); });
+  return { context, page };
+}
+let passed = 0;
+const test = async (name, run) => { try { await run(); passed++; console.log(`ok    ${name}`); } catch (e) { console.log(`FAIL  ${name}\n      ${e.message.split('\n').slice(0, 6).join('\n      ')}`); process.exitCode = 1; } };
+const shot = (page, name) => page.screenshot({ path: `tests/shots/${name}.png` });
+// Looks at the real pixels: white streets must be there, and the brick red route on a walk.
+async function mapDrawn(page, route = true) {
+  const png = (await page.locator('.maplibregl-canvas').screenshot()).toString('base64');
+  const seen = await page.evaluate(async (src) => {
+    const bytes = Uint8Array.from(atob(src), (c) => c.charCodeAt(0));
+    const img = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
+    const c = new OffscreenCanvas(img.width, img.height), x = c.getContext('2d'); x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, img.width, img.height).data, near = (i, r, g, b) => Math.abs(d[i] - r) + Math.abs(d[i + 1] - g) + Math.abs(d[i + 2] - b) < 12;
+    let streets = 0, line = 0; for (let i = 0; i < d.length; i += 4) { if (near(i, 255, 255, 255)) streets++; if (near(i, 163, 62, 43)) line++; }
+    return { streets, line };
+  }, png);
+  assert.ok(seen.streets > 2000, `streets are missing from the map: ${JSON.stringify(seen)}`);
+  if (route) assert.ok(seen.line > 1500, `route is missing from the map: ${JSON.stringify(seen)}`);
+  assert.equal(await page.locator('.note').count(), 0, 'map reported a problem');
+}
+const SQUARE = { latitude: 45.51899, longitude: -122.67933, accuracy: 8 };
+const FOUNTAIN = { latitude: 45.51532, longitude: -122.67309, accuracy: 8 };
+
+const pages = (await readdir('dist', { recursive: true })).filter((p) => p.endsWith('index.html')).map((p) => `/${p.replace(/index\.html$/, '')}`);
+
+await test('every page: one h1, no sideways scroll at 320px, no accessibility failures', async () => {
+  const { context, page } = await phone({ viewport: { width: 320, height: 640 } });
+  const bad = [];
+  for (const p of pages) {
+    await page.goto(SITE + p); await page.waitForTimeout(150);
+    if (await page.locator('h1').count() !== 1) bad.push(`${p}: h1 count`);
+    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) bad.push(`${p}: scrolls sideways`);
+    await page.evaluate(axe);
+    const r = await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] }));
+    for (const v of r.violations) bad.push(`${p}: ${v.id} ${v.nodes.slice(0, 2).map((n) => n.target).join(' | ')}`);
+  }
+  await context.close();
+  assert.deepEqual(bad, []);
+});
+
+await test('every inside link leads somewhere', async () => {
+  const seen = new Set();
+  for (const p of pages) for (const [, href] of (await readFile(`dist${p}index.html`, 'utf8')).matchAll(/href="(\/[^"#]*)"/g)) seen.add(href);
+  for (const [, href] of (await readFile('src/data/trivia.ts', 'utf8')).matchAll(/place\('([^']+)'/g)) seen.add(`/places/${href}/`);
+  const dead = [];
+  for (const h of seen) if ((await fetch(SITE + h)).status !== 200) dead.push(h);
+  assert.deepEqual(dead, []);
+});
+
+await test('Home shows all nine buttons without scrolling', async () => {
+  for (const [w, h] of [[390, 844], [375, 667], [360, 640]]) {
+    const { context, page } = await phone({ viewport: { width: w, height: h } });
+    await page.goto(SITE);
+    const boxes = await page.locator('.block').evaluateAll((els) => els.map((e) => ({ bottom: e.getBoundingClientRect().bottom, cut: e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 1 })));
+    await shot(page, `home-${w}`);
+    await context.close();
+    assert.equal(boxes.length, 9);
+    assert.ok(Math.max(...boxes.map((b) => b.bottom)) <= h, `cut off at ${w}x${h}: ${Math.max(...boxes.map((b) => b.bottom))}`);
+    assert.ok(boxes.every((b) => !b.cut), `label does not fit at ${w}x${h}`);
+  }
+});
+
+await test('guest: Home to walking in three taps, then follows the walk to the end', async () => {
+  const { context, page } = await phone({ geolocation: SQUARE, permissions: ['geolocation'] });
+  await page.goto(SITE);
+  await page.getByRole('link', { name: 'Walking tours' }).click();
+  await page.getByRole('link', { name: /Downtown and the waterfront/ }).click();
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  await page.getByText("You're here").waitFor();
+  await page.locator('.maplibregl-canvas').waitFor(); await page.waitForTimeout(1500);
+  await mapDrawn(page);
+  await shot(page, 'walk-1');
+  await page.getByRole('button', { name: 'Next stop' }).click();
+  await page.getByText(/Stop 2 of 6. .* away/).waitFor();
+  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Next stop' }).click();
+  await context.setGeolocation(FOUNTAIN);
+  await page.getByText(/Stop 4 of 6. You're here/).waitFor(); await page.waitForTimeout(800);
+  await shot(page, 'walk-4');
+  await page.getByRole('button', { name: 'Bigger map' }).click(); await page.waitForTimeout(500);
+  await shot(page, 'walk-4-map');
+  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Next stop' }).click();
+  await page.getByText("That's the end of the walk").waitFor();
+  await page.getByRole('button', { name: 'Finish walk' }).click();
+  await page.getByRole('button', { name: 'Start walk' }).waitFor();
+  assert.equal(await page.getByRole('dialog').count(), 0);
+  assert.equal(await page.getByText(/sign in/i).count(), 0);
+  await context.close();
+});
+
+await test('phone back button leaves the walk and keeps the place', async () => {
+  const { context, page } = await phone({ geolocation: SQUARE, permissions: ['geolocation'] });
+  await page.goto(`${SITE}/walks/downtown-waterfront/`);
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  await page.getByRole('button', { name: 'Next stop' }).click();
+  await page.goBack();
+  await page.getByRole('button', { name: 'Continue at stop 2' }).waitFor();
+  await context.close();
+});
+
+await test('location refused: the walk still works', async () => {
+  const { context, page } = await phone({ permissions: [] });
+  await page.addInitScript(() => { navigator.geolocation.watchPosition = (_, no) => { setTimeout(() => no({ code: 1, PERMISSION_DENIED: 1 }), 50); return 1; }; });
+  await page.goto(`${SITE}/walks/downtown-waterfront/`);
+  await page.getByRole('button', { name: 'Start walk' }).click();
+  await page.getByText('Location is off').waitFor();
+  await page.getByRole('button', { name: 'Next stop' }).click();
+  await page.getByRole('dialog').getByRole('heading', { name: 'Portlandia' }).waitFor();
+  await context.close();
+});
+
+await test('airplane mode: a downloaded walk opens with its map', async () => {
+  const { context, page } = await phone({ geolocation: SQUARE, permissions: ['geolocation'] });
+  await page.goto(`${SITE}/walks/downtown-waterfront/`);
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await page.getByRole('button', { name: 'Download this walk' }).click();
+  await page.getByText('Downloaded. This walk works without a signal.').waitFor({ timeout: 30000 });
+  const size = await page.evaluate(async () => { const c = await caches.open('pdx-walk-downtown-waterfront'); return (await c.keys()).length; });
+  await page.close();
+  airplane = true; mapRequests = 0; await context.setOffline(true);
+  const p2 = await context.newPage();
+  await p2.goto(SITE); await p2.getByRole('link', { name: 'Saved walks' }).click();
+  await p2.getByRole('link', { name: /Ready without a signal/ }).click();
+  await p2.getByRole('button', { name: 'Start walk' }).click();
+  await p2.getByText("You're here").waitFor(); await p2.waitForTimeout(2000);
+  await mapDrawn(p2);
+  await shot(p2, 'walk-offline');
+  assert.equal(await p2.locator('.note').count(), 0, 'map reported a problem offline');
+  assert.equal(mapRequests, 0);
+  await p2.goto(`${SITE}/tips/`); await p2.getByRole('heading', { name: 'No signal' }).waitFor();
+  await context.setOffline(false); airplane = false;
+  console.log(`      ${size} files saved`);
+  await context.close();
+});
+
+await test('a cleared download is explained, not broken', async () => {
+  const { context, page } = await phone();
+  await page.goto(`${SITE}/saved/`);
+  await page.evaluate(() => localStorage.setItem('pdx-saved-walks', JSON.stringify([{ slug: 'downtown-waterfront', title: 'Downtown and the waterfront' }])));
+  await page.reload();
+  await page.getByText('Your phone cleared this download').waitFor();
+  await context.close();
+});
+
+await test('events: this week, coming up and past are sorted by Portland time', async () => {
+  for (const [now, week, later] of [['2026-12-24T01:00:00Z', 1, 4], ['2027-02-02T18:00:00Z', 1, 3], ['2027-06-07T05:00:00Z', 1, 0], ['2027-07-01T18:00:00Z', 0, 0]]) {
+    const { context, page } = await phone();
+    await page.clock.setFixedTime(new Date(now));
+    await page.goto(`${SITE}/events/`);
+    assert.deepEqual([await page.locator('#week li').count(), await page.locator('#later li').count()], [week, later], now);
+    assert.equal(await page.getByText('Blues').count(), 0);
+    if (now.startsWith('2026')) await shot(page, 'events');
+    await context.close();
+  }
+});
+
+await test('trivia: a full round, with right and wrong answers marked', async () => {
+  const { context, page } = await phone();
+  await page.goto(`${SITE}/trivia/`);
+  for (let i = 0; i < 10; i++) {
+    await page.locator('.options button').first().click();
+    await page.getByText('Correct answer').waitFor();
+    if (i === 0) await shot(page, 'trivia');
+    await page.getByRole('button', { name: /Next question|See your score/ }).click();
+  }
+  await page.getByText(/You got \d+ out of 10/).waitFor();
+  await context.close();
+});
+
+await test('map: pins open a card that links to the place', async () => {
+  const { context, page } = await phone({ geolocation: SQUARE, permissions: ['geolocation'] });
+  await page.goto(`${SITE}/map/`); await page.waitForTimeout(1500);
+  await page.getByRole('button', { name: 'Pittock Mansion' }).click();
+  await page.getByRole('link', { name: 'Pittock Mansion' }).waitFor(); await page.waitForTimeout(400);
+  await mapDrawn(page, false);
+  await shot(page, 'map');
+  await page.getByRole('button', { name: 'Find me' }).click();
+  await page.getByRole('img', { name: 'You are here' }).waitFor();
+  await context.close();
+});
+
+await test('places filter hides what does not match', async () => {
+  const { context, page } = await phone();
+  await page.goto(`${SITE}/places/`); await shot(page, 'places');
+  const all = await page.locator('#places > li:visible').count();
+  await page.getByLabel('Free').check();
+  const free = await page.locator('#places > li:visible').count();
+  assert.ok(free > 0 && free < all, `${free} of ${all}`);
+  for (const p of ['places/pittock-mansion', 'neighborhoods', 'airport', 'walks/downtown-waterfront']) { await page.goto(`${SITE}/${p}/`); await page.waitForTimeout(200); await shot(page, p.split('/').at(-1)); }
+  await context.close();
+});
+
+await test('light enough for a phone connection', async () => {
+  const { context, page } = await phone();
+  let bytes = 0;
+  page.on('response', async (r) => { try { bytes += gzipSync(await r.body()).length; } catch {} });
+  await page.goto(SITE); await page.waitForTimeout(500);
+  console.log(`      Home: ${Math.round(bytes / 1024)} KB including background saving`);
+  assert.ok(bytes < 300 * 1024);
+  await context.close();
+});
+
+await test('no errors in the browser console', async () => assert.deepEqual([...new Set(problems)], []));
+
+console.log(`${passed} passed`);
+await browser.close(); stop(); process.exit();

@@ -1,0 +1,53 @@
+import { addProtocol, AttributionControl, Map as MapLibre, setWorkerUrl, type StyleSpecification } from 'maplibre-gl';
+import 'maplibre-gl/dist/maplibre-gl.css';
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
+import { loadMapFile, TILE_MAX_ZOOM } from './offline';
+
+setWorkerUrl(workerUrl);
+addProtocol('pdx', async ({ url }, abort) => ({ data: await loadMapFile(url, abort.signal) }));
+
+const name = ['coalesce', ['get', 'name_en'], ['get', 'name']] as any;
+const road = (z13: number, z19: number) => ['interpolate', ['exponential', 1.5], ['zoom'], 11, z13 / 3, 13, z13, 19, z19] as any;
+const cls = (...c: string[]) => ['match', ['get', 'class'], c, true, false] as any;
+const halo = { 'text-halo-color': '#f7f9f8', 'text-halo-width': 1.6 };
+
+const style: StyleSpecification = {
+  version: 8,
+  glyphs: 'pdx://font/{fontstack}/{range}',
+  sources: { map: { type: 'vector', tiles: ['pdx://tile/{z}/{x}/{y}'], minzoom: 0, maxzoom: TILE_MAX_ZOOM } },
+  layers: [
+    { id: 'land', type: 'background', paint: { 'background-color': '#eef2f0' } },
+    { id: 'woods', type: 'fill', source: 'map', 'source-layer': 'landcover', filter: cls('wood', 'grass'), paint: { 'fill-color': '#cfe0c8' } },
+    { id: 'parks', type: 'fill', source: 'map', 'source-layer': 'park', paint: { 'fill-color': '#cfe0c8', 'fill-opacity': 0.7 } },
+    { id: 'water', type: 'fill', source: 'map', 'source-layer': 'water', filter: ['!=', ['get', 'brunnel'], 'tunnel'], paint: { 'fill-color': '#a9cbdc' } },
+    { id: 'streams', type: 'line', source: 'map', 'source-layer': 'waterway', paint: { 'line-color': '#a9cbdc', 'line-width': 1.2 } },
+    { id: 'buildings', type: 'fill', source: 'map', 'source-layer': 'building', minzoom: 14, paint: { 'fill-color': '#dde3e0', 'fill-outline-color': '#cbd3cf' } },
+    { id: 'paths', type: 'line', source: 'map', 'source-layer': 'transportation', minzoom: 14, filter: cls('path'), paint: { 'line-color': '#b3a58e', 'line-width': 1.4, 'line-dasharray': [2, 1.5] } },
+    { id: 'streets', type: 'line', source: 'map', 'source-layer': 'transportation', minzoom: 12, filter: cls('minor', 'service', 'track'), layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': road(1.5, 20) } },
+    { id: 'main-streets', type: 'line', source: 'map', 'source-layer': 'transportation', filter: cls('primary', 'secondary', 'tertiary', 'trunk'), layout: { 'line-cap': 'round' }, paint: { 'line-color': '#ffffff', 'line-width': road(4, 28) } },
+    { id: 'freeways', type: 'line', source: 'map', 'source-layer': 'transportation', filter: cls('motorway'), paint: { 'line-color': '#f3dfa9', 'line-width': road(5, 32) } },
+    { id: 'rail', type: 'line', source: 'map', 'source-layer': 'transportation', minzoom: 13, filter: cls('rail', 'transit'), paint: { 'line-color': '#8d9a95', 'line-width': 1.2, 'line-dasharray': [4, 2] } },
+    ...(['line', 'point'] as const).map((placement) => ({
+      id: `river-names-${placement}`, type: 'symbol' as const, source: 'map', 'source-layer': 'water_name',
+      filter: ['match', ['geometry-type'], placement === 'line' ? ['LineString', 'MultiLineString'] : ['Point', 'MultiPoint'], true, false] as any,
+      layout: { 'symbol-placement': placement, 'text-field': name, 'text-font': ['Noto Sans Italic'], 'text-size': 14, 'text-letter-spacing': 0.1 },
+      paint: { 'text-color': '#2b5f7a', 'text-halo-color': '#cfe3ec', 'text-halo-width': 1.2 },
+    })),
+    { id: 'street-names', type: 'symbol', source: 'map', 'source-layer': 'transportation_name', minzoom: 14, layout: { 'symbol-placement': 'line', 'text-field': name, 'text-font': ['Noto Sans Regular'], 'text-size': ['interpolate', ['linear'], ['zoom'], 14, 11, 18, 15] }, paint: { 'text-color': '#3c4a45', ...halo } },
+    { id: 'place-names', type: 'symbol', source: 'map', 'source-layer': 'place', maxzoom: 15, filter: cls('city', 'town', 'suburb', 'neighbourhood', 'quarter'), layout: { 'text-field': name, 'text-font': ['Noto Sans Bold'], 'text-size': 13, 'text-max-width': 8 }, paint: { 'text-color': '#17483a', ...halo } },
+  ],
+};
+
+export function createMap(container: HTMLElement, options: { center: [number, number]; zoom: number }) {
+  const map = new MapLibre({
+    container, style, ...options, minZoom: 9, maxZoom: 19, attributionControl: false,
+    pitchWithRotate: false, dragRotate: false, touchPitch: false,
+  });
+  map.touchZoomRotate.disableRotation();
+  map.addControl(new AttributionControl({
+    compact: false,
+    customAttribution: '<a href="https://openfreemap.org">OpenFreeMap</a> © <a href="https://www.openmaptiles.org/">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+  }));
+  return map;
+}
+export { Marker, LngLatBounds } from 'maplibre-gl';

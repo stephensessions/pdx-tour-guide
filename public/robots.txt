@@ -1,0 +1,4 @@
+# Not launched yet. Remove this block, the X-Robots-Tag line in _headers
+# and the robots tag in src/layouts/Base.astro at launch.
+User-agent: *
+Disallow: /

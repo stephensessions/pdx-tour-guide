@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import { walks } from '../../data/walks';
+export function getStaticPaths() { return walks.map((walk) => ({ params: { slug: walk.slug }, props: { walk } })); }
+const { walk } = Astro.props;
+const sources = [...new Set(walk.stops.flatMap((s) => s.sources))];
+---
+<Base title={`${walk.title} walk | PDX Tour Guide`} description={`A free ${walk.distance} self-guided walk in Portland with ${walk.stops.length} stops: ${walk.summary}`}>
+  <h1>{walk.title}</h1>
+  <p class="lead">{walk.summary}</p>
+  <div id="walk-app" data-slug={walk.slug}><button class="button start" disabled>Start walk</button></div>
+  <dl class="facts">
+    <dt>Distance</dt><dd>{walk.distance}</dd>
+    <dt>Time</dt><dd>{walk.time}</dd>
+    <dt>Ground</dt><dd>{walk.ground}</dd>
+    <dt>Start</dt><dd>{walk.start}</dd>
+    <dt>End</dt><dd>{walk.end}</dd>
+  </dl>
+  {!walk.walkedInPerson && <p class="tip"><strong>Test route.</strong> Nobody has walked this route to check it yet. Follow the signs and crossings you see on the street. We have not checked it for stairs or steep ramps.</p>}
+  <h2>Stops</h2>
+  <ol class="stops">
+    {walk.stops.map((s) => <li><h3>{s.name}</h3>{s.story.map((t) => <p>{t}</p>)}</li>)}
+  </ol>
+  <Sources sources={sources} checked={walk.checked} />
+</Base>
+<script>
+  import { mount } from 'svelte';
+  import Walk from '../../components/Walk.svelte';
+  import { walks } from '../../data/walks';
+  const el = document.getElementById('walk-app')!;
+  const walk = walks.find((w) => w.slug === el.dataset.slug)!;
+  el.replaceChildren();
+  mount(Walk, { target: el, props: { walk } });
+</script>
+<style>
+  .stops { padding-left: 1.5rem; } .stops li { padding-left: 0.25rem; margin-top: var(--s3); } .stops li::marker { font-weight: 800; color: var(--brick); }
+  .stops p { margin-top: 0.5rem; } .start { width: 100%; }
+</style>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Portland, Oregon trivia | PDX Tour Guide" description="Ten quick questions about Portland, Oregon, with the story behind every answer.">
+  <h1>Fun Portland trivia</h1>
+  <div id="trivia"><p>Loading questions…</p></div>
+</Base>
+<script>
+  import { mount } from 'svelte';
+  import Trivia from '../components/Trivia.svelte';
+  const el = document.getElementById('trivia')!;
+  el.replaceChildren();
+  mount(Trivia, { target: el });
+</script>

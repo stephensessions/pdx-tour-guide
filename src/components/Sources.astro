@@ -1,0 +1,10 @@
+---
+interface Props { sources: string[]; checked: string }
+const { sources, checked } = Astro.props;
+const date = new Date(`${checked}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const short = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+---
+<div class="sources">
+  <p>Facts checked {date}, using:</p>
+  <ul>{sources.map((s) => <li><a href={s}>{short(s)}</a></li>)}</ul>
+</div>

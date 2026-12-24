@@ -1,0 +1,40 @@
+{
+  "name": "pdx-tour-guide",
+  "version": "0.1.0",
+  "description": "Free, mobile-first guide to Portland, Oregon",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "wrangler dev",
+    "test": "node tests/app.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stephensessions/pdx-tour-guide.git"
+  },
+  "bugs": {
+    "url": "https://github.com/stephensessions/pdx-tour-guide/issues"
+  },
+  "homepage": "https://github.com/stephensessions/pdx-tour-guide#readme",
+  "dependencies": {
+    "@astrojs/svelte": "^9.1.7",
+    "@fontsource-variable/overpass": "^5.3.1",
+    "astro": "^7.5.3",
+    "maplibre-gl": "^6.23.1",
+    "svelte": "^5.63.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@maplibre/vt-pbf": "^4.3.5",
+    "axe-core": "^4.14.1",
+    "geojson-vt": "^5.0.4",
+    "playwright-core": "^1.66.1",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.177.0"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  }
+}

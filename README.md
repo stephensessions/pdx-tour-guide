@@ -1,0 +1,51 @@
+# pdx-tour-guide
+
+A free, mobile-first web app for people visiting Portland, Oregon: self-guided walks, a map, places to see, neighborhoods, airport and transit help, tips, events and trivia. The name is tentative.
+
+**Status:** in development, not launched. Hidden from search engines.
+
+## Run it
+
+Needs Node 22.12 or newer.
+
+| Command | What it does |
+|---|---|
+| `npm install` | Installs everything |
+| `npm run dev` | Runs the app while you edit (offline mode is off here) |
+| `npm run build` | Checks the code and content, then builds into `dist/` |
+| `npm run preview` | Serves `dist/` the way Cloudflare will |
+| `npm test` | Tests the built app on phone-sized screens. Needs Google Chrome (set `CHROME` to its path) |
+
+## Where things are
+
+| Path | Holds |
+|---|---|
+| `src/content/places/*.md` | One file for each don't-miss place |
+| `src/data/walks.ts`, `src/data/routes/` | Walks, their stops and route lines |
+| `src/data/neighborhoods.ts`, `guides.ts`, `trivia.ts` | Neighborhoods; airport, transit and tips; questions |
+| `src/data/events.ts` | The perennial events calendar |
+| `src/lib/offline.ts` | Downloading walks and reading saved maps |
+| `src/lib/map.ts` | Map colors and labels |
+| `scripts/` | Builds the service worker, which makes the app open without a signal |
+
+## Updating events
+
+Every event in `events.ts` stays in the list from year to year. Set `dates` only after the organizer confirms this year's dates on its own site, and update `checked`. An event with `dates: null` is a reminder for us and never shows in the app.
+
+## Before launch
+
+- [ ] Test on a real iPhone and a real Android phone, including airplane mode
+- [ ] Walk the downtown route, correct it, then set `walkedInPerson: true`
+- [ ] Write Hawthorne and Northeast Broadway
+- [ ] Write Portland Art Museum, OMSI, Hoyt Arboretum and the Oregon Zoo
+- [ ] Add the Old Town to Pearl walk and the Washington Park walk
+- [ ] Bring trivia up to 60 questions (20 now)
+- [ ] Photos, through Image-Dropper
+- [ ] Accounts, favorites and the email list. Downloads are open to everyone until then
+- [ ] Automatic event sources
+- [ ] Donation link
+- [ ] Remove `noindex` in `public/_headers`, `public/robots.txt` and `src/layouts/Base.astro`
+
+## Credits
+
+Map data © OpenStreetMap contributors. Tiles by OpenFreeMap and OpenMapTiles. Typeface: Overpass.

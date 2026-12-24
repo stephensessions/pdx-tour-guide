@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { walks } from '../data/walks';
+const blocks = [
+  { href: '/map/', label: 'Portland map', icon: 'map', c: 'water' },
+  { href: '/neighborhoods/', label: 'Neighborhood guides', icon: 'hood', c: 'brick' },
+  { href: '/places/', label: "Don't-miss places", icon: 'star', c: 'sign' },
+  { href: '/airport/', label: 'PDX Airport Guide', icon: 'plane', c: 'river' },
+  { href: '/tips/', label: 'Portland tips and tricks', icon: 'tip', c: 'park' },
+  { href: '/events/', label: 'Events happening this week', icon: 'events', c: 'card' },
+  { href: '/trivia/', label: 'Fun Portland trivia', icon: 'trivia', c: 'brick' },
+  { href: '/transit/', label: 'Transit info', icon: 'transit', c: 'water' },
+];
+// The line on the big block is the real shape of the first walk, turned on its side to fit.
+const { route, stops } = walks[0];
+const flat = ([lon, lat]: number[]) => [(lat - 45.5153) * 1.43, (lon + 122.6794)];
+const pts = route.map(flat);
+const [x0, x1] = [Math.min(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[0]))];
+const [y0, y1] = [Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[1]))];
+const k = 184 / (x1 - x0);
+const at = (p: number[]) => [8 + (p[0] - x0) * k, 8 + (p[1] - y0) * k];
+const line = pts.map((p) => at(p).map((n) => n.toFixed(1)).join(',')).join(' ');
+const dots = stops.map((s) => at(flat(s.at)));
+const h = Math.ceil((y1 - y0) * k + 16);
+---
+<Base title="PDX Tour Guide: free walks and places in Portland, Oregon" description="A free guide for visitors to Portland, Oregon: self-guided walks, a map, places to see, transit help, tips and trivia. No sign-up needed." bar={false} wide>
+  <div class="home">
+    <header>
+      <h1>PDX Tour Guide</h1>
+      <p>Free walks, places and stories in Portland, Oregon</p>
+    </header>
+    <nav class="blocks" aria-label="Guide sections">
+      <a class="block bridge" href="/walks/">
+        <Icon name="walk" size={34} /><span>Walking tours</span>
+        <svg class="route" viewBox={`0 0 200 ${h}`} preserveAspectRatio="xMaxYMid meet" aria-hidden="true">
+          <polyline points={line} fill="none" stroke="#f4bd3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+          {dots.map(([x, y]) => <circle cx={x} cy={y} r="4.500" fill="#17483a" stroke="#f4bd3a" stroke-width="2.500" />)}
+        </svg>
+      </a>
+      {blocks.map((b) => <a class:list={['block', b.c]} href={b.href}><Icon name={b.icon} /><span>{b.label}</span></a>)}
+    </nav>
+    <footer><a href="/saved/">Saved walks</a><a href="/about/">About and privacy</a></footer>
+  </div>
+</Base>
+<style>
+  /* Portland is built from small blocks. So is this screen: nine of them, with streets between. */
+  .home { min-height: 100dvh; max-width: 42rem; margin: 0 auto; display: flex; flex-direction: column; padding: calc(1rem + env(safe-area-inset-top)) 0.75rem calc(0.5rem + env(safe-area-inset-bottom)); }
+  header { padding: 0 0.25rem 0.875rem; }
+  h1 { font-size: 1.875rem; font-weight: 900; color: var(--bridge); }
+  header p { color: var(--soft); font-size: var(--small); line-height: 1.35; margin-top: 0.15rem; }
+  .blocks { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.25fr repeat(4, 1fr); gap: 0.5rem; }
+  .block { position: relative; overflow: hidden; min-height: 5.25rem; padding: 0.7rem 0.8rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.35rem; border-radius: 3px; text-decoration: none; font-weight: 700; font-size: 1.0625rem; line-height: 1.2; }
+  .block span { position: relative; text-wrap: balance; }
+  .block:active { transform: scale(0.98); }
+  .block:hover span { text-decoration: underline; text-underline-offset: 0.15em; }
+  .bridge { grid-column: 1 / -1; background: var(--bridge); color: #fff; font-size: 1.5rem; font-weight: 800; }
+  .route { position: absolute; right: 0.75rem; top: 50%; width: 56%; height: 84%; transform: translateY(-50%); }
+  .brick { background: var(--brick); color: #fff; }
+  .river { background: var(--river); color: #fff; }
+  .sign { background: var(--sign); color: var(--ink); }
+  .park { background: var(--park); color: var(--ink); }
+  .water { background: var(--water); color: var(--ink); }
+  .card { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); }
+  @media (max-height: 740px), (max-width: 374px) {
+    h1 { font-size: 1.5rem; } header { padding-bottom: 0.5rem; } header p { font-size: 0.875rem; }
+    .home { padding-top: calc(0.625rem + env(safe-area-inset-top)); padding-bottom: env(safe-area-inset-bottom); }
+    .blocks { gap: 0.4rem; } .block { min-height: 4.75rem; padding: 0.45rem 0.6rem; font-size: 1rem; line-height: 1.15; gap: 0.2rem; }
+    .block > :global(svg:first-child) { width: 1.5rem; height: 1.5rem; } .bridge { font-size: 1.3125rem; }
+  }
+  footer { display: flex; justify-content: space-between; padding: 0.25rem; }
+  footer a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: var(--small); color: var(--bridge); }
+</style>

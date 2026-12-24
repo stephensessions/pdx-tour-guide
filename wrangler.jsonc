@@ -1,0 +1,7 @@
+{
+  // Static files only. No Worker code runs yet, so there is nothing to pay for.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pdx-tour-guide",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

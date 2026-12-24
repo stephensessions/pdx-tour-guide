@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sources from '../../components/Sources.astro';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() { return (await getCollection('places')).map((place) => ({ params: { slug: place.id }, props: { place } })); }
+const { place } = Astro.props;
+const { data: p } = place;
+const { Content } = await render(place);
+const [lon, lat] = p.at;
+---
+<Base title={`${p.name}, Portland | PDX Tour Guide`} description={p.summary}>
+  <h1>{p.name}</h1>
+  <p class="lead">{p.summary}</p>
+  <dl class="facts"><dt>Area</dt><dd>{p.area}</dd><dt>Entry</dt><dd>{p.entry}</dd><dt>Setting</dt><dd>{p.setting === 'Both' ? 'Indoors and outdoors' : p.setting}</dd></dl>
+  <Content />
+  {p.tip && <p class="tip"><strong>Tip:</strong> {p.tip}</p>}
+  <p>For today's hours and prices, see <a href={p.official.url}>{p.official.label}</a>.</p>
+  <p><a class="button" href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`}>Get directions</a></p>
+  <Sources sources={p.sources} checked={p.checked} />
+</Base>

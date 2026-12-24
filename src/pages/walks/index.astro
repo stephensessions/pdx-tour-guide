@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import { walks } from '../../data/walks';
+---
+<Base title="Walking tours in Portland, Oregon | PDX Tour Guide" description="Free self-guided walks in Portland, Oregon, with a map, your live location and a story at every stop.">
+  <h1>Walking tours</h1>
+  <p class="lead">Pick a walk and go at your own pace. Each stop has a story.</p>
+  <ul class="list">
+    {walks.map((w) => (
+      <li><a class="row" href={`/walks/${w.slug}/`}><strong>{w.title}</strong>{w.summary}<br /><span class="quiet">{w.distance}, {w.stops.length} stops. {w.time}.</span></a></li>
+    ))}
+  </ul>
+</Base>
