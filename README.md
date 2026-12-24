@@ -24,6 +24,7 @@ Needs Node 22.12 or newer.
 | `src/data/walks.ts`, `src/data/routes/` | Walks, their stops and route lines |
 | `src/data/areas.ts` | The six parts of Portland and seven areas beyond it |
 | `src/data/portland-parts.json` | The city's own boundaries for the six parts |
+| `src/data/landmark-lines.json` | The two rivers and three freeways, for zoomed-out maps |
 | `src/data/neighborhoods.ts`, `guides.ts`, `trivia.ts` | Neighborhoods; airport, transit and tips; questions |
 | `src/data/events.ts` | The perennial events calendar |
 | `src/lib/offline.ts` | Downloading walks and reading saved maps |

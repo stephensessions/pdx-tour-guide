@@ -81,8 +81,8 @@ export function startAreaMap() {
     const data = { type: 'FeatureCollection', features: parts.features } as unknown as Parameters<GeoJSONSource['setData']>[0];
     map.addSource('parts', { type: 'geojson', data });
     const color = ['match', ['get', 'slug'], ...areas.filter((a) => a.color).flatMap((a) => [a.slug, a.color!]), '#cccccc'] as any;
-    map.addLayer({ id: 'parts', type: 'fill', source: 'parts', paint: { 'fill-color': color, 'fill-opacity': 0.6 } }, 'big-rivers');
-    map.addLayer({ id: 'parts-edge', type: 'line', source: 'parts', paint: { 'line-color': '#17483a', 'line-width': 1.5 } }, 'big-rivers');
+    map.addLayer({ id: 'parts', type: 'fill', source: 'parts', paint: { 'fill-color': color, 'fill-opacity': 0.6 } }, 'far-rivers');
+    map.addLayer({ id: 'parts-edge', type: 'line', source: 'parts', paint: { 'line-color': '#17483a', 'line-width': 1.5 } }, 'far-rivers');
     // Tapping anywhere in a part works too, not only its button.
     map.on('click', 'parts', (e) => {
       const slug = e.features?.[0]?.properties.slug;

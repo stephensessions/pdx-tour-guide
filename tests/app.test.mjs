@@ -318,6 +318,8 @@ await test('both rivers and the three freeways show on every map, close and far'
   for (const p of ['map', 'neighborhoods', 'places']) {
     await page.goto(`${SITE}/${p}/`); await page.waitForTimeout(1500); await mapDrawn(page, false);
     if (p === 'map') await shot(page, 'rivers-city');
+    await page.locator('#wide').click(); await page.waitForTimeout(900);
+    if (p === 'map') await shot(page, 'rivers-far');
   }
   await context.close();
 });
