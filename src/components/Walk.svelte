@@ -50,8 +50,13 @@
 
   async function keepScreenOn() { try { lock = await navigator.wakeLock?.request('screen'); } catch { /* the phone may refuse on low battery */ } }
 
+  // While the walk fills the screen, keep the page behind it out of reach of the Tab key and screen readers.
+  const behind = (away: boolean) => document.querySelectorAll<HTMLElement>('.skip, .bar, #main > :not(#walk-app), #walk-app > .actions').forEach((el) => (el.inert = away));
+  const escape = (e: KeyboardEvent) => { if (e.key === 'Escape' && walking) history.back(); };
+
   async function start() {
     walking = true;
+    behind(true);
     history.pushState({ walking: true }, '');
     document.documentElement.style.overflow = 'hidden';
     keepScreenOn();
@@ -63,6 +68,7 @@
       if (!mapBox) return;
       map = lib.createMap(mapBox, { center: stop.at, zoom: 15 });
       map.on('error', (e) => { console.warn('Map:', e.error?.message); mapProblem = true; });
+      map.on('idle', () => { if (mapProblem && navigator.onLine && map?.areTilesLoaded()) mapProblem = false; });
       map.on('dragstart', () => (follow = false));
       map.on('load', () => {
         map!.addSource('route', { type: 'geojson', data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: walk.route } } });
@@ -86,6 +92,7 @@
   function close() {
     if (!walking) return;
     walking = false;
+    behind(false);
     if (watch !== undefined) navigator.geolocation.clearWatch(watch);
     watch = undefined; me = null; location = 'idle'; dot = undefined; pins = [];
     lock?.release().catch(() => {}); lock = undefined;
@@ -156,6 +163,7 @@
   {#if save === 'yes'}<p class="quiet">On an iPhone, add this guide to your home screen, then open it there and download the walk again. Safari can clear downloads after a week without a visit.</p>{/if}
 </div>
 
+<svelte:window onkeydown={escape} />
 {#if walking}
   <div class="player" role="dialog" aria-modal="true" aria-label={`${walk.title} walk`}>
     <div class="map">

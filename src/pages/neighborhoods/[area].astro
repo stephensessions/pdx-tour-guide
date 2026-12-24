@@ -13,7 +13,7 @@ const items = neighborhoods.filter((n) => areaOf(n.name, n.at) === area.slug);
 const places = (await allPlaces()).filter((p) => p.slug === area.slug);
 ---
 <Base title={`${area.full} guide for visitors | PDX Tour Guide`} description={`${area.text[0]}`}>
-  <p class="crumb"><a href="/neighborhoods/">Back to the map</a></p>
+  <p class="crumb"><a href={`/neighborhoods/#${area.slug}`}>Back to the map</a></p>
   <h1>{area.full}</h1>
   {area.text.map((t) => <p>{t}</p>)}
   {area.trip && <p class="tip">{area.trip}</p>}

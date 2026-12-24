@@ -14,7 +14,6 @@ export function startAreaMap() {
   const box = document.getElementById('map')!;
   const get = (id: string) => document.getElementById(id)!;
   const [back, wide, find, msg, card, prompt] = ['back', 'wide', 'find', 'msg', 'card', 'prompt'].map(get);
-  const to = box.dataset.to!;
   const section = box.dataset.section!;
   const pins: Pin[] = JSON.parse(box.dataset.pins!);
   const href = (a: Area) => `${location.pathname}#${a.slug}`;
@@ -26,17 +25,17 @@ export function startAreaMap() {
   try { map = createMap(box, { center: [-122.665, 45.545], zoom: 9.4, minZoom: 5.5 }); } catch (e) {
     // Some phones turn off the graphics maps need, such as iPhones in Lockdown Mode. Plain buttons still get people in.
     console.warn('Map:', (e as Error).message);
-    const list = Object.assign(document.createElement('nav'), { className: 'no-map' });
-    list.setAttribute('aria-label', 'Areas');
-    const note = Object.assign(document.createElement('p'), { textContent: "This browser can't show the map. Pick an area instead." });
-    list.append(note, ...areas.map((a) => Object.assign(document.createElement('a'), { className: `area ${a.kind}`, href: `${to}${a.slug}/`, textContent: a.full })));
-    box.replaceChildren(list);
-    for (const el of [back, wide, find]) el.hidden = true;
+    get('no-map-note').textContent = "This browser can't show the map. Pick an area instead.";
     return;
   }
+  find.hidden = false;
+  get('no-map').remove(); // the plain list was there while the map loaded
   map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
+  let trouble = false;
+  map.on('idle', () => { if (trouble && map.areTilesLoaded() && navigator.onLine) { trouble = false; say(''); } });
   map.on('error', (e) => {
     console.warn('Map:', e.error?.message);
+    trouble = true;
     say(navigator.onLine ? 'Part of the map did not load. The buttons still work.' : 'No signal, so the map may be blank. The buttons still work.');
   });
   const show = (b: Bounds, animate = true) => map.fitBounds(corners(b), { padding: { top: 64, bottom: card.hidden ? 34 : card.offsetHeight + 34, left: 14, right: 14 }, animate: animate && !calm });
@@ -50,7 +49,7 @@ export function startAreaMap() {
     el.setAttribute('aria-label', label);
     return new Marker({ element: el, anchor: anchor ?? 'center' }).setLngLat(at).addTo(map);
   };
-  const buttons = areas.map((a) => ({ kind: a.kind, at: a.label, el: link(a.name, a.full, href(a), a.label, a.anchor, a.kind).getElement() }));
+  const buttons = areas.map((a) => ({ kind: a.kind, el: link(a.name, a.full, href(a), a.label, a.anchor, a.kind).getElement() }));
   // Each region's button is edged in the color of its circles.
   areas.forEach((a, i) => { if (a.pin) buttons[i].el.style.borderColor = a.pin; });
   const portland = link('Portland', 'Portland: show its six parts', location.pathname, [-122.68, 45.53], 'top', 'city').getElement();
@@ -67,17 +66,19 @@ export function startAreaMap() {
     const a = Object.assign(document.createElement('a'), { href: p.href, textContent: p.name });
     a.style.fontWeight = '800';
     body.append(a, Object.assign(document.createElement('p'), { textContent: p.text }));
-    new Marker({ element: el }).setLngLat(p.at as [number, number]).setPopup(new Popup({ offset: 12, closeButton: false }).setDOMContent(body)).addTo(map);
-    return el;
+    if (p.also) body.append(Object.assign(document.createElement('a'), { href: p.also.href, textContent: p.also.text }));
+    const marker = new Marker({ element: el }).setLngLat(p.at as [number, number]).setPopup(new Popup({ offset: 12, closeButton: false }).setDOMContent(body)).addTo(map);
+    return { el, close: () => { if (marker.getPopup()?.isOpen()) marker.togglePopup(); } };
   });
 
   function draw() {
     const near = map.getZoom() >= CLOSE;
     buttons.forEach((b) => (b.el.hidden = !!picked || (b.kind === 'city') !== near));
     portland.hidden = !!picked || near;
-    pinMarkers.forEach((el) => (el.hidden = !picked));
+    pinMarkers.forEach(({ el }) => (el.hidden = !picked));
     back.hidden = !picked;
     wide.hidden = !!picked;
+    if (!picked) prompt.textContent = near ? box.dataset.prompt! : 'Tap an area to zoom in.';
     wide.textContent = near ? 'See beyond Portland' : 'Back to Portland';
     if (map.getLayer('parts')) for (const id of ['parts', 'parts-edge', 'regions', 'regions-edge', 'portland', 'portland-edge']) map.setLayoutProperty(id, 'visibility', picked ? 'none' : 'visible');
     if (map.getLayer('place-names')) map.setLayoutProperty('place-names', 'visibility', picked ? 'visible' : 'none');
@@ -115,9 +116,10 @@ export function startAreaMap() {
   map.on('moveend', () => { if (picked && settled === undefined) settled = map.getZoom(); });
   map.on('zoomend', () => {
     if (!picked || settled === undefined || map.getZoom() > settled - 1.3) return;
-    history.replaceState(null, '', location.pathname);
-    pick('stay put');
+    // Step back through history where we can, so the phone's back button does not need an extra press.
+    if (history.state?.pdx) { stayPut = true; history.back(); } else { history.replaceState(null, '', location.pathname); pick('stay put'); }
   });
+  let stayPut = false;
 
   // The picked area lives in the address, so the phone's back button works.
   const go = (slug: string) => { location.hash = slug; history.replaceState({ pdx: true }, ''); };
@@ -125,6 +127,7 @@ export function startAreaMap() {
     const was = picked;
     picked = areas.find((a) => a.slug === location.hash.slice(1));
     settled = undefined;
+    pinMarkers.forEach((p) => p.close());
     card.hidden = !picked;
     prompt.textContent = picked ? 'Tap a circle to read about it.' : box.dataset.prompt!;
     if (picked) {
@@ -142,7 +145,7 @@ export function startAreaMap() {
     draw();
     if (how !== 'stay put') show(picked ? picked.view : was?.kind === 'region' ? REGION : CITY, how === 'move');
   }
-  addEventListener('hashchange', () => pick());
+  addEventListener('hashchange', () => { pick(stayPut ? 'stay put' : 'move'); stayPut = false; });
   back.onclick = () => { if (history.state?.pdx) history.back(); else location.hash = ''; };
   buttons.forEach(({ el }) => el.addEventListener('click', () => setTimeout(() => history.replaceState({ pdx: true }, ''), 0)));
   pick('jump');

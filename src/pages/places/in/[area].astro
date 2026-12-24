@@ -9,7 +9,7 @@ const places = (await allPlaces()).filter((p) => p.slug === area.slug);
 if (!places.length) throw new Error(`${area.full} has no places, so its page would be empty.`);
 ---
 <Base title={`Places to see: ${area.full} | PDX Tour Guide`} description={`What to see in ${area.full}: ${places.map((p) => p.name).join(', ')}.`}>
-  <p class="crumb"><a href="/places/">Back to the map</a></p>
+  <p class="crumb"><a href={`/places/#${area.slug}`}>Back to the map</a></p>
   <h1>{area.full}</h1>
   {area.trip && <p class="lead">{area.trip}</p>}
   <PlaceRows places={places} />

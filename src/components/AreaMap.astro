@@ -1,6 +1,7 @@
 ---
 // The map people see first in Portland map, Neighborhood guides and Don't-miss places.
 import type { Pin } from '../lib/pins';
+import { areas } from '../data/areas';
 interface Props {
   title: string; prompt: string;
   /** Where an area's list page is. The area's slug is added to the end. */
@@ -11,17 +12,24 @@ interface Props {
 }
 const { title, prompt, to, section, list, pins } = Astro.props;
 ---
+<link rel="preload" as="fetch" href="https://tiles.openfreemap.org/planet" crossorigin />
 <div class="chooser">
   <header>
     <h1>{title}</h1>
     <p id="prompt">{prompt}</p>
   </header>
   <div class="frame">
-    <div id="map" data-to={to} data-section={section} data-pins={JSON.stringify(pins)} data-prompt={prompt}></div>
+    <div id="map" data-to={to} data-section={section} data-pins={JSON.stringify(pins)} data-prompt={prompt}>
+      <!-- Works before the map loads, without scripts, and where maps cannot be drawn. -->
+      <nav id="no-map" aria-label="Areas">
+        <p id="no-map-note">The map is loading. You can also pick an area here.</p>
+        {areas.map((a) => <a class:list={['area', a.kind]} href={`${to}${a.slug}/`}>{a.full}</a>)}
+      </nav>
+    </div>
     <div class="top">
       <button id="back" class="chip" type="button" hidden>All areas</button>
-      <button id="wide" class="chip" type="button">See beyond Portland</button>
-      <button id="find" class="chip" type="button">Find me</button>
+      <button id="wide" class="chip" type="button" hidden>See beyond Portland</button>
+      <button id="find" class="chip" type="button" hidden>Find me</button>
     </div>
     <p id="msg" role="status" hidden></p>
     <aside id="card" hidden></aside>
@@ -39,8 +47,9 @@ const { title, prompt, to, section, list, pins } = Astro.props;
   .frame { position: relative; flex: 1; min-height: 0; border-top: 1px solid var(--line); }
   #map { position: absolute; inset: 0; }
   #map :global(.maplibregl-ctrl-bottom-right) { bottom: var(--lift, 0); }
-  #map :global(.no-map) { height: 100%; overflow: auto; padding: 1rem; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.625rem; }
-  #map :global(.no-map p) { width: 100%; } #map :global(.no-map a) { min-height: 2.75rem; }
+  #no-map { height: 100%; overflow: auto; padding: 1rem; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.625rem; animation: appear 0s 0.8s both; }
+  #no-map p { width: 100%; } #no-map a { min-height: 2.75rem; }
+  @keyframes appear { from { visibility: hidden; } }
   .top { position: absolute; z-index: 2; left: 0.75rem; right: 3.5rem; top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; pointer-events: none; }
   .chip { pointer-events: auto; min-height: 2.75rem; padding: 0.25rem 0.875rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--bridge); font-weight: 700; font-size: var(--small); }
   .chip:hover { border-color: var(--bridge); }

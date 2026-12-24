@@ -424,14 +424,58 @@ await test('map circles: small, easy to tap, the city flag in Portland, one colo
   await context.close();
 });
 
+await test('review fixes: pop-ups close, the walk can be started from its circle, Back needs one press', async () => {
+  const { context, page } = await phone({ reducedMotion: 'reduce' });
+  await page.goto(`${SITE}/`); await page.goto(`${SITE}/map/`); await page.waitForTimeout(900);
+  await page.getByRole('link', { name: 'Southwest Portland', exact: true }).click(); await page.waitForTimeout(700);
+  await page.getByRole('button', { name: 'Pioneer Courthouse Square' }).click();
+  await page.getByRole('link', { name: /^Start here: Downtown and the waterfront walk/ }).waitFor(); await shot(page, 'walk-from-map');
+  for (let n = 0; n < 3; n++) { await page.getByRole('button', { name: 'Zoom out' }).click(); await page.waitForTimeout(450); }
+  await page.getByRole('link', { name: 'North Portland', exact: true }).waitFor();
+  assert.equal(await page.locator('.maplibregl-popup').count(), 0, 'a pop-up was left behind');
+  await page.goBack(); await page.waitForTimeout(500); assert.equal(page.url(), `${SITE}/`);
+  await context.close();
+});
+
+await test('while the map loads, people see a list they can use', async () => {
+  const { context, page } = await phone({ viewport: { width: 360, height: 640 }, serviceWorkers: 'block' });
+  await context.route('**/_astro/map.*.js', async (r) => { await new Promise((ok) => setTimeout(ok, 3000)); await r.continue(); });
+  await page.goto(`${SITE}/map/`, { waitUntil: 'commit' }); await page.waitForTimeout(1600);
+  assert.ok(await page.getByRole('link', { name: 'Central Oregon' }).isVisible()); await shot(page, 'map-loading');
+  await page.locator('#no-map').waitFor({ state: 'detached' });
+  await context.close();
+});
+
+await test('walk screen: the page behind is out of reach, and Escape closes it', async () => {
+  const { context, page } = await phone();
+  await page.goto(`${SITE}/walks/downtown-waterfront/`);
+  await page.getByRole('button', { name: 'Start walk' }).click(); await page.getByRole('dialog').waitFor();
+  assert.ok(await page.evaluate(() => document.querySelector('.bar').inert && document.querySelector('.facts').inert));
+  await page.keyboard.press('Escape'); await page.getByRole('dialog').waitFor({ state: 'detached' });
+  assert.equal(await page.evaluate(() => document.querySelectorAll('[inert]').length), 0);
+  await context.close();
+});
+
+await test('a page read once can be read again without a signal', async () => {
+  const { context, page } = await phone();
+  await page.goto(SITE); await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForTimeout(500); await page.reload();
+  await page.goto(`${SITE}/places/omsi/`); await page.waitForTimeout(400);
+  await context.setOffline(true); airplane = true;
+  try {
+    await page.goto(`${SITE}/tips/`); await page.getByRole('heading', { name: 'No signal' }).waitFor();
+    await page.goto(`${SITE}/places/omsi/`); await page.getByRole('heading', { name: 'OMSI science museum' }).waitFor();
+  } finally { airplane = false; await context.setOffline(false); }
+  await context.close();
+});
+
 await test('no map graphics: every area can still be opened', async () => {
   const { context, page } = await phone({ viewport: { width: 320, height: 568 } });
   await context.addInitScript(() => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : real.call(this, kind, ...rest); }; });
   for (const [p, next] of [['map', 'places/in'], ['places', 'places/in'], ['neighborhoods', 'neighborhoods']]) {
-    await page.goto(`${SITE}/${p}/`); await page.locator('.no-map').waitFor();
+    await page.goto(`${SITE}/${p}/`); await page.locator('#no-map').waitFor();
     if (p === 'map') await shot(page, 'no-map-320');
-    assert.equal(await page.locator('.no-map a').count(), 14);
-    await page.locator('.no-map a').last().tap(); await page.waitForURL(`${SITE}/${next}/*/`);
+    assert.equal(await page.locator('#no-map a').count(), 14);
+    await page.locator('#no-map a').last().tap(); await page.waitForURL(`${SITE}/${next}/*/`);
   }
   await context.close();
 });

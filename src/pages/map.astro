@@ -1,9 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import AreaMap from '../components/AreaMap.astro';
-import { placePins, walkPins } from '../lib/pins';
-const pins = [...walkPins(), ...(await placePins())];
+import { mapPins } from '../lib/pins';
 ---
 <Base title="Map of Portland, Oregon for visitors | PDX Tour Guide" description="A map of Portland's six parts, plus Mt. Hood, the Gorge, the coast, wine country and more. Tap an area to see places and walks." wide>
-  <AreaMap title="Portland map" prompt="Tap a part of the city." to="/places/in/" section="map" pins={pins} />
+  <AreaMap title="Portland map" prompt="Tap a part of the city." to="/places/in/" section="map" pins={await mapPins()} />
 </Base>
