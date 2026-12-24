@@ -2,11 +2,12 @@
 import type { Neighborhood } from '../data/neighborhoods';
 import { walks } from '../data/walks';
 import { allPlaces } from '../lib/places';
+import { anchor } from '../lib/pins';
 interface Props { items: Neighborhood[] }
 const names = Object.fromEntries((await allPlaces()).map((p) => [p.id, p.name]));
 ---
 {Astro.props.items.map((n) => (
-  <section>
+  <section id={anchor(n.name)}>
     <h2>{n.name}</h2>
     <p>{n.text}</p>
     {(n.places.length > 0 || n.walk) && (

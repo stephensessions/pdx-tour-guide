@@ -2,6 +2,7 @@
 // The map server is replaced with a small made-up map, so this needs no internet.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { mkdir, readFile, readdir } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { gzipSync } from 'node:zlib';
@@ -283,7 +284,7 @@ await test('trivia: a full round, with right and wrong answers marked', async ()
 });
 
 const AREAS = ['North Portland', 'Northeast Portland', 'Southeast Portland', 'South Portland', 'Southwest Portland', 'Northwest Portland'];
-const REGIONS = ['Vancouver, Washington', 'Columbia River Gorge', 'Mt. Hood', 'Astoria', 'Oregon Coast', 'Wine country', 'Willamette Valley'];
+const REGIONS = ['Vancouver, Washington', 'Columbia River Gorge', 'Mt. Hood', 'Astoria', 'Oregon Coast', 'Wine country', 'Willamette Valley', 'Central Oregon'];
 const overlaps = (page) => page.locator('.area:visible').evaluateAll((els) => {
   const r = els.map((e) => [e.textContent, e.getBoundingClientRect()]), hits = [];
   for (let i = 0; i < r.length; i++) {
@@ -293,7 +294,7 @@ const overlaps = (page) => page.locator('.area:visible').evaluateAll((els) => {
   return hits;
 });
 
-await test('all three sections open to the map with six parts, and zoom out to seven areas', async () => {
+await test('all three sections open to the map with six parts, and zoom out to eight areas', async () => {
   for (const [w, h] of [[390, 844], [360, 640]]) for (const [button, path] of [['Portland map', 'map'], ['Neighborhood guides', 'neighborhoods'], ["Don't-miss places", 'places']]) {
     const { context, page } = await phone({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
     await page.goto(SITE);
@@ -324,14 +325,40 @@ await test('both rivers and the three freeways show on every map, close and far'
   await context.close();
 });
 
-await test('tapping the colored shape itself opens that part', async () => {
-  const { context, page } = await phone({ reducedMotion: 'reduce' });
-  await page.goto(`${SITE}/places/`); await page.waitForTimeout(1200);
-  const b = await page.getByRole('link', { name: 'Southeast Portland', exact: true }).boundingBox();
-  await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height + 14);
-  await page.waitForURL('**/places/in/southeast/');
-  await page.getByRole('link', { name: /OMSI/ }).click();
-  await page.getByRole('heading', { name: 'OMSI science museum' }).waitFor();
+await test('on all three maps: tap a shape, it zooms in, its button opens the list, zooming out brings the colors back', async () => {
+  for (const [p, button, next] of [['places', 'See 1 place', 'places/in'], ['neighborhoods', 'Read the neighborhood guide', 'neighborhoods'], ['map', '1 place to see', 'places/in']]) {
+    const { context, page } = await phone({ reducedMotion: 'reduce' });
+    await page.goto(`${SITE}/${p}/`); await page.waitForTimeout(1200);
+    const b = await page.getByRole('link', { name: 'Southeast Portland', exact: true }).boundingBox();
+    await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height + 14);
+    await page.waitForURL(`**/${p}/#southeast`); await page.getByRole('heading', { name: 'Southeast Portland' }).waitFor(); await page.waitForTimeout(600);
+    assert.ok(await page.locator('.spot.city:visible').count() > 0, `${p}: no circles`);
+    if (p !== 'map') await shot(page, `picked-${p}`);
+    for (let n = 0; n < 3; n++) { await page.getByRole('button', { name: 'Zoom out' }).click(); await page.waitForTimeout(450); }
+    assert.ok(await page.getByRole('link', { name: 'North Portland', exact: true }).isVisible(), `${p}: zooming out keeps the area picked`);
+    assert.ok(page.url().endsWith(`/${p}/`));
+    await page.getByRole('link', { name: 'Southeast Portland', exact: true }).click(); await page.waitForTimeout(500);
+    await page.getByRole('link', { name: button }).click(); await page.waitForURL(`**/${next}/southeast/`);
+    await context.close();
+  }
+});
+
+await test('zoomed out: Portland is one color, and every other shape can be tapped', async () => {
+  const shapes = JSON.parse(readFileSync(new URL('../src/data/region-shapes.json', import.meta.url), 'utf8')).features;
+  assert.equal(shapes.length, 9);
+  const { context, page } = await phone({ reducedMotion: 'reduce', viewport: { width: 1000, height: 1100 }, isMobile: false });
+  const wide = async () => { await page.goto(`${SITE}/about/`); await page.goto(`${SITE}/map/`); await page.waitForTimeout(700); await page.locator('#wide').click(); await page.waitForTimeout(700); };
+  // Find a spot in each shape that no button covers, from the places inside it.
+  const spots = { vancouver: [-122.5, 45.7], gorge: [-121.2, 45.68], 'mt-hood': [-121.6, 45.15], astoria: [-123.5, 46.12], coast: [-123.95, 45.6], 'wine-country': [-123.35, 45.12], 'willamette-valley': [-123.0, 44.3], 'central-oregon': [-121.0, 44.0] };
+  for (const [slug, [lon, lat]] of Object.entries(spots)) {
+    await wide();
+    const at = await page.evaluate(([lon, lat]) => { // work out the screen position from two buttons whose places are known
+      const c = (n) => { const r = [...document.querySelectorAll('.area')].find((e) => e.textContent === n).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+      const Y = (l) => Math.asinh(Math.tan((l * Math.PI) / 180)); const A = [-121.72, 45.3], B = [-121.2, 44.3]; const a = c('Mt. Hood'), b = c('Central Oregon');
+      return [a[0] + ((lon - A[0]) * (b[0] - a[0])) / (B[0] - A[0]), a[1] + ((Y(lat) - Y(A[1])) * (b[1] - a[1])) / (Y(B[1]) - Y(A[1]))];
+    }, [lon, lat]);
+    await page.mouse.click(...at); await page.waitForURL(`**/map/#${slug}`, { timeout: 3000 }).catch(() => assert.fail(`tapping ${slug} at ${at} gave ${page.url()}`));
+  }
   await context.close();
 });
 
@@ -350,7 +377,7 @@ await test('each place and neighborhood is in the right part of town', async () 
 
 await test('every area has something to show in both sections', async () => {
   const { context, page } = await phone();
-  for (const slug of ['north', 'northeast', 'southeast', 'south', 'southwest', 'northwest', 'vancouver', 'gorge', 'mt-hood', 'astoria', 'coast', 'wine-country', 'willamette-valley']) {
+  for (const slug of ['north', 'northeast', 'southeast', 'south', 'southwest', 'northwest', 'vancouver', 'gorge', 'mt-hood', 'astoria', 'coast', 'wine-country', 'willamette-valley', 'central-oregon']) {
     for (const base of ['neighborhoods', 'places/in']) { await page.goto(`${SITE}/${base}/${slug}/`); assert.ok(await page.locator('#places > li').count() > 0, `${base}/${slug}`); }
   }
   await page.goto(`${SITE}/neighborhoods/southeast/`); await shot(page, 'area-southeast');
@@ -378,7 +405,7 @@ await test('Portland map: pick a part, open a pin, go back, find me', async () =
 await test('map circles: small, easy to tap, the city flag in Portland, one color for each region', async () => {
   const { context, page } = await phone({ reducedMotion: 'reduce' });
   const seen = new Map();
-  for (const slug of ['north', 'northeast', 'southeast', 'south', 'southwest', 'northwest', 'vancouver', 'gorge', 'mt-hood', 'astoria', 'coast', 'wine-country', 'willamette-valley']) {
+  for (const slug of ['north', 'northeast', 'southeast', 'south', 'southwest', 'northwest', 'vancouver', 'gorge', 'mt-hood', 'astoria', 'coast', 'wine-country', 'willamette-valley', 'central-oregon']) {
     await page.goto(`${SITE}/about/`); await page.goto(`${SITE}/map/#${slug}`); await page.waitForTimeout(900);
     const spots = await page.evaluate(() => { const m = document.getElementById('map').getBoundingClientRect(); const c = document.getElementById('card').getBoundingClientRect();
       return [...document.querySelectorAll('.spot')].filter((e) => { const r = e.getBoundingClientRect(); return r.left > m.left && r.right < m.right && r.top > m.top && r.bottom < c.top; }).map((e) => { const s = getComputedStyle(e, '::before'); return { flag: s.backgroundImage.includes('portland-flag.svg'), color: s.backgroundColor, dot: s.width, tap: e.offsetWidth }; }); });
@@ -392,7 +419,7 @@ await test('map circles: small, easy to tap, the city flag in Portland, one colo
   assert.equal((await page.request.get(`${SITE}/portland-flag.svg`)).status(), 200);
   const regions = [...seen].slice(6).map(([slug, c]) => [...c].filter((x) => x !== green).length === 1 ? [...c].find((x) => x !== green) : assert.fail(`${slug}: ${[...c]}`));
   for (const slug of ['north', 'northeast', 'southeast', 'south', 'southwest', 'northwest']) assert.deepEqual([...seen.get(slug)], [green], slug);
-  assert.equal(new Set(regions).size, 7);
+  assert.equal(new Set(regions).size, 8);
   await page.goto(`${SITE}/about/`); await page.goto(`${SITE}/map/`); await page.waitForTimeout(900); await page.locator('#wide').click(); await page.waitForTimeout(900); await shot(page, 'circles-key');
   await context.close();
 });
@@ -403,7 +430,7 @@ await test('no map graphics: every area can still be opened', async () => {
   for (const [p, next] of [['map', 'places/in'], ['places', 'places/in'], ['neighborhoods', 'neighborhoods']]) {
     await page.goto(`${SITE}/${p}/`); await page.locator('.no-map').waitFor();
     if (p === 'map') await shot(page, 'no-map-320');
-    assert.equal(await page.locator('.no-map a').count(), 13);
+    assert.equal(await page.locator('.no-map a').count(), 14);
     await page.locator('.no-map a').last().tap(); await page.waitForURL(`${SITE}/${next}/*/`);
   }
   await context.close();

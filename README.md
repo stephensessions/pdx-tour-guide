@@ -22,7 +22,8 @@ Needs Node 22.12 or newer.
 |---|---|
 | `src/content/places/*.md` | One file for each don't-miss place |
 | `src/data/walks.ts`, `src/data/routes/` | Walks, their stops and route lines |
-| `src/data/areas.ts` | The six parts of Portland and seven areas beyond it |
+| `src/data/areas.ts` | The six parts of Portland and the areas beyond it |
+| `src/data/region-shapes.json` | Colored shapes for the zoomed-out map, made by `scripts/region-shapes.py` |
 | `src/data/portland-parts.json` | The city's own boundaries for the six parts |
 | `src/data/landmark-lines.json` | The two rivers and three freeways, for zoomed-out maps |
 | `src/data/neighborhoods.ts`, `guides.ts`, `trivia.ts` | Neighborhoods; airport, transit and tips; questions |

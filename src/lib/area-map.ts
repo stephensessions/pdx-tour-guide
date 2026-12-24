@@ -1,11 +1,13 @@
 import type { GeoJSONSource } from 'maplibre-gl';
 import parts from '../data/portland-parts.json';
+import shapes from '../data/region-shapes.json';
 import { areas, CITY, REGION, type Area } from '../data/areas';
 import type { Bounds } from './offline';
 import { createMap, Marker, NavigationControl, Popup } from './map';
+import type { Pin } from './pins';
 
-interface Pin { name: string; text: string; at: [number, number]; href: string; kind: string; area: string }
-const CLOSE = 8.7; // closer than this, the city shows as six parts. Further out, it is one button.
+const PORTLAND = '#2f9e4f';
+const CLOSE = 8.7; // closer than this, the city shows as six parts. Further out, it is one shape among the other areas.
 const corners = ([w, s, e, n]: Bounds): [[number, number], [number, number]] => [[w, s], [e, n]];
 
 export function startAreaMap() {
@@ -13,9 +15,9 @@ export function startAreaMap() {
   const get = (id: string) => document.getElementById(id)!;
   const [back, wide, find, msg, card, prompt] = ['back', 'wide', 'find', 'msg', 'card', 'prompt'].map(get);
   const to = box.dataset.to!;
-  const stay = to === '#';
+  const section = box.dataset.section!;
   const pins: Pin[] = JSON.parse(box.dataset.pins!);
-  const href = (a: Area) => (stay ? `${location.pathname}#${a.slug}` : `${to}${a.slug}/`);
+  const href = (a: Area) => `${location.pathname}#${a.slug}`;
   const say = (t: string) => { msg.textContent = t; msg.hidden = !t; };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let picked: Area | undefined;
@@ -27,7 +29,7 @@ export function startAreaMap() {
     const list = Object.assign(document.createElement('nav'), { className: 'no-map' });
     list.setAttribute('aria-label', 'Areas');
     const note = Object.assign(document.createElement('p'), { textContent: "This browser can't show the map. Pick an area instead." });
-    list.append(note, ...areas.map((a) => Object.assign(document.createElement('a'), { className: `area ${a.kind}`, href: `${stay ? '/places/in/' : to}${a.slug}/`, textContent: a.full })));
+    list.append(note, ...areas.map((a) => Object.assign(document.createElement('a'), { className: `area ${a.kind}`, href: `${to}${a.slug}/`, textContent: a.full })));
     box.replaceChildren(list);
     for (const el of [back, wide, find]) el.hidden = true;
     return;
@@ -49,8 +51,8 @@ export function startAreaMap() {
     return new Marker({ element: el, anchor: anchor ?? 'center' }).setLngLat(at).addTo(map);
   };
   const buttons = areas.map((a) => ({ kind: a.kind, at: a.label, el: link(a.name, a.full, href(a), a.label, a.anchor, a.kind).getElement() }));
-  // On the map with pins, each region's button is edged in the color of its circles.
-  if (stay) areas.forEach((a, i) => { if (a.pin) buttons[i].el.style.borderColor = a.pin; });
+  // Each region's button is edged in the color of its circles.
+  areas.forEach((a, i) => { if (a.pin) buttons[i].el.style.borderColor = a.pin; });
   const portland = link('Portland', 'Portland: show its six parts', location.pathname, [-122.68, 45.53], 'top', 'city').getElement();
   portland.onclick = (e) => { e.preventDefault(); show(CITY); };
 
@@ -65,65 +67,85 @@ export function startAreaMap() {
     const a = Object.assign(document.createElement('a'), { href: p.href, textContent: p.name });
     a.style.fontWeight = '800';
     body.append(a, Object.assign(document.createElement('p'), { textContent: p.text }));
-    new Marker({ element: el }).setLngLat(p.at).setPopup(new Popup({ offset: 12, closeButton: false }).setDOMContent(body)).addTo(map);
+    new Marker({ element: el }).setLngLat(p.at as [number, number]).setPopup(new Popup({ offset: 12, closeButton: false }).setDOMContent(body)).addTo(map);
     return el;
   });
 
   function draw() {
     const near = map.getZoom() >= CLOSE;
-    buttons.forEach((b) => (b.el.hidden = !!picked || (b.kind === 'city' ? !near : near && !map.getBounds().contains(b.at))));
+    buttons.forEach((b) => (b.el.hidden = !!picked || (b.kind === 'city') !== near));
     portland.hidden = !!picked || near;
     pinMarkers.forEach((el) => (el.hidden = !picked));
     back.hidden = !picked;
     wide.hidden = !!picked;
     wide.textContent = near ? 'See beyond Portland' : 'Back to Portland';
-    if (map.getLayer('parts')) for (const id of ['parts', 'parts-edge']) map.setLayoutProperty(id, 'visibility', picked ? 'none' : 'visible');
+    if (map.getLayer('parts')) for (const id of ['parts', 'parts-edge', 'regions', 'regions-edge', 'portland', 'portland-edge']) map.setLayoutProperty(id, 'visibility', picked ? 'none' : 'visible');
     if (map.getLayer('place-names')) map.setLayoutProperty('place-names', 'visibility', picked ? 'visible' : 'none');
   }
 
   map.on('load', () => {
     const data = { type: 'FeatureCollection', features: parts.features } as unknown as Parameters<GeoJSONSource['setData']>[0];
     map.addSource('parts', { type: 'geojson', data });
-    const color = ['match', ['get', 'slug'], ...areas.filter((a) => a.color).flatMap((a) => [a.slug, a.color!]), '#cccccc'] as any;
-    map.addLayer({ id: 'parts', type: 'fill', source: 'parts', paint: { 'fill-color': color, 'fill-opacity': 0.6 } }, 'far-rivers');
-    map.addLayer({ id: 'parts-edge', type: 'line', source: 'parts', paint: { 'line-color': '#17483a', 'line-width': 1.5 } }, 'far-rivers');
+    map.addSource('shapes', { type: 'geojson', data: { type: 'FeatureCollection', features: shapes.features } as unknown as typeof data });
+    const color = ['match', ['get', 'slug'], ...areas.flatMap((a) => [a.slug, a.color]), PORTLAND] as any;
+    const city = ['==', ['get', 'slug'], 'portland'] as any;
+    // Close up: six parts. Further out: Portland in one color, and every other area in its own.
+    map.addLayer({ id: 'parts', type: 'fill', source: 'parts', minzoom: CLOSE, paint: { 'fill-color': color, 'fill-opacity': 0.72 } }, 'far-rivers');
+    map.addLayer({ id: 'parts-edge', type: 'line', source: 'parts', minzoom: CLOSE, paint: { 'line-color': '#17483a', 'line-width': 1.5 } }, 'far-rivers');
+    map.addLayer({ id: 'regions', type: 'fill', source: 'shapes', maxzoom: CLOSE, filter: ['!', city], paint: { 'fill-color': color, 'fill-opacity': 0.65 } }, 'water');
+    map.addLayer({ id: 'regions-edge', type: 'line', source: 'shapes', maxzoom: CLOSE, filter: ['!', city], paint: { 'line-color': color, 'line-width': 2 } }, 'water');
+    map.addLayer({ id: 'portland', type: 'fill', source: 'shapes', maxzoom: CLOSE, filter: city, paint: { 'fill-color': PORTLAND, 'fill-opacity': 0.85 } }, 'far-rivers');
+    map.addLayer({ id: 'portland-edge', type: 'line', source: 'shapes', maxzoom: CLOSE, filter: city, paint: { 'line-color': '#17483a', 'line-width': 1.5 } }, 'far-rivers');
     // Tapping anywhere in a part works too, not only its button.
-    map.on('click', 'parts', (e) => {
-      const slug = e.features?.[0]?.properties.slug;
-      if (map.getZoom() < CLOSE) show(CITY);
-      else if (slug) location.href = href(areas.find((a) => a.slug === slug)!);
-    });
-    map.on('mouseenter', 'parts', () => (map.getCanvas().style.cursor = 'pointer'));
-    map.on('mouseleave', 'parts', () => (map.getCanvas().style.cursor = ''));
+    for (const id of ['parts', 'regions', 'portland']) {
+      map.on('click', id, (e) => {
+        const slug = e.features?.[0]?.properties.slug;
+        if (id === 'portland') show(CITY);
+        else if (slug) go(slug);
+      });
+      map.on('mouseenter', id, () => (map.getCanvas().style.cursor = 'pointer'));
+      map.on('mouseleave', id, () => (map.getCanvas().style.cursor = ''));
+    }
     draw();
   });
   map.on('move', draw);
   wide.onclick = () => show(map.getZoom() >= CLOSE ? REGION : CITY);
-  back.onclick = () => history.back();
+  // Zooming well out of a picked area lets go of it, so the colored areas come back.
+  let settled: number | undefined;
+  map.on('moveend', () => { if (picked && settled === undefined) settled = map.getZoom(); });
+  map.on('zoomend', () => {
+    if (!picked || settled === undefined || map.getZoom() > settled - 1.3) return;
+    history.replaceState(null, '', location.pathname);
+    pick('stay put');
+  });
 
-  // On the Portland map, the picked area lives in the address, so the phone's back button works.
-  function pick(first = false) {
+  // The picked area lives in the address, so the phone's back button works.
+  const go = (slug: string) => { location.hash = slug; history.replaceState({ pdx: true }, ''); };
+  function pick(how: 'move' | 'jump' | 'stay put' = 'move') {
     const was = picked;
-    picked = stay ? areas.find((a) => a.slug === location.hash.slice(1)) : undefined;
+    picked = areas.find((a) => a.slug === location.hash.slice(1));
+    settled = undefined;
     card.hidden = !picked;
-    prompt.textContent = picked ? 'Tap a circle to read about a place.' : box.dataset.prompt!;
+    prompt.textContent = picked ? 'Tap a circle to read about it.' : box.dataset.prompt!;
     if (picked) {
       const n = pins.filter((p) => p.area === picked!.slug && p.kind === 'place').length;
       const h = Object.assign(document.createElement('h2'), { textContent: picked.full, tabIndex: -1 });
       const p = Object.assign(document.createElement('p'), { textContent: picked.trip ?? picked.text[0] });
       const places = Object.assign(document.createElement('a'), { href: `/places/in/${picked.slug}/`, textContent: n === 1 ? '1 place to see' : `${n} places to see` });
       const about = Object.assign(document.createElement('a'), { href: `/neighborhoods/${picked.slug}/`, textContent: picked.kind === 'city' ? 'Neighborhoods' : 'About this area' });
-      card.replaceChildren(h, p, places, about);
+      if (section === 'places') { places.className = 'button'; places.textContent = n === 1 ? 'See 1 place' : `See ${n} places`; }
+      if (section === 'neighborhoods') { about.className = 'button'; if (picked.kind === 'city') about.textContent = 'Read the neighborhood guide'; }
+      card.replaceChildren(h, p, ...(section === 'map' ? [places, about] : section === 'places' ? [places] : [about]));
       h.focus();
     }
     box.style.setProperty('--lift', `${card.hidden ? 0 : card.offsetHeight}px`); // keeps the map credit above the card
     draw();
-    show(picked ? picked.view : was?.kind === 'region' ? REGION : CITY, !first);
+    if (how !== 'stay put') show(picked ? picked.view : was?.kind === 'region' ? REGION : CITY, how === 'move');
   }
   addEventListener('hashchange', () => pick());
   back.onclick = () => { if (history.state?.pdx) history.back(); else location.hash = ''; };
-  if (stay) buttons.forEach(({ el }) => el.addEventListener('click', () => setTimeout(() => history.replaceState({ pdx: true }, ''), 0)));
-  pick(true);
+  buttons.forEach(({ el }) => el.addEventListener('click', () => setTimeout(() => history.replaceState({ pdx: true }, ''), 0)));
+  pick('jump');
 
   let dot: InstanceType<typeof Marker> | undefined;
   find.onclick = () => {

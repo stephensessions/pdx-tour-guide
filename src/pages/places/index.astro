@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import AreaMap from '../../components/AreaMap.astro';
+import { placePins } from '../../lib/pins';
 ---
 <Base title="Don't-miss places in Portland, Oregon | PDX Tour Guide" description="Pick a part of Portland on the map to see its best places, or zoom out to Mt. Hood, the Gorge, the coast and wine country." wide>
-  <AreaMap title="Don't-miss places" prompt="Where do you want to look?" to="/places/in/" list={{ href: '/places/all/', label: 'Show all places as a list' }} />
+  <AreaMap title="Don't-miss places" prompt="Where do you want to look?" to="/places/in/" section="places" pins={await placePins()} list={{ href: '/places/all/', label: 'Show all places as a list' }} />
 </Base>

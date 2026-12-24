@@ -1,14 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import AreaMap from '../components/AreaMap.astro';
-import { allPlaces } from '../lib/places';
-import { areaOf } from '../lib/areas';
-import { walks } from '../data/walks';
-const pins = [
-  ...walks.map((w) => ({ name: `${w.title} walk`, text: `Starts here. ${w.distance}.`, at: w.stops[0].at, href: `/walks/${w.slug}/`, kind: 'walk', area: areaOf(w.title, w.stops[0].at) })),
-  ...(await allPlaces()).map((p) => ({ name: p.name, text: p.summary, at: p.at, href: `/places/${p.id}/`, kind: 'place', area: p.slug })),
-];
+import { placePins, walkPins } from '../lib/pins';
+const pins = [...walkPins(), ...(await placePins())];
 ---
 <Base title="Map of Portland, Oregon for visitors | PDX Tour Guide" description="A map of Portland's six parts, plus Mt. Hood, the Gorge, the coast, wine country and more. Tap an area to see places and walks." wide>
-  <AreaMap title="Portland map" prompt="Tap a part of the city." to="#" pins={pins} />
+  <AreaMap title="Portland map" prompt="Tap a part of the city." to="/places/in/" section="map" pins={pins} />
 </Base>

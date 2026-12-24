@@ -1,13 +1,15 @@
 ---
 // The map people see first in Portland map, Neighborhood guides and Don't-miss places.
+import type { Pin } from '../lib/pins';
 interface Props {
   title: string; prompt: string;
-  /** Where an area's button goes. "#" keeps people on the map and zooms in. */
+  /** Where an area's list page is. The area's slug is added to the end. */
   to: string;
+  section: 'map' | 'neighborhoods' | 'places';
   list?: { href: string; label: string };
-  pins?: { name: string; text: string; at: number[]; href: string; kind: string; area: string }[];
+  pins: Pin[];
 }
-const { title, prompt, to, list, pins = [] } = Astro.props;
+const { title, prompt, to, section, list, pins } = Astro.props;
 ---
 <div class="chooser">
   <header>
@@ -15,11 +17,11 @@ const { title, prompt, to, list, pins = [] } = Astro.props;
     <p id="prompt">{prompt}</p>
   </header>
   <div class="frame">
-    <div id="map" data-to={to} data-pins={JSON.stringify(pins)} data-prompt={prompt}></div>
+    <div id="map" data-to={to} data-section={section} data-pins={JSON.stringify(pins)} data-prompt={prompt}></div>
     <div class="top">
       <button id="back" class="chip" type="button" hidden>All areas</button>
       <button id="wide" class="chip" type="button">See beyond Portland</button>
-      <button id="find" class="chip" type="button" hidden={!pins.length}>Find me</button>
+      <button id="find" class="chip" type="button">Find me</button>
     </div>
     <p id="msg" role="status" hidden></p>
     <aside id="card" hidden></aside>
@@ -47,6 +49,7 @@ const { title, prompt, to, list, pins = [] } = Astro.props;
   #card :global(h2) { font-size: var(--h3); } #card :global(h2:focus) { outline: none; }
   #card :global(p) { font-size: var(--small); color: var(--soft); }
   #card :global(a) { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: 1.25rem; font-weight: 700; }
+  #card :global(a.button) { display: flex; margin: 0.375rem 0 0.25rem; }
   .alt { text-align: center; border-top: 1px solid var(--line); background: var(--card); }
   .alt a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 </style>
