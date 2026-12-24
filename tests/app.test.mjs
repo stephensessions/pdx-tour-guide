@@ -375,6 +375,27 @@ await test('Portland map: pick a part, open a pin, go back, find me', async () =
   await context.close();
 });
 
+await test('map circles: small, easy to tap, green in Portland, one color for each region', async () => {
+  const { context, page } = await phone({ reducedMotion: 'reduce' });
+  const seen = new Map();
+  for (const slug of ['north', 'northeast', 'southeast', 'south', 'southwest', 'northwest', 'vancouver', 'gorge', 'mt-hood', 'astoria', 'coast', 'wine-country', 'willamette-valley']) {
+    await page.goto(`${SITE}/about/`); await page.goto(`${SITE}/map/#${slug}`); await page.waitForTimeout(900);
+    const spots = await page.evaluate(() => { const m = document.getElementById('map').getBoundingClientRect(); const c = document.getElementById('card').getBoundingClientRect();
+      return [...document.querySelectorAll('.spot')].filter((e) => { const r = e.getBoundingClientRect(); return r.left > m.left && r.right < m.right && r.top > m.top && r.bottom < c.top; }).map((e) => { const s = getComputedStyle(e, '::before'); return { color: s.backgroundColor, dot: s.width, tap: e.offsetWidth }; }); });
+    assert.ok(await page.evaluate(() => { const r = document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect(); return r.height > 0 && r.bottom <= document.getElementById('card').getBoundingClientRect().top + 1; }), `map credit is covered for ${slug}`);
+    assert.ok(spots.length, `no circles in view for ${slug}`);
+    for (const s of spots) { assert.equal(s.dot, '16px'); assert.equal(s.tap, 32); }
+    seen.set(slug, new Set(spots.map((s) => s.color)));
+    if (['southwest', 'gorge', 'astoria'].includes(slug)) await shot(page, `circles-${slug}`);
+  }
+  const green = 'rgb(30, 130, 56)';
+  const regions = [...seen].slice(6).map(([slug, c]) => [...c].filter((x) => x !== green).length === 1 ? [...c].find((x) => x !== green) : assert.fail(`${slug}: ${[...c]}`));
+  for (const slug of ['north', 'northeast', 'southeast', 'south', 'southwest', 'northwest']) assert.deepEqual([...seen.get(slug)], [green], slug);
+  assert.equal(new Set(regions).size, 7);
+  await page.goto(`${SITE}/about/`); await page.goto(`${SITE}/map/`); await page.waitForTimeout(900); await page.locator('#wide').click(); await page.waitForTimeout(900); await shot(page, 'circles-key');
+  await context.close();
+});
+
 await test('no map graphics: every area can still be opened', async () => {
   const { context, page } = await phone({ viewport: { width: 320, height: 568 } });
   await context.addInitScript(() => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : real.call(this, kind, ...rest); }; });

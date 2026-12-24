@@ -49,19 +49,23 @@ export function startAreaMap() {
     return new Marker({ element: el, anchor: anchor ?? 'center' }).setLngLat(at).addTo(map);
   };
   const buttons = areas.map((a) => ({ kind: a.kind, at: a.label, el: link(a.name, a.full, href(a), a.label, a.anchor, a.kind).getElement() }));
+  // On the map with pins, each region's button is edged in the color of its circles.
+  if (stay) areas.forEach((a, i) => { if (a.pin) buttons[i].el.style.borderColor = a.pin; });
   const portland = link('Portland', 'Portland: show its six parts', location.pathname, [-122.68, 45.53], 'top', 'city').getElement();
   portland.onclick = (e) => { e.preventDefault(); show(CITY); };
 
   const pinMarkers = pins.map((p) => {
     const el = document.createElement('button');
     el.type = 'button';
-    el.className = `pin ${p.kind}`;
+    el.className = 'spot';
+    const color = areas.find((a) => a.slug === p.area)?.pin;
+    if (color) el.style.setProperty('--spot', color);
     el.setAttribute('aria-label', p.name);
     const body = document.createElement('div');
     const a = Object.assign(document.createElement('a'), { href: p.href, textContent: p.name });
     a.style.fontWeight = '800';
     body.append(a, Object.assign(document.createElement('p'), { textContent: p.text }));
-    new Marker({ element: el }).setLngLat(p.at).setPopup(new Popup({ offset: 18, closeButton: false }).setDOMContent(body)).addTo(map);
+    new Marker({ element: el }).setLngLat(p.at).setPopup(new Popup({ offset: 12, closeButton: false }).setDOMContent(body)).addTo(map);
     return el;
   });
 
@@ -102,7 +106,7 @@ export function startAreaMap() {
     const was = picked;
     picked = stay ? areas.find((a) => a.slug === location.hash.slice(1)) : undefined;
     card.hidden = !picked;
-    prompt.textContent = picked ? 'Tap a pin to read about a place.' : box.dataset.prompt!;
+    prompt.textContent = picked ? 'Tap a circle to read about a place.' : box.dataset.prompt!;
     if (picked) {
       const n = pins.filter((p) => p.area === picked!.slug && p.kind === 'place').length;
       const h = Object.assign(document.createElement('h2'), { textContent: picked.full, tabIndex: -1 });
@@ -112,6 +116,7 @@ export function startAreaMap() {
       card.replaceChildren(h, p, places, about);
       h.focus();
     }
+    box.style.setProperty('--lift', `${card.hidden ? 0 : card.offsetHeight}px`); // keeps the map credit above the card
     draw();
     show(picked ? picked.view : was?.kind === 'region' ? REGION : CITY, !first);
   }
