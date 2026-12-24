@@ -7,7 +7,7 @@ export interface Area {
   anchor?: 'center' | 'left' | 'right' | 'top' | 'bottom';
   view: Bounds; // what the map shows after you pick it
   color?: string;
-  pin?: string; // color of the circles for places here. Portland's are all green, set in global.css.
+  pin?: string; // color of the circles for places here. Portland's show the city flag, set in global.css.
   text: string[]; trip?: string; sources: string[];
 }
 export const checked = '2026-12-23';

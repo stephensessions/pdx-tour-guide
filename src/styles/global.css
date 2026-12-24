@@ -59,7 +59,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .pin { width: 2rem; height: 2rem; display: grid; place-items: center; padding: 0.1rem 0 0; border: 2px solid #fff; border-radius: 50%; background: var(--bridge); color: #fff; font: 800 1rem/1 'Overpass', sans-serif; box-shadow: 0 1px 3px rgb(19 35 30 / 0.5); }
 /* Places on the Portland map. The circle is small, the area you can tap is not. */
 .spot { width: 2rem; height: 2rem; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: none; }
-.spot::before { content: ''; width: 1rem; height: 1rem; border: 2px solid #fff; border-radius: 50%; background: var(--spot, #1e8238); box-shadow: 0 1px 3px rgb(19 35 30 / 0.5); }
+.spot::before { content: ''; width: 1rem; height: 1rem; border: 2px solid #fff; border-radius: 50%; background: var(--spot); box-shadow: 0 1px 3px rgb(19 35 30 / 0.5); }
+/* Portland's circles carry the city flag, drawn from City Code 1.06.010 without its thin outer white line, which blurs at this size. */
+.spot.city::before { width: 1.25rem; height: 1.25rem; border: 1.5px solid #046a38; background: #046a38 url('/portland-flag.svg') center / cover; box-shadow: 0 0 0 1px #fff, 0 1px 4px rgb(19 35 30 / 0.6); }
 .pin.walk { background: var(--brick); }
 .pin.now { background: var(--sign); color: var(--ink); width: 2.5rem; height: 2.5rem; }
 .me { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #1766d1; border: 3px solid #fff; box-shadow: 0 0 0 2px #1766d1; }

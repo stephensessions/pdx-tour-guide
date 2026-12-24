@@ -59,7 +59,7 @@ export function startAreaMap() {
     el.type = 'button';
     el.className = 'spot';
     const color = areas.find((a) => a.slug === p.area)?.pin;
-    if (color) el.style.setProperty('--spot', color);
+    if (color) el.style.setProperty('--spot', color); else el.classList.add('city'); // Portland's carry the city flag
     el.setAttribute('aria-label', p.name);
     const body = document.createElement('div');
     const a = Object.assign(document.createElement('a'), { href: p.href, textContent: p.name });
