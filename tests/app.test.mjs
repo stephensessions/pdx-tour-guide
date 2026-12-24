@@ -148,8 +148,24 @@ await test('add to home screen: Android gets one tap when the browser allows it,
   await context.close();
 });
 
-await test('add to home screen: never on a computer, inside another app, or once added', async () => {
-  for (const o of [{ isMobile: false, hasTouch: false }, { userAgent: `${IPHONE} Instagram 400.0` }, { userAgent: IPHONE, added: true }]) {
+await test('add to computer: each browser gets its own steps, and one click where allowed', async () => {
+  const desk = { isMobile: false, hasTouch: false, viewport: { width: 1280, height: 800 }, firstVisit: true };
+  const win = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)', mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', chrome = 'AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Safari/537.36';
+  for (const [name, userAgent, want] of [['chrome', `${win} ${chrome}`, /Install page as app/], ['edge', `${win} ${chrome} Edg/148.0.0.0`, /Install this site as an app/], ['mac-chrome', `${mac} ${chrome}`, /Install page as app/], ['mac-safari', `${mac} AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Safari/605.1.15`, /Add to Dock/], ['firefox', `${win.replace(')', '; rv:148.0)')} Gecko/20100101 Firefox/148.0`, /Chrome or Edge/]]) {
+    const { context, page } = await phone({ ...desk, userAgent });
+    await page.goto(SITE); const box = page.locator('#add-box'); await box.waitFor();
+    const text = await box.innerText(); assert.match(text, want, name); assert.match(text, /to your computer/, name); assert.doesNotMatch(text, /home screen/i, name);
+    if (name === 'mac-safari') await shot(page, 'add-computer');
+    if (name === 'chrome') {
+      await page.evaluate(() => { const e = new Event('beforeinstallprompt', { cancelable: true }); e.prompt = async () => { window.asked = true; }; e.userChoice = Promise.resolve({ outcome: 'dismissed' }); dispatchEvent(e); });
+      await page.locator('#add-now').click(); await box.waitFor({ state: 'hidden' }); assert.ok(await page.evaluate(() => window.asked)); assert.equal(await page.locator('#add-link').innerText(), 'Add to computer');
+    }
+    await context.close();
+  }
+});
+
+await test('add to home screen: never inside another app or once added', async () => {
+  for (const o of [{ userAgent: `${IPHONE} Instagram 400.0` }, { userAgent: IPHONE, added: true }]) {
     const { added, ...options } = o; const { context, page } = await phone({ firstVisit: true, ...options });
     if (added) await context.addInitScript(() => Object.defineProperty(navigator, 'standalone', { value: true }));
     await page.goto(SITE); await page.waitForTimeout(300);
@@ -342,6 +358,18 @@ await test('Portland map: pick a part, open a pin, go back, find me', async () =
   await page.goBack(); await page.waitForTimeout(600);
   assert.ok(await page.getByRole('link', { name: 'North Portland', exact: true }).isVisible());
   assert.ok(page.url().endsWith('/map/'));
+  await context.close();
+});
+
+await test('no map graphics: every area can still be opened', async () => {
+  const { context, page } = await phone({ viewport: { width: 320, height: 568 } });
+  await context.addInitScript(() => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : real.call(this, kind, ...rest); }; });
+  for (const [p, next] of [['map', 'places/in'], ['places', 'places/in'], ['neighborhoods', 'neighborhoods']]) {
+    await page.goto(`${SITE}/${p}/`); await page.locator('.no-map').waitFor();
+    if (p === 'map') await shot(page, 'no-map-320');
+    assert.equal(await page.locator('.no-map a').count(), 13);
+    await page.locator('.no-map a').last().tap(); await page.waitForURL(`${SITE}/${next}/*/`);
+  }
   await context.close();
 });
 

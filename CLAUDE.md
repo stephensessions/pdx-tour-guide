@@ -1,6 +1,6 @@
 # Rules for this repo
 
-- **Ease for guests comes first.** No sign-in screen or welcome tour. The only pop-up is "Add to your home screen", which Stephen asked for: once per phone, on Home, easy to close. If ease and collecting emails conflict, ease wins.
+- **Ease for guests comes first.** No sign-in screen or welcome tour. The only pop-up is "Add to your home screen", which Stephen asked for: once per phone or computer, on Home, easy to close. If ease and collecting emails conflict, ease wins.
 - **Work on `draft`.** `main` is the live app and changes only when Stephen approves.
 - **This repo is public.** No keys, no private notes, no visitor data.
 - **Every fact needs a source and a check date.** The build fails on a place without them. Never invent quotes, legends, reviews or personal tips.

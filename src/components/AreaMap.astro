@@ -36,6 +36,8 @@ const { title, prompt, to, list, pins = [] } = Astro.props;
   h1 { font-size: 1.625rem; } header p { color: var(--soft); line-height: 1.35; }
   .frame { position: relative; flex: 1; min-height: 0; border-top: 1px solid var(--line); }
   #map { position: absolute; inset: 0; }
+  #map :global(.no-map) { height: 100%; overflow: auto; padding: 1rem; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 0.625rem; }
+  #map :global(.no-map p) { width: 100%; } #map :global(.no-map a) { min-height: 2.75rem; }
   .top { position: absolute; z-index: 2; left: 0.75rem; right: 3.5rem; top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; pointer-events: none; }
   .chip { pointer-events: auto; min-height: 2.75rem; padding: 0.25rem 0.875rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--bridge); font-weight: 700; font-size: var(--small); }
   .chip:hover { border-color: var(--bridge); }

@@ -20,7 +20,18 @@ export function startAreaMap() {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let picked: Area | undefined;
 
-  const map = createMap(box, { center: [-122.665, 45.545], zoom: 9.4, minZoom: 5.5 });
+  let map: ReturnType<typeof createMap>;
+  try { map = createMap(box, { center: [-122.665, 45.545], zoom: 9.4, minZoom: 5.5 }); } catch (e) {
+    // Some phones turn off the graphics maps need, such as iPhones in Lockdown Mode. Plain buttons still get people in.
+    console.warn('Map:', (e as Error).message);
+    const list = Object.assign(document.createElement('nav'), { className: 'no-map' });
+    list.setAttribute('aria-label', 'Areas');
+    const note = Object.assign(document.createElement('p'), { textContent: "This browser can't show the map. Pick an area instead." });
+    list.append(note, ...areas.map((a) => Object.assign(document.createElement('a'), { className: `area ${a.kind}`, href: `${stay ? '/places/in/' : to}${a.slug}/`, textContent: a.full })));
+    box.replaceChildren(list);
+    for (const el of [back, wide, find]) el.hidden = true;
+    return;
+  }
   map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
   map.on('error', (e) => {
     console.warn('Map:', e.error?.message);

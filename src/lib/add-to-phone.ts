@@ -1,5 +1,5 @@
-// The "Add to your home screen" pop-up on Home.
-// Android browsers can offer a one-tap button. iPhones have no such button for websites, so they get steps.
+// The "Add to your home screen" pop-up on Home, for phones and computers.
+// Chrome and Edge can offer a one-tap button. Apple's browsers and Firefox cannot, so they get steps.
 const KEY = 'pdx-add-to-phone';
 type InstallEvent = Event & { prompt(): Promise<void>; userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }> };
 
@@ -15,14 +15,21 @@ export function startAddToPhone() {
   const ua = navigator.userAgent;
   const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const onHomeScreen = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
-  const touch = matchMedia('(pointer: coarse)').matches;
+  const computer = !apple && !/Android/.test(ua) && !matchMedia('(pointer: coarse)').matches;
   // Browsers inside other apps cannot add anything to the home screen.
   const insideApp = /FBAN|FBAV|Instagram|Line\/|; wv\)/.test(ua);
-  if (onHomeScreen || !touch) return;
+  if (onHomeScreen) return;
+  const steps = insideApp ? 'inside-app' : apple ? 'apple' : !computer ? 'android'
+    : /Edg\//.test(ua) ? 'edge' : /Chrome\//.test(ua) ? 'chrome' : /Macintosh/.test(ua) && /Version\/.*Safari/.test(ua) ? 'mac-safari' : 'other-computer';
+  if (computer) {
+    document.getElementById('add-title')!.textContent = 'Add this guide to your computer';
+    document.getElementById('add-why')!.textContent = "Open it with one click, like any other app. It's free, with no sign-up.";
+    link.textContent = add.textContent = 'Add to computer';
+  }
 
   let offer: InstallEvent | null = null;
   const draw = () => {
-    const kind = offer ? 'one-tap' : insideApp ? 'inside-app' : apple ? 'apple' : 'android';
+    const kind = offer ? 'one-tap' : steps;
     for (const el of box.querySelectorAll<HTMLElement>('[data-for]')) el.hidden = el.dataset.for !== kind;
     add.hidden = !offer;
     close.textContent = offer ? 'Not now' : 'Close';
