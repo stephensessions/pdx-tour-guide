@@ -52,4 +52,4 @@ Every event in `events.ts` stays in the list from year to year. Set `dates` only
 
 ## Credits
 
-City boundaries: City of Portland open data. Map data © OpenStreetMap contributors. Tiles by OpenFreeMap and OpenMapTiles. Typeface: Overpass.
+City boundaries: City of Portland open data. Map data © OpenStreetMap contributors. Tiles by OpenFreeMap and OpenMapTiles. Typeface: Figtree.

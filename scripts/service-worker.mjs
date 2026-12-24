@@ -29,7 +29,7 @@ export function serviceWorker() {
         await preload(root);
         const all = (await readdir(path.join(root, '_astro'))).filter((f) => !f.endsWith('.map'));
         // The font package ships every alphabet. The guide is in English, so Latin is enough.
-        const files = all.filter((f) => !/\.woff2$/.test(f) || /overpass-latin-wght-normal/.test(f)).map((f) => `/_astro/${f}`);
+        const files = all.filter((f) => !/\.woff2$/.test(f) || /figtree-latin-wght-normal/.test(f)).map((f) => `/_astro/${f}`);
         const big = /map|walk|worker/i;
         const shell = ['/', '/offline/', '/saved/', ...files.filter((f) => /\.(css|woff2)$/.test(f) || !big.test(f))];
         const source = await readFile(new URL('./sw.template.js', import.meta.url), 'utf8');
