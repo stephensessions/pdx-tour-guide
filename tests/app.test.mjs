@@ -22,6 +22,8 @@ const layers = {
   water: [f('Polygon', [[[-122.6722, 45.50], [-122.668, 45.535], [-122.663, 45.535], [-122.667, 45.50], [-122.6722, 45.50]]], { class: 'river' })],
   park: [f('Polygon', [[[-122.6735, 45.512], [-122.6697, 45.525], [-122.6693, 45.525], [-122.6728, 45.512], [-122.6735, 45.512]]], { class: 'park' })],
   transportation: streets,
+  waterway: [f('LineString', [[-122.669, 45.35], [-122.668, 45.65]], { class: 'river', name: 'Willamette River' }), f('LineString', [[-122.9, 45.62], [-122.3, 45.56]], { class: 'river', name: 'Columbia River' })],
+  transportation_name: [['5', [[-122.665, 45.3], [-122.664, 45.7]]], ['405', [[-122.685, 45.5], [-122.685, 45.54]]], ['84', [[-122.664, 45.53], [-122.3, 45.54]]], ['205', [[-122.56, 45.4], [-122.56, 45.7]]]].map(([ref, line]) => f('LineString', line, { class: 'motorway', network: 'us-interstate', ref })),
 };
 const index = Object.fromEntries(Object.entries(layers).map(([k, features]) => [k, new geojsonvt({ type: 'FeatureCollection', features }, { maxZoom: 14, extent: 4096 })]));
 const tile = (z, x, y) => {
@@ -68,10 +70,11 @@ async function mapDrawn(page, route = true) {
     const img = await createImageBitmap(new Blob([bytes], { type: 'image/png' }));
     const c = new OffscreenCanvas(img.width, img.height), x = c.getContext('2d'); x.drawImage(img, 0, 0);
     const d = x.getImageData(0, 0, img.width, img.height).data, near = (i, r, g, b) => Math.abs(d[i] - r) + Math.abs(d[i + 1] - g) + Math.abs(d[i + 2] - b) < 12;
-    let streets = 0, line = 0; for (let i = 0; i < d.length; i += 4) { if (near(i, 255, 255, 255)) streets++; if (near(i, 163, 62, 43)) line++; }
-    return { streets, line };
+    let streets = 0, line = 0, river = 0, freeway = 0; for (let i = 0; i < d.length; i += 4) { if (near(i, 255, 255, 255)) streets++; if (near(i, 163, 62, 43)) line++; if (near(i, 31, 111, 181)) river++; if (near(i, 17, 17, 17)) freeway++; }
+    return { streets, line, river, freeway };
   }, png);
   assert.ok(seen.streets > 2000, `streets are missing from the map: ${JSON.stringify(seen)}`);
+  if (!route) assert.ok(seen.river > 1500 && seen.freeway > 500, `rivers or freeways are missing from the map: ${JSON.stringify(seen)}`);
   if (route) assert.ok(seen.line > 1500, `route is missing from the map: ${JSON.stringify(seen)}`);
   assert.equal(await page.locator('.note').count(), 0, 'map reported a problem');
 }
@@ -308,6 +311,15 @@ await test('all three sections open to the map with six parts, and zoom out to s
     assert.ok(await page.getByRole('link', { name: 'South Portland', exact: true }).isVisible());
     await context.close();
   }
+});
+
+await test('both rivers and the three freeways show on every map, close and far', async () => {
+  const { context, page } = await phone({ reducedMotion: 'reduce' });
+  for (const p of ['map', 'neighborhoods', 'places']) {
+    await page.goto(`${SITE}/${p}/`); await page.waitForTimeout(1500); await mapDrawn(page, false);
+    if (p === 'map') await shot(page, 'rivers-city');
+  }
+  await context.close();
 });
 
 await test('tapping the colored shape itself opens that part', async () => {
