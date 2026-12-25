@@ -1,0 +1,14 @@
+---
+name: Salmon Creek Greenway
+summary: Three flat miles of paved trail through a wide green marsh.
+order: 121
+at: [-122.673611, 45.710556]
+area: Vancouver
+region: vancouver
+entry: Free
+setting: Outdoors
+tip: There's a parking fee at the pond in summer.
+---
+It has three miles of trail and no hills at all. Your legs will wait suspiciously for the catch.
+
+The trail follows Salmon Creek through wetlands on the north side of Vancouver. It's paved, wide and busy with strollers, bikes and dogs on leashes. The fields on both sides flood in winter, which the ducks consider an improvement. At the east end is Klineline Pond, with a sandy swimming beach, picnic shelters and a splash pad in summer.

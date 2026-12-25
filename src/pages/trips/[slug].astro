@@ -25,6 +25,6 @@ if (daily.length !== trip.days.length) throw new Error(`${trip.name}: ${trip.day
     </section>
   ))}
   {extra.map((e) => <p>{e.bold && <strong>{e.bold}</strong>} {e.rest}</p>)}
-  <p class="quiet">Each place's own page has its details and sources. Opening days change, so check them before you set off.</p>
+  <p class="quiet">Each place's own page has its details. Opening days change, so check them before you set off.</p>
 </Base>
 <style>section { padding-top: var(--s3); } section > * + * { margin-top: 0.625rem; }</style>

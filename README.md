@@ -43,7 +43,7 @@ Every event in `events.ts` stays in the list from year to year. Set `dates` only
 
 - [ ] Test on a real iPhone and a real Android phone, including airplane mode
 - [ ] Walk all twelve routes and correct them
-- [ ] Find sources for the 185 entries held back, and official links for 180 more
+- [ ] Find official links for the places without one
 - [ ] Photos, through Image-Dropper
 - [ ] Accounts, favorites and the email list. Downloads are open to everyone until then
 - [ ] Automatic event sources

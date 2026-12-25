@@ -1,0 +1,14 @@
+---
+name: Kenton
+summary: A small main street that was built by a meat company, with a giant lumberjack at the end.
+order: 115
+at: [-122.69508, 45.59006]
+area: Kenton
+part: north
+entry: Free
+setting: Both
+tip: The MAX Yellow Line stops right beside Paul Bunyan.
+---
+Kenton is a neighborhood built for the meat business. It has recovered nicely.
+
+In the early 1900s, the Swift company opened a big packing plant near the Columbia River and needed homes for its workers. Kenton grew up around it. The old main street, Denver Avenue, still has buildings made of concrete blocks shaped to look like stone. Now they hold cafes, bars and small shops. Paul Bunyan stands at the north end, keeping an eye on things.

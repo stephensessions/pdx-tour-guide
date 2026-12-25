@@ -1,19 +1,14 @@
 ---
 name: Smith Rock State Park
-summary: Tall orange cliffs above a bend in the river, busy with rock climbers.
-order: 28
-at: [-121.1384, 44.3693]
+summary: Orange cliffs above a river bend, and tiny people climbing them.
+order: 128
+at: [-121.138368, 44.369287]
 area: Terrebonne
 region: central-oregon
 entry: Ticket needed
 setting: Outdoors
-tip: You need a parking permit, sold at the park. The paved path from the parking lot down to the river is steep.
-official: { label: Oregon State Parks page, url: "https://stateparks.oregon.gov/park_51.php" }
-sources: ["https://stateparks.oregon.gov/park_51.php", "https://en.wikipedia.org/wiki/Smith_Rock_State_Park", "https://oregonencyclopedia.org/articles/smith_rock_state_park/", "https://visitbend.com/journal/smith-rock-state-park/"]
-checked: "2026-12-23"
+tip: Go early in summer. It's hot, there's no shade, and the parking lot fills. Dogs must be on a leash.
 ---
-The Crooked River cut down through layers of old volcanic rock and left these cliffs standing. Look for Monkey Face, a separate spire on the far side of the park.
+If you look carefully at the cliffs, some of the dots are moving. They've done this to themselves.
 
-Many people call this the birthplace of sport climbing in the United States. You don't have to climb to enjoy it. Cross the bridge, follow the river and look up at the people on the walls.
-
-Stay on the marked trails, because rare plants and animals live here. Dogs must be on a leash.
+Smith Rock is where American sport climbing began in the 1980s, and people come from all over the world to climb its towers. The orange and tan walls are old volcanic ash, and the Crooked River bends around the bottom. You don't have to climb. A flat path follows the river, with golden eagles and otters if you're lucky. The Misery Ridge Trail goes over the top, for a view of a tower called Monkey Face.

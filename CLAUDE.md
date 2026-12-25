@@ -3,13 +3,13 @@
 - **Ease for guests comes first.** No sign-in screen or welcome tour. The only pop-up is "Add to your home screen", which Stephen asked for: once per phone or computer, on Home, easy to close. If ease and collecting emails conflict, ease wins.
 - **Work on `draft`.** `main` is the live app and changes only when Stephen approves.
 - **This repo is public.** No keys, no private notes, no visitor data.
-- **Every fact needs a source and a check date.** The build fails on a place without them. Never invent quotes, legends, reviews or personal tips.
+- **A missing source does not hold a page back** (Stephen, 2026-12-24). List sources where we have them. Never make up a fact, and keep every safety warning. Never invent quotes, legends, reviews or personal tips.
 - **No exact prices or opening hours.** Link to the official page. Entries with no official link yet say "check before you go".
 - **Events show only with dates the organizer has confirmed for this year.** The "Every year" list gives only the usual time of year.
 - A place inside Portland gets its part of town from its coordinates. A place outside needs a `region` from `src/data/areas.ts`.
 - Mill Ends Park is no longer the world's smallest park, the Skidmore Fountain MAX station is closed, and the Waterfront Blues Festival has ended. Older sources get these wrong.
 - Do not show photos or drawings of the Portlandia statue. The sculptor kept the copyright.
-- **Words come from the copy batches, not from hand edits.** Places, neighborhoods, areas, walks, trips, tips and 40 trivia questions are loaded by `python3 scripts/import-copy.py <folder>`. Change the batch, then run it again. Never show a `[NEED: ...]` gap. Entries with no source stay out.
+- **Words come from the copy batches, not from hand edits.** Places, neighborhoods, areas, walks, trips, tips and 40 trivia questions are loaded by `python3 scripts/import-copy.py <folder>`. Change the batch, then run it again. Never show a `[NEED: ...]` gap.
 - **Stephen's copy rules:** never print two versions of a disputed fact. No "Skip it if" lines, and no negatives about a place unless the story is how it was fixed. Safety and access notes stay. No jokes on memorials, disasters or living cultures.
 - Plain words, short sentences, no hype. No gradients, glows or blur. Keep color contrast at WCAG AA.
 - Scripts and styles must stay in separate files. The security policy in `public/_headers` blocks inline scripts.

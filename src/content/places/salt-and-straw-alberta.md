@@ -1,0 +1,14 @@
+---
+name: Salt & Straw on Alberta
+summary: The first shop of an ice cream company that has tried almost everything.
+order: 116
+at: [-122.644123, 45.559246]
+area: Alberta
+part: northeast
+entry: Free to browse
+setting: Indoors
+tip: The line moves faster than it looks.
+---
+At some point, someone here put turkey in ice cream, and people lined up for it.
+
+Salt & Straw began in 2011 as a pushcart, run by two cousins, Kim and Tyler Malek. The first shop opened on Alberta Street soon after. They work with local farmers, bakers and brewers, and the menu changes every month. Some flavors are gentle, such as sea salt with caramel ribbons. Others involve blue cheese and pears. You can taste as many as you like before choosing.

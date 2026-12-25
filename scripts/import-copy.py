@@ -1,6 +1,6 @@
 """Loads the approved copy into the app: python3 scripts/import-copy.py <folder with batch-*.md>   (needs pyyaml)
 
-Entries with no source stay out, and are listed at the end. Gaps marked [NEED: ...] never reach the app.
+Entries with no source go in too (Stephen, 2026-12-24), and are counted at the end. Gaps marked [NEED: ...] never reach the app.
 The copy's own notes are private, so keep its folder outside this public repo.
 """
 import json, re, sys
@@ -54,7 +54,8 @@ def official(v): return v if isinstance(v, dict) and '[NEED' not in str(v) else 
 
 # --- places and the neighborhoods written in the same format ---
 existing = {p.stem: yaml.safe_load(p.read_text().split('---')[1]) for p in PLACES.glob('*.md')}
-places, hoods, held = {}, [], []
+places, hoods = {}, []
+NO_PIN = {'heron-pointe-wetlands'}  # the pin sits on private homes. In lists only, until it's moved to the path
 PARTS = {15: 'north', 16: 'northeast', 17: 'southeast', 18: 'south', 19: 'southwest', 20: 'northwest'}
 for f in sorted(COPY.glob('batch-*.md')):
     n = int(f.stem[6:])
@@ -65,17 +66,18 @@ for f in sorted(COPY.glob('batch-*.md')):
         d, body = yaml.safe_load(m[1]), m[2].strip()
         assert '[NEED' not in body, slug
         if slug == 'belmont': body = body.replace("Closer to the river there's Avalon", "There's also Avalon")  # the map says otherwise; waiting for Stephen
-        if not d.get('sources') or '[NEED' in str(d.get('checked')): held.append(slug); continue
-        at = d['at'] if isinstance(d['at'], list) else None
+        d['sources'] = d.get('sources') or []
+        d['checked'] = None if '[NEED' in str(d.get('checked')) else str(d['checked'])
+        at = d['at'] if isinstance(d['at'], list) and slug not in NO_PIN else None
         if 'in_a_sentence' in d:
-            hoods.append(dict(name=d['name'], sentence=d['in_a_sentence'], at=at, text=paras(body), start=clean(d['start_here']), look=clean(d['look_for']) or [], goodFor=clean(d['good_for']), places=d['linked_places'], official=official(d['official']), sources=d['sources'], checked=str(d['checked'])))
+            hoods.append(dict(name=d['name'], sentence=d['in_a_sentence'], at=at, text=paras(body), start=clean(d['start_here']), look=clean(d['look_for']) or [], goodFor=clean(d['good_for']), places=d['linked_places'], official=official(d['official']), sources=d['sources'], checked=d['checked']))
             continue
         says = re.findall(r'^Part of the city: `(\w+)`', s[:m.start()], re.M)
         e = dict(name=d['name'], summary=d['summary'], order=d.get('order') or 100 + n, at=at, area=d['area'], region=d.get('region'), part=None if d.get('region') else PARTS.get(n) or ({'citywide': None}.get(says[-1], says[-1]) if says else None),
                  entry=d['entry'], setting=d['setting'], tip=clean(d.get('tip')), official=official(d['official']), when=clean(d.get('when')), time_needed=clean(d.get('time_needed')), best_time=clean(d.get('best_time')),
-                 getting_there=clean(d.get('getting_there')), access=clean(d.get('access')), dogs=clean(d.get('dogs')), good_for=clean(d.get('good_for')), look_for=clean(d.get('look_for')), nearby=d.get('nearby'), sources=d['sources'], checked=str(d['checked']))
+                 getting_there=clean(d.get('getting_there')), access=clean(d.get('access')), dogs=clean(d.get('dogs')), good_for=clean(d.get('good_for')), look_for=clean(d.get('look_for')), nearby=d.get('nearby'), sources=d['sources'] or None, checked=d['checked'] if d['sources'] else None)
         places[slug] = ({k: v for k, v in e.items() if v is not None}, body)
-kept = sorted(set(existing) - set(places))  # the new version has no source yet, so the sourced one already in the app stays
+kept = sorted(set(existing) - set(places))  # in the app, but not in this folder
 for p in PLACES.glob('*.md'):
     if p.stem not in kept: p.unlink()
 for slug, (d, body) in places.items():
@@ -101,7 +103,7 @@ for m in re.finditer(r'^##+ .*?\(`([\w-]+)`\)\n\n```text\n(.*?)```\n(.*?)(?=^#|\
     intros[m[1]] = dict(text=paras(m[2]), trip=clean(trip), sources=links(m[3]))
 
 for slug, a in intros.items():  # the newest introductions rest on their region's own entries
-    if not a['sources']: a['sources'] = list(dict.fromkeys(u for d, _ in places.values() if d.get('region') == slug for u in d['sources']))[:6]
+    if not a['sources']: a['sources'] = list(dict.fromkeys(u for d, _ in places.values() if d.get('region') == slug for u in d.get('sources', [])))[:6]
 
 # --- trips, batch 6 ---
 trips = []
@@ -123,7 +125,7 @@ for w in re.split(r'^# Walk \d+\. ', batch(8), flags=re.M)[1:]:
         assert '[NEED' not in story
         found = EARLIER.get(s.split('\n')[0].strip(), []) + links(src)
         for slug, (d, _) in places.items() if not found else ():  # a stop at a listed place shares that place's sources
-            if d.get('at') and close(at, d['at']): found += [u for u in d['sources'] if u not in found]
+            if d.get('at') and close(at, d['at']): found += [u for u in d.get('sources', []) if u not in found]
         look = field('Look for', s)
         nxt = re.sub(r' *\[NEED.*?\]', '', field('Next', s) or '') or None
         out['stops'].append(dict(name=s.split('\n')[0].strip(), at=at, story=paras(story), look=None if '[NEED for "Look for"' in s else clean(look), next=nxt, where=clean(field('Where', s)), sources=found))
@@ -158,7 +160,7 @@ for name, data in dict(neighborhoods=hoods, areas=intros, trips=trips, walks=wal
     (OUT / f'{name}.json').write_text(text + '\n')
 print(f'{len(places)} places, {len(hoods)} neighborhoods, {len(intros)} introductions, {len(trips)} trips, {len(walks)} walks ({sum(len(w["stops"]) for w in walks)} stops), {len(trivia)} questions, {len(tips)} + {len(airport)} tips')
 print('kept as they were:', kept)
-print(f'{sum("official" not in d for d, _ in places.values())} places have no official link. {len(held)} entries held back, with no source.')
+print(f'{sum("official" not in d for d, _ in places.values())} places have no official link. {sum("sources" not in d for d, _ in places.values())} have no source.')
 for w in walks:
     for s in w['stops']:
         if not s['sources']: print('no source on stop:', w['slug'], '|', s['name'])

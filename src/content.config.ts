@@ -2,9 +2,9 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// The build stops if a page has no source or no check date.
-const sources = z.array(z.url()).min(1);
-const checked = z.iso.date();
+// Sources are welcome but not required (Stephen, 2026-12-24). A page that lists them needs the date they were looked at.
+const sources = z.array(z.url()).min(1).optional();
+const checked = z.iso.date().optional();
 const line = z.string().refine((s) => !s.includes('[NEED'), 'has an unfilled gap').optional();
 const lines = z.array(z.string()).optional();
 
@@ -26,6 +26,6 @@ const places = defineCollection({
     time_needed: line, best_time: line, getting_there: line, access: line, dogs: line, look_for: line,
     good_for: lines, nearby: lines,
     sources, checked,
-  }),
+  }).refine((p) => !p.sources === !p.checked, 'sources and checked go together'),
 });
 export const collections = { places };

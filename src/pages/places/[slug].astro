@@ -37,5 +37,5 @@ const visit = [['Getting there', p.getting_there], ['Access', p.access], ['Dogs'
   {p.at && <p><a class="button" href={`https://www.google.com/maps/dir/?api=1&destination=${p.at[1]},${p.at[0]}`}>Get directions</a></p>}
   {near.length > 0 && <><h2>Nearby</h2><ul class="links">{near.map((n) => <li><a href={`/places/${n.id}/`}>{n.name}</a></li>)}</ul></>}
   {area && <p><a href={`/places/in/${area.slug}/`}>More places in {named ? area.full : 'this area'}</a></p>}
-  <Sources sources={p.sources} checked={p.checked} />
+  {p.sources && p.checked && <Sources sources={p.sources} checked={p.checked} />}
 </Base>
