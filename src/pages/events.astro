@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import { events } from '../data/events';
+import { allPlaces } from '../lib/places';
+const yearly = (await allPlaces()).filter((p) => p.when).sort((a, b) => a.name.localeCompare(b.name));
 const shown = events.filter((e) => e.dates).sort((a, b) => a.dates!.start.localeCompare(b.dates!.start));
 const updated = events.map((e) => e.checked).sort().at(-1)!;
 const day = (d: string, year = false) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: year ? 'numeric' : undefined, timeZone: 'UTC' }).replace(/ (\d+)/, '\u00a0$1');
@@ -21,7 +23,10 @@ const day = (d: string, year = false) => new Date(`${d}T12:00:00Z`).toLocaleDate
       </li>
     ))}
   </ul>
-  <p class="quiet">List last checked {day(updated, true)}. Plans change, so look at the event's own page before you go.</p>
+  <h2>Every year</h2>
+  <p>These come back each year. We give the usual time, so check the dates before you plan around one.</p>
+  <ul class="list">{yearly.map((p) => <li><a class="row" href={`/places/${p.id}/`}><strong>{p.name}</strong>{p.when}<br /><span class="quiet">{p.area}.</span></a></li>)}</ul>
+  <p class="quiet">Dates above last checked {day(updated, true)}. Plans change, so look at the event's own page before you go.</p>
 </Base>
 <script>
   // Sort events by today's date in Portland, wherever the visitor is.

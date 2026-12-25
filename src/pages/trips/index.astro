@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import { trips } from '../../data/trips';
+---
+<Base title="Ready-made Portland trip plans | PDX Tour Guide" description="Short trip plans for Portland, Oregon: a first visit, families, no car, free things, rainy days, and the city with nature.">
+  <h1>Trip Type</h1>
+  <p class="lead">Every trip here is made of places in this guide, put in an order that makes sense on a map. Follow one exactly, swap the days around, or steal the good parts.</p>
+  <ul class="list">
+    {trips.map((t) => <li><a class="row" href={`/trips/${t.slug}/`}><strong>{t.name}</strong>{t.summary}<br /><span class="quiet">{t.length}. {t.pace}.</span></a></li>)}
+  </ul>
+</Base>

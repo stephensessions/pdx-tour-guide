@@ -1,16 +1,30 @@
 ---
 name: The Grotto
-summary: A Catholic garden sanctuary with a cave shrine cut into a cliff.
+summary: A peaceful Catholic garden with a shrine carved into a cliff, founded in thanks for an answered prayer.
 order: 12
 at: [-122.5734, 45.5533]
 area: Northeast Portland
 entry: Free to browse
 setting: Outdoors
-tip: The lower level is free. The gardens on top of the cliff have a fee, and an elevator takes you up.
-official: { label: The Grotto's website, url: "https://thegrotto.org/" }
-sources: ["https://www.travelportland.com/attractions/the-grotto/", "https://oregonencyclopedia.org/articles/grotto_the/"]
-checked: "2026-12-23"
+tip: The lower gardens are free. The upper gardens need a ticket, which includes the elevator up the cliff.
+official: {label: The Grotto's website, url: 'https://thegrotto.org/'}
+time_needed: 1 to 2 hours
+best_time: Late spring and early summer for flowers, December for lights
+getting_there: Bus 12 stops outside on Sandy Boulevard. There is a parking lot.
+access: The Grotto says all areas are wheelchair accessible. Paths are paved, with some gentle slopes and uneven spots. Restrooms are on both levels.
+dogs: On a leash on the lower level only. Service animals can go everywhere.
+good_for: [a quiet hour, gardens, reflection]
+look_for: The brick labyrinth in the Peace Garden, on the upper level.
+nearby: []
+sources: ['https://oregonencyclopedia.org/articles/grotto_the/', 'https://www.travelportland.com/attractions/the-grotto/', 'https://thegrotto.org/visit/faq-garden-etiquette/']
+checked: '2026-12-23'
 ---
-The Grotto covers 62 acres at the foot and the top of a 110-foot basalt cliff. The cave was carved out in 1923 to serve as an outdoor church. Inside is a marble copy of Michelangelo's *Pietà*.
+In 1892 a boy named Ambrose Mayer prayed that his sick mother would live. She did. He grew up to become a priest, and he founded this place to give thanks.
 
-People of every faith, or none, are welcome. It is still a place of prayer, so keep voices low near the shrine.
+He found a cliff on the edge of the city that belonged to a railroad. The land was bought in 1923, and a cave was carved into the foot of the rock. The first Mass was held here in May 1924.
+
+Inside the cave is a marble copy of Michelangelo's *Pietà*, which shows Mary holding the body of Jesus. More than 100 other statues stand among the trees across 62 acres.
+
+The gardens are on two levels, with 110 feet of cliff between them. Ride the elevator to the top and find the Meditation Chapel, which has a wall of glass. From there you look out over the Columbia River valley, toward the Cascade Range and Mount St. Helens.
+
+People still come here to pray, so keep your voice low near the cave and the chapels. In December, the paths are lit for the Festival of Lights, with concerts in the evenings.

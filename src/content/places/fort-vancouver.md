@@ -1,17 +1,32 @@
 ---
 name: Fort Vancouver
-summary: A rebuilt fur trading fort that once ran the whole Northwest trade.
+summary: A rebuilt fur trading post where people from around the world once lived and worked.
 order: 20
 at: [-122.6566, 45.6257]
 area: Vancouver, Washington
 region: vancouver
 entry: Free to browse
 setting: Both
-tip: The grounds are free to walk. Some parts have a fee.
-official: { label: National Park Service page, url: "https://www.nps.gov/fova/" }
-sources: ["https://www.nps.gov/fova/learn/historyculture/hbcfort1.htm", "https://www.visitvancouverwa.com/things-to-do/historic-sites-and-museums/fort-vancouver/", "https://historicforts.com/visiting-fort-vancouver-wa/"]
-checked: "2026-12-23"
+tip: The grounds, visitor center and air museum are free. The rebuilt fort needs a ticket for ages 16 and up.
+official: {label: National Park Service page, url: 'https://www.nps.gov/fova/'}
+time_needed: 2 to 3 hours
+best_time: Spring and summer, when the garden is growing
+access: The Park Service lists wheelchair access, accessible restrooms and wheelchairs to borrow.
+dogs: On a leash in the grounds. Not inside the fort, visitor center or air museum.
+good_for: [history, children, a half-day trip]
+look_for: The blacksmiths, who show how iron tools were made in the 1800s.
+nearby: []
+sources: ['https://www.nps.gov/places/fortvancouver.htm', 'https://www.visitvancouverwa.com/things-to-do/historic-sites-and-museums/fort-vancouver/', 'https://www.recreation.gov/sitepass/2708']
+checked: '2026-12-23'
 ---
-The Hudson's Bay Company of London set up its western headquarters here in 1825. From this spot it controlled trade from Alaska to California.
+There are two Vancouvers, and this is the one that keeps having to explain itself.
 
-The wooden stockade you see is a careful copy of the original. Nearby are old Army barracks, a small airfield and a land bridge you can walk or bike.
+In the 1840s, the fort here had the largest Native Hawaiian community outside Hawaii. They worked beside French Canadians, Scots, Irish, English and Métis people, and members of more than 25 Native nations.
+
+The fort was British. The Hudson's Bay Company of London opened it in 1825 and ran its western fur trade from here. This is the homeland of the Cowlitz and Chinook peoples.
+
+In 1846, a treaty put the fort inside the United States. The company left in 1860, and a fire destroyed the empty buildings in 1866. By 1947 there was only an open field. An archaeologist came to look for the fort, and he found where it had stood.
+
+What you see today is a copy of the fort as it was in 1845. On some days, blacksmiths in period clothes work at the forge.
+
+There's more outside the walls. Look at old planes at Pearson Air Museum, or cross the Land Bridge, a mile-long path that leads to the Columbia River.

@@ -1,0 +1,16 @@
+---
+name: Columbia Gorge Museum
+summary: A riverside museum with a giant fish wheel and 4,000 rosaries.
+order: 122
+at: [-121.8983, 45.6879]
+area: Stevenson, Washington
+region: gorge
+entry: Ticket needed
+setting: Indoors
+tip: Easy to pair with lunch in Stevenson.
+sources: ['https://en.wikipedia.org/wiki/Category:Columbia_River_Gorge']
+checked: '2026-12-24'
+---
+You came to learn about the river. You'll leave talking about the rosaries.
+
+This museum on the Washington side tells the story of the Gorge and the people who have lived in it. There's a tall copy of a fish wheel, a machine that once scooped salmon from the river by the ton, and a steam engine from a sawmill that still turns. There are baskets and tools made by the Cascade people. And there's a collection of about 4,000 rosaries, given by one man who couldn't stop.

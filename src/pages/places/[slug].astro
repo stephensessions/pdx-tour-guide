@@ -2,24 +2,40 @@
 import Base from '../../layouts/Base.astro';
 import Sources from '../../components/Sources.astro';
 import { areas } from '../../data/areas';
-import { areaOf } from '../../lib/areas';
+import { allPlaces } from '../../lib/places';
 import { getCollection, render } from 'astro:content';
-export async function getStaticPaths() { return (await getCollection('places')).map((place) => ({ params: { slug: place.id }, props: { place } })); }
-const { place } = Astro.props;
+export async function getStaticPaths() {
+  const all = await allPlaces();
+  return (await getCollection('places')).map((place) => {
+    const { slug } = all.find((p) => p.id === place.id)!;
+    const near = (place.data.nearby ?? []).map((id) => all.find((p) => p.id === id)!).filter(Boolean).map((p) => ({ id: p.id, name: p.name }));
+    return { params: { slug: place.id }, props: { place, slug, near } };
+  });
+}
+const { place, slug, near } = Astro.props;
 const { data: p } = place;
 const { Content } = await render(place);
-const [lon, lat] = p.at;
-const area = areas.find((a) => a.slug === areaOf(p.name, [lon, lat], p.region))!;
+const area = areas.find((a) => a.slug === slug);
+// "Wine country" and "the Gorge" read oddly after "in".
+const named = area && (area.kind === 'city' || ['vancouver', 'astoria', 'central-oregon', 'southern-oregon', 'eastern-oregon', 'washington'].includes(area.slug));
+const facts = [
+  ['Area', p.area], ['Usual time', p.when], ['Entry', p.entry === 'Varies' ? 'Cost varies' : p.entry], ['Setting', p.setting === 'Both' ? 'Indoors and outdoors' : p.setting],
+  ['Time needed', p.time_needed], ['Best time', p.best_time], ['Good for', p.good_for && p.good_for.join(', ').replace(/^./, (c) => c.toUpperCase())],
+].filter(([, v]) => v);
+const visit = [['Getting there', p.getting_there], ['Access', p.access], ['Dogs', p.dogs]].filter(([, v]) => v);
 ---
 <Base title={`${p.name} | PDX Tour Guide`} description={p.summary}>
-  <p class="crumb"><a href={`/places/#${area.slug}`}>{area.full} on the map</a></p>
+  <p class="crumb">{area ? <a href={`/places/#${area.slug}`}>{area.full} on the map</a> : <a href="/places/all/">All places</a>}</p>
   <h1>{p.name}</h1>
   <p class="lead">{p.summary}</p>
-  <dl class="facts"><dt>Area</dt><dd>{p.area}</dd><dt>Entry</dt><dd>{p.entry}</dd><dt>Setting</dt><dd>{p.setting === 'Both' ? 'Indoors and outdoors' : p.setting}</dd></dl>
   <Content />
+  {p.look_for && <p><strong>Look for:</strong> {p.look_for}</p>}
   {p.tip && <p class="tip"><strong>Tip:</strong> {p.tip}</p>}
-  <p>For today's hours and prices, see <a href={p.official.url}>{p.official.label}</a>.</p>
-  <p><a class="button" href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`}>Get directions</a></p>
-  <p><a href={`/places/in/${area.slug}/`}>More places in {area.kind === 'city' || area.slug === 'vancouver' || area.slug === 'astoria' || area.slug === 'central-oregon' ? area.full : `this area`}</a></p>
+  <h2>Plan your visit</h2>
+  <dl class="facts">{[...facts, ...visit].map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+  {p.official ? <p>For today's hours and prices, see <a href={p.official.url}>{p.official.label}</a>.</p> : <p>Hours, prices and seasons change, so check before you go.</p>}
+  {p.at && <p><a class="button" href={`https://www.google.com/maps/dir/?api=1&destination=${p.at[1]},${p.at[0]}`}>Get directions</a></p>}
+  {near.length > 0 && <><h2>Nearby</h2><ul class="links">{near.map((n) => <li><a href={`/places/${n.id}/`}>{n.name}</a></li>)}</ul></>}
+  {area && <p><a href={`/places/in/${area.slug}/`}>More places in {named ? area.full : 'this area'}</a></p>}
   <Sources sources={p.sources} checked={p.checked} />
 </Base>

@@ -1,17 +1,31 @@
 ---
 name: Silver Falls State Park
-summary: A forest loop past ten waterfalls, four of which you can walk behind.
+summary: Ten waterfalls on one trail, turned into a park by a local photographer with a plan.
 order: 27
 at: [-122.6589, 44.8788]
 area: Near Silverton
 region: willamette-valley
 entry: Ticket needed
 setting: Outdoors
-tip: You pay to park. Dogs are not allowed on the canyon part of the waterfall trail.
-official: { label: Oregon State Parks page, url: "https://stateparks.oregon.gov/park_211.php" }
-sources: ["https://stateparks.oregon.gov/park_211.php", "https://www.oregonhikers.org/field_guide/Trail_of_Ten_Falls_Loop_Hike", "https://www.travelportland.com/region/silver-falls-state-park"]
-checked: "2026-12-23"
+tip: You need a parking permit. National park and Northwest Forest passes don't count here.
+official: {label: Oregon State Parks page, url: 'https://stateparks.oregon.gov/park_211.php'}
+time_needed: 1 hour for South Falls, half a day for the full loop
+best_time: Trails can be icy in winter.
+getting_there: East of Salem, by car.
+access: The North Rim Trail is an accessible path one mile long. The North Canyon area has accessible parking and a restroom.
+dogs: Not on the canyon waterfall trails. On a leash elsewhere.
+good_for: [hikers, children, photographs]
+look_for: The back of a waterfall. The trail goes behind four of them.
+nearby: []
+sources: ['https://stateparks.oregon.gov/park_211.php', 'https://willamettevalley.org/silver-falls-state-park-history', 'https://oregonencyclopedia.org/articles/silver_falls_state_park/']
+checked: '2026-12-23'
 ---
-This is Oregon's largest state park. The full Trail of Ten Falls is a loop of seven to nine miles, depending on the route.
+In the late 1920s, the owner of South Falls pushed junk cars over the edge, and charged people to watch.
 
-Short on time? Start at South Falls. It drops 177 feet, and the path goes right behind the water.
+A photographer from nearby Silverton, June Drake, had a better idea. In 1931 he proposed that Salem's Chamber of Commerce buy the land around the falls and pass it to the state. He worked on it with Samuel Boardman, Oregon's first parks chief, and the park opened in July 1933. Workers from the Civilian Conservation Corps, a jobs program of the 1930s, then built many of its structures.
+
+It worked out well for the waterfalls. The Trail of Ten Falls passes all of them in 7.2 miles, with about 800 feet of climbing.
+
+If you're short on time, go straight to South Falls. It drops 177 feet, and the path leads right behind it, so you can look out through the water. You may get damp.
+
+There are no restrooms on the trails, so stop at the main South Falls parking area first. In winter, watch for ice, and carry a flashlight. The park has very little lighting, and it gets dark early under the trees.

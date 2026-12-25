@@ -1,7 +1,10 @@
+// Tips from the copywriter's batches are added at the end of the airport and tips pages.
+import moreAirport from './copy/airport.json';
+import moreTips from './copy/tips.json';
 export interface Section { heading: string; text: string[]; link?: { label: string; url: string } }
 export interface Guide { title: string; intro: string; sections: Section[]; sources: string[]; checked: string }
 
-export const airport: Guide = {
+const airportFirst: Guide = {
   title: 'PDX Airport Guide',
   intro: 'One terminal, a train to downtown and shops that charge city prices.',
   checked: '2026-12-23',
@@ -22,16 +25,16 @@ export const transit: Guide = {
   checked: '2026-12-23',
   sections: [
     { heading: 'Pay by tapping', text: ['Tap a contactless card or your phone on the green Hop reader every time you board. One adult fare lasts two and a half hours, including transfers.', 'Use the same card or phone all day. Once you reach the price of a day pass, the rest of the day is free.'], link: { label: 'Current fares at TriMet', url: 'https://trimet.org/fares/' } },
-    { heading: 'MAX light rail', text: ['Five color-coded lines meet downtown. The Red Line goes to the airport. Red and Blue both stop at Washington Park, home of the zoo and the gardens.'], link: { label: 'MAX maps and times', url: 'https://trimet.org/max/' } },
+    { heading: 'MAX light rail', text: ['Four color-coded lines meet downtown: Red, Blue, Yellow and Orange. The Green Line now ends at Gateway, so change trains there. The Red Line goes to the airport. Red and Blue both stop at Washington Park, home of the zoo and the gardens.'], link: { label: 'MAX maps and times', url: 'https://trimet.org/max/' } },
     { heading: 'Portland Streetcar', text: ['Good for short hops: the Pearl District, Northwest 23rd, South Waterfront and the Central Eastside.'], link: { label: 'Streetcar map and arrivals', url: 'https://portlandstreetcar.org/' } },
     { heading: 'Washington Park shuttle', text: ['A free shuttle links the MAX station with the rose garden, the Japanese garden and other stops in the park.'], link: { label: 'Explore Washington Park', url: 'https://www.explorewashingtonpark.org/free-shuttle' } },
     { heading: 'Aerial tram', text: ['The tram up to Marquam Hill has its own ticket. It does not run on Sundays or holidays.'], link: { label: 'Tram hours and tickets', url: 'https://www.gobytram.com/' } },
     { heading: 'A stop older guides still list', text: ['The Skidmore Fountain MAX station has closed for good. For Saturday Market, use Old Town/Chinatown station.'] },
   ],
-  sources: ['https://trimet.org/fares/', 'https://www.travelportland.com/plan/max-light-rail/', 'https://www.portlandtourism.org/getting-around-portland-oregon/', 'https://travelportland.com/directory/japanese-gardens', 'https://en.wikipedia.org/wiki/Skidmore_Fountain_station'],
+  sources: ['https://www.opb.org/article/2026/08/28/trimet-cuts-portland-riders-adjust-green-line/', 'https://trimet.org/fares/', 'https://www.travelportland.com/plan/max-light-rail/', 'https://www.portlandtourism.org/getting-around-portland-oregon/', 'https://travelportland.com/directory/japanese-gardens', 'https://en.wikipedia.org/wiki/Skidmore_Fountain_station'],
 };
 
-export const tips: Guide = {
+const tipsFirst: Guide = {
   title: 'Portland tips and tricks',
   intro: 'Small things that save time or money.',
   checked: '2026-12-23',
@@ -46,3 +49,7 @@ export const tips: Guide = {
   ],
   sources: ['https://www.bookinglane.com/airport-guide/portland-international-airport-pdx/', 'https://www.portland.gov/parks/portland-japanese-garden', 'https://www.portlandtourism.org/portland-oregon-itineraries/', 'https://www.portland.gov/parks/pittock-mansion', 'https://www.fs.usda.gov/r06/columbiarivergorge/recreation/multnomah-falls', 'https://traveloregon.com/things-to-do/oregon-attractions/shopping/portland-saturday-market/', 'https://www.travelportland.com/neighborhoods/northeast/'],
 };
+const add = (g: Guide, more: { heading: string; text: string[]; sources: string[] }[]): Guide =>
+  ({ ...g, checked: '2026-12-24', sections: [...g.sections, ...more], sources: [...new Set([...g.sources, ...more.flatMap((m) => m.sources)])] });
+export const airport = add(airportFirst, moreAirport);
+export const tips = add(tipsFirst, moreTips);

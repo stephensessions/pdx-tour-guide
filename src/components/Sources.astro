@@ -1,10 +1,11 @@
 ---
+// A source is a web address, or the name of a publication when the copywriter's notes gave no address.
 interface Props { sources: string[]; checked: string }
 const { sources, checked } = Astro.props;
 const date = new Date(`${checked}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-const short = (u: string) => new URL(u).hostname.replace(/^www\./, '');
+const short = (u: string) => new URL(u).hostname.replace(/^www\./, '').replace('en.wikipedia.org', `Wikipedia: ${decodeURIComponent(u.split('/').at(-1)!).replaceAll('_', ' ')}`);
 ---
 <div class="sources">
-  <p>Facts checked {date}, using:</p>
-  <ul>{sources.map((s) => <li><a href={s}>{short(s)}</a></li>)}</ul>
+  <p>Sources, last looked at {date}:</p>
+  <ul>{sources.map((s) => <li>{s.startsWith('http') ? <a href={s}>{short(s)}</a> : s}</li>)}</ul>
 </div>

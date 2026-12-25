@@ -1,18 +1,28 @@
 ---
 name: Pioneer Courthouse Square
-summary: A brick plaza the size of a city block, known as Portland's living room.
+summary: A brick plaza with a machine that forecasts the weather at noon, sometimes with a dragon.
 order: 1
 at: [-122.6793, 45.51887]
 area: Downtown
 entry: Free
 setting: Outdoors
-tip: Be here at noon to see the Weather Machine give its forecast.
-official: { label: The Square's website, url: "https://thesquarepdx.org/" }
-sources: ["https://www.portland.gov/parks/pioneer-courthouse-square", "https://en.wikipedia.org/wiki/Pioneer_Courthouse_Square"]
-checked: "2026-12-23"
+tip: Be here a few minutes before noon. The Weather Machine performs once a day.
+official: {label: The Square's website, url: 'https://thesquarepdx.org/'}
+time_needed: About 30 minutes
+best_time: Just before noon
+getting_there: MAX light rail stops at the Square.
+access: The city lists an accessible restroom here.
+dogs: Allowed on a leash
+good_for: [children, without a car, a short stop]
+look_for: Pink and green spotted bugs crawling on the carved yellow roses of the columns.
+nearby: [portland-art-museum, waterfront-park, powells-city-of-books]
+sources: ['https://www.portland.gov/parks/pioneer-courthouse-square', 'https://en.wikipedia.org/wiki/Pioneer_Courthouse_Square']
+checked: '2026-12-23'
 ---
-This block has been a school, a grand hotel and a parking garage. The Portland Hotel opened here in 1890 and was torn down in 1951 for parking. In the late 1960s a department store asked to build an 11-story garage, and the city said no.
+In 1849 a shoemaker bought this whole block for $24 and a pair of boots. Today a dragon lives here in a metal column. It comes out at noon, but only when the weather is about to be terrible.
 
-The square opened on April 6, 1984. Money ran short along the way, so people bought about 50,000 bricks to help pay for it. Their names are still under your feet.
+The block held a school first, and then the Portland Hotel, which opened in 1890 and was the center of the city's social life for decades. It was torn down in 1951 to park cars. In 1969 planners turned down an 800-car garage and asked for a public plaza instead. A design contest drew 162 entries, and more than 10,000 people came to the opening on April 6, 1984.
 
-Look for the old hotel's iron gate, and for *Allow Me*, the bronze man holding out an umbrella.
+A citizens' group helped pay for the Square by selling 50,000 bricks, each marked with a donor's name. They weren't laid in any order, so people hunting for their own brick tend to bump into each other.
+
+The dragon belongs to the Weather Machine, a 33-foot column with a silver ball on top. At noon it plays trumpets and sprays mist. A golden sun means clear skies, and a blue heron means drizzle. Nearby, look for the bronze man holding out his umbrella, and the chess tables on the fallen columns.

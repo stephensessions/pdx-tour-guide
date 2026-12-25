@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { trips } from '../../data/trips';
+import { stopLinks } from '../../lib/stops';
+export function getStaticPaths() { return trips.map((trip) => ({ params: { slug: trip.slug }, props: { trip } })); }
+const { trip } = Astro.props;
+const find = await stopLinks();
+// The story has one paragraph a day, each starting "**Day 1.**". Anything after the last day goes at the end.
+const split = (t: string) => { const m = t.match(/^\*\*(.+?)\*\*\s*(.*)$/s); return m ? { bold: m[1], rest: m[2] } : { bold: '', rest: t }; };
+const parts = trip.text.map(split);
+const daily = parts.filter((p) => /^Day \d/.test(p.bold)), extra = parts.filter((p) => !/^Day \d/.test(p.bold));
+if (daily.length !== trip.days.length) throw new Error(`${trip.name}: ${trip.days.length} days but ${daily.length} day stories.`);
+---
+<Base title={`${trip.name}: a ${trip.length} Portland trip | PDX Tour Guide`} description={trip.summary}>
+  <p class="crumb"><a href="/trips/">All trips</a></p>
+  <h1>{trip.name}</h1>
+  <p class="lead">{trip.summary}</p>
+  <p class="tip"><strong>Before you pick your days:</strong> {trip.day_notes}</p>
+  <dl class="facts"><dt>Length</dt><dd>{trip.length}</dd><dt>Pace</dt><dd>{trip.pace}</dd><dt>Car</dt><dd>{trip.car}</dd><dt>Best time</dt><dd>{trip.best_time}</dd></dl>
+  {trip.days.map((d, i) => (
+    <section>
+      <h2>Day {i + 1}: {d.title}</h2>
+      <p>{daily[i].rest}</p>
+      <ul class="links">{d.stops.map(find).map((s) => <li><a href={s.href}>{s.name}</a></li>)}</ul>
+    </section>
+  ))}
+  {extra.map((e) => <p>{e.bold && <strong>{e.bold}</strong>} {e.rest}</p>)}
+  <p class="quiet">Each place's own page has its details and sources. Opening days change, so check them before you set off.</p>
+</Base>
+<style>section { padding-top: var(--s3); } section > * + * { margin-top: 0.625rem; }</style>

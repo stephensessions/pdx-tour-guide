@@ -1,0 +1,482 @@
+[
+ {
+  "q": "Portland's name was chosen by flipping a penny. What name lost?",
+  "options": [
+   "Salem",
+   "Boston",
+   "Plymouth"
+  ],
+  "answer": 1,
+  "why": "One founder came from Boston and the other from Portland, Maine. It took three tosses, and the penny is on show at the Oregon Historical Society.",
+  "about": "neighborhood:downtown",
+  "source": "Oregon Encyclopedia, https://oregonencyclopedia.org/articles/portland_penny/ (search)"
+ },
+ {
+  "q": "What did a man pay for the block that's now Pioneer Courthouse Square?",
+  "options": [
+   "A horse and saddle",
+   "Two barrels of flour",
+   "$24 and a pair of boots"
+  ],
+  "answer": 2,
+  "why": "He was a shoemaker, and the year was 1849. The block later held a grand hotel, and then a lot of parked cars.",
+  "about": "pioneer-courthouse-square",
+  "source": "Batch 1"
+ },
+ {
+  "q": "What did a brewer offer to run through Skidmore Fountain in 1888?",
+  "options": [
+   "Beer",
+   "Lemonade",
+   "Cider"
+  ],
+  "answer": 0,
+  "why": "It was for the day the fountain was dedicated. The city stayed with water.",
+  "about": "neighborhood:waterfront-and-saturday-market",
+  "source": "City page for Ankeny Plaza (batch 4)"
+ },
+ {
+  "q": "Old Town's neon stag sign was first lit to sell what?",
+  "options": [
+   "Sugar",
+   "Milk",
+   "Shoes"
+  ],
+  "answer": 0,
+  "why": "It was lit in 1940. The words were changed to \"Portland Oregon\" in 2010, after the city took over the sign.",
+  "about": "waterfront-park",
+  "source": "Wikipedia, White Stag sign (search)"
+ },
+ {
+  "q": "What does the neon stag wear for the holidays?",
+  "options": [
+   "A Santa hat",
+   "A scarf",
+   "A red nose"
+  ],
+  "answer": 2,
+  "why": "People call the day it goes on \"Nose Day\". The stag has been a local reindeer every December for decades.",
+  "about": "waterfront-park",
+  "source": "Wikipedia, White Stag sign and Christmas in Portland (search). \"For decades\" needs a source."
+ },
+ {
+  "q": "Besides people, who was Thompson Elk Fountain built to serve?",
+  "options": [
+   "Animals",
+   "Firefighters",
+   "Ships"
+  ],
+  "answer": 0,
+  "why": "It was built in 1900, when horses worked downtown. The restored fountain and its elk came back in 2026.",
+  "about": "neighborhood:downtown",
+  "source": "City Water Bureau (search)"
+ },
+ {
+  "q": "What do people compare Veterans Memorial Coliseum to?",
+  "options": [
+   "A teacup in a glass box",
+   "A hat on a table",
+   "A ship in a bottle"
+  ],
+  "answer": 0,
+  "why": "The curved seats of Veterans Memorial Coliseum sit inside four walls of glass. The Blazers won their only championship there in 1977.",
+  "about": "neighborhood:northeast-broadway",
+  "source": "City, Veterans Memorial Coliseum (search)"
+ },
+ {
+  "q": "What does the neon sign on Union Station tell you to do?",
+  "options": [
+   "Wait here",
+   "See Oregon",
+   "Go by train"
+  ],
+  "answer": 2,
+  "why": "It was added in 1948. The tower's clock is even older, and somebody still has to wind it every week.",
+  "about": "neighborhood:old-town-chinatown",
+  "source": "Portland Monthly (search)"
+ },
+ {
+  "q": "What does the name Tilikum Crossing honor?",
+  "options": [
+   "Salmon",
+   "A river",
+   "People"
+  ],
+  "answer": 2,
+  "why": "Tilikum is a word for people in Chinuk Wawa, a language still spoken today. The Confederated Tribes of Grand Ronde suggested the name.",
+  "about": "omsi",
+  "source": "TriMet, https://trimet.org/tilikum/, and Smoke Signals, September 15, 2015, the tribe's newspaper (search)"
+ },
+ {
+  "q": "What can't you do on Tilikum Crossing?",
+  "options": [
+   "Ride a bike",
+   "Drive your own car",
+   "Take a train"
+  ],
+  "answer": 1,
+  "why": "It carries trains, buses, streetcars, bikes and people on foot. It opened in 2015 as the first major bridge of its kind in the country.",
+  "about": "omsi",
+  "source": "TriMet and Wikipedia (search)"
+ },
+ {
+  "q": "What was on top of Council Crest a century ago?",
+  "options": [
+   "A lighthouse",
+   "An amusement park",
+   "A prison"
+  ],
+  "answer": 1,
+  "why": "It ran from 1907 to 1929. Now it's a quiet city park with a very large view.",
+  "about": "pittock-mansion",
+  "source": "City, https://www.portland.gov/parks/council-crest-park (search)"
+ },
+ {
+  "q": "Before 2020, what did many South Portland addresses start with?",
+  "options": [
+   "The letter Z",
+   "A zero",
+   "A star"
+  ],
+  "answer": 1,
+  "why": "That made 0100 and 100 two different places on one street. The city dropped the zeros and gave the area its own name.",
+  "about": "portland-aerial-tram",
+  "source": "City addressing project (batch 7)"
+ },
+ {
+  "q": "What's hidden under the bar at Kelly's Olympian?",
+  "options": [
+   "An old jail",
+   "A basement with traces of a secret bar",
+   "A swimming pool"
+  ],
+  "answer": 1,
+  "why": "Selling alcohol was against the law during Prohibition. The bar upstairs opened in 1902, and motorcycles hang from its ceiling.",
+  "about": "neighborhood:downtown",
+  "source": "Willamette Week, 2016 (batch 8)."
+ },
+ {
+  "q": "How did Huber's keep serving during the flood of 1894?",
+  "options": [
+   "From the roof",
+   "From a rowboat",
+   "From a tent"
+  ],
+  "answer": 1,
+  "why": "Jim Louie worked from the boat at the back of the counter. Huber's opened in 1879 and is known for its roast turkey.",
+  "about": "neighborhood:downtown",
+  "source": "Oregon Encyclopedia, Huber's (search)"
+ },
+ {
+  "q": "What does the dance floor at the Crystal Ballroom do?",
+  "options": [
+   "It spins",
+   "It lights up",
+   "It bounces"
+  ],
+  "answer": 2,
+  "why": "It has rested on rockers and ball bearings since 1914. The first owner was arrested more than once for breaking the city's dancing rules.",
+  "about": "neighborhood:pearl-district",
+  "source": "McMenamins and Portland Monthly (batch 8)"
+ },
+ {
+  "q": "A freeway was once planned for which street, now full of restaurants?",
+  "options": [
+   "Alberta Street",
+   "Division Street",
+   "Hawthorne Boulevard"
+  ],
+  "answer": 1,
+  "why": "The plan was dropped in 1974. The road would have run from downtown to Mount Hood.",
+  "about": "neighborhood:hawthorne",
+  "source": "Fodor's (batch 7). 1974: Oregon Encyclopedia, Mt. Hood Freeway (batch 13)."
+ },
+ {
+  "q": "Why is one Northeast neighborhood called Hollywood?",
+  "options": [
+   "A film star was born there",
+   "It was named after a movie theater",
+   "Movies were made there"
+  ],
+  "answer": 1,
+  "why": "The Hollywood Theatre opened in 1926, and the neighbors were so impressed that they changed the name of their district. It still shows films.",
+  "about": "neighborhood:northeast-broadway",
+  "source": "Oregon Encyclopedia, Hollywood Theatre (search)"
+ },
+ {
+  "q": "In what order do the streets of Northwest Portland run?",
+  "options": [
+   "By size",
+   "By the date they were built",
+   "Alphabetical"
+  ],
+  "answer": 2,
+  "why": "Going north from Burnside, they start with Couch, Davis and Everett. The next one is Flanders, a name Simpsons fans know.",
+  "about": "neighborhood:northwest-23rd",
+  "source": "Batch 4"
+ },
+ {
+  "q": "What gave the Pearl District its name?",
+  "options": [
+   "A talk about pearls inside old oysters",
+   "A jewelry factory",
+   "A river mussel bed"
+  ],
+  "answer": 0,
+  "why": "The story goes that the rough old buildings were like oyster shells. The pearls were what the artists made inside.",
+  "about": "neighborhood:pearl-district",
+  "source": "Willamette Week and KOIN (batch 4)"
+ },
+ {
+  "q": "What can you buy at the ReBuilding Center on Mississippi Avenue?",
+  "options": [
+   "A used front door",
+   "A rebuilt car",
+   "A model railway"
+  ],
+  "answer": 0,
+  "why": "It sells parts saved from old buildings. Down the street, a church became a music venue, and some of its own materials were used again.",
+  "about": "neighborhood:mississippi",
+  "source": "Batch 5"
+ },
+ {
+  "q": "What kind of animal is buried at Powell's City of Books?",
+  "options": [
+   "A parrot",
+   "A turtle",
+   "A cat"
+  ],
+  "answer": 2,
+  "why": "Her name was Fup. She cleared a smaller Powell's shop of mice, and she lived to be 19.",
+  "about": "powells-city-of-books",
+  "source": "Batch 1. Also Travel Portland, which calls the Rare Book Room her resting place."
+ },
+ {
+  "q": "What was the \"castle\" in Forest Park built to be?",
+  "options": [
+   "A public restroom",
+   "A lookout tower",
+   "A chapel"
+  ],
+  "answer": 0,
+  "why": "Workers built it in the mid-1930s. It's really called the Stone House, but many people call it the Witch's Castle.",
+  "about": "forest-park",
+  "source": "Oregon Encyclopedia, Macleay Park (batch 5)"
+ },
+ {
+  "q": "What did people drill for on the land that became Forest Park?",
+  "options": [
+   "Water",
+   "Salt",
+   "Oil"
+  ],
+  "answer": 2,
+  "why": "They didn't find any. The park was dedicated beside the empty well in 1948.",
+  "about": "forest-park",
+  "source": "Oregon Encyclopedia (batch 1)"
+ },
+ {
+  "q": "Before living ones were found, how did scientists know the dawn redwood?",
+  "options": [
+   "From a painting",
+   "From sailors' stories",
+   "From fossils"
+  ],
+  "answer": 2,
+  "why": "Living trees turned up in China in the 1940s. Seeds reached Hoyt Arboretum in 1950, and one tree there now has its own sign.",
+  "about": "hoyt-arboretum",
+  "source": "Batch 2"
+ },
+ {
+  "q": "What do new roses at the test garden have instead of a name?",
+  "options": [
+   "A price",
+   "A country",
+   "A number"
+  ],
+  "answer": 2,
+  "why": "Judges score them for two years before anyone knows what they are. It keeps things fair, and slightly mysterious.",
+  "about": "international-rose-test-garden",
+  "source": "Batch 1"
+ },
+ {
+  "q": "How did the teahouse at Portland Japanese Garden get here?",
+  "options": [
+   "By train from Seattle",
+   "It was built on the spot",
+   "In pieces, by ship"
+  ],
+  "answer": 2,
+  "why": "It was made in Japan, taken apart and put together again here in 1968. More than two dozen stone lanterns stand in the garden too.",
+  "about": "portland-japanese-garden",
+  "source": "Batch 1"
+ },
+ {
+  "q": "Why is there falling water near the entrance of Lan Su Chinese Garden?",
+  "options": [
+   "To cool the teahouse",
+   "To cover the noise of the city",
+   "To feed the fish"
+  ],
+  "answer": 1,
+  "why": "The garden fills one city block, with traffic on every side. Step in and listen for the change.",
+  "about": "lan-su-chinese-garden",
+  "source": "Batch 1. Traffic on every side needs a check."
+ },
+ {
+  "q": "Where did the bears live before they started the Oregon Zoo?",
+  "options": [
+   "On a farm",
+   "At a drugstore",
+   "In a hotel"
+  ],
+  "answer": 1,
+  "why": "A former sailor named Richard Knight kept them there. He gave them to the city in 1888.",
+  "about": "oregon-zoo",
+  "source": "Batch 2"
+ },
+ {
+  "q": "Which 1990 film showed OMSI's submarine?",
+  "options": [
+   "The Hunt for Red October",
+   "Titanic",
+   "Jaws"
+  ],
+  "answer": 0,
+  "why": "The USS Blueback appeared just before it retired. Today you can climb into one of its bunks.",
+  "about": "omsi",
+  "source": "Batch 2"
+ },
+ {
+  "q": "What did a power plant on OMSI's site burn to make electricity?",
+  "options": [
+   "Sawdust",
+   "Coal",
+   "Straw"
+  ],
+  "answer": 0,
+  "why": "Portland had plenty of it, thanks to its lumber mills. The old turbine still stands inside the museum.",
+  "about": "omsi",
+  "source": "Batch 2. The lumber mills line needs a source."
+ },
+ {
+  "q": "What color scheme was suggested for the St. Johns Bridge?",
+  "options": [
+   "Pink and white",
+   "Red, white and blue",
+   "Yellow and black stripes"
+  ],
+  "answer": 2,
+  "why": "It was meant to help pilots see the bridge. The engineer wanted green, and he got it.",
+  "about": "cathedral-park",
+  "source": "Batch 2"
+ },
+ {
+  "q": "What were the first things the Portland Art Museum showed?",
+  "options": [
+   "Plaster copies of statues",
+   "Local landscapes",
+   "Old coins"
+  ],
+  "answer": 0,
+  "why": "It began in 1892 with about 100 of them. In 1959 it used money from a Van Gogh show to buy a Monet.",
+  "about": "portland-art-museum",
+  "source": "Batch 2"
+ },
+ {
+  "q": "What was at Providence Park before any sports?",
+  "options": [
+   "A lake",
+   "A cemetery",
+   "A vegetable garden"
+  ],
+  "answer": 2,
+  "why": "It was a large Chinese garden that fed much of the city. The first sports field was built there in 1893.",
+  "about": "neighborhood:northwest-23rd",
+  "source": "Wikipedia and City (batch 8)"
+ },
+ {
+  "q": "What's special about the MAX station at Washington Park?",
+  "options": [
+   "It has a waterfall",
+   "It's the deepest transit station in North America",
+   "It's the oldest in Oregon"
+  ],
+  "answer": 1,
+  "why": "You're 260 feet underground. The elevator ride up is part of the trip.",
+  "about": "oregon-zoo",
+  "source": "Explore Washington Park (search)"
+ },
+ {
+  "q": "A village on Mount Hood was nearly named after which ancient city?",
+  "options": [
+   "Troy",
+   "Pompeii",
+   "Carthage"
+  ],
+  "answer": 1,
+  "why": "It was a bold choice for the side of a volcano. The name Government Camp won in the end.",
+  "about": "timberline-lodge",
+  "source": "Mt. Hood Museum (batch 7)"
+ },
+ {
+  "q": "Which film used Timberline Lodge as the outside of its hotel?",
+  "options": [
+   "Psycho",
+   "Home Alone",
+   "The Shining"
+  ],
+  "answer": 2,
+  "why": "The real lodge was built in the 1930s by people who needed work. It's a lot friendlier than the film.",
+  "about": "timberline-lodge",
+  "source": "Batch 3"
+ },
+ {
+  "q": "To keep Oregon's beaches open, what did a 1913 law call them?",
+  "options": [
+   "A highway",
+   "A farm",
+   "A national park"
+  ],
+  "answer": 0,
+  "why": "Governor Oswald West came up with it for the wet sand. A 1967 law protected public use of the dry sand too.",
+  "about": "haystack-rock",
+  "source": "Oregon State Archives (batch 7)"
+ },
+ {
+  "q": "What do people throw from the top of the Astoria Column?",
+  "options": [
+   "Toy planes",
+   "Coins",
+   "Paper hearts"
+  ],
+  "answer": 0,
+  "why": "They're made of balsa wood and sold nearby. You'll climb 164 steps before you can launch yours.",
+  "about": "astoria-column",
+  "source": "Batch 3"
+ },
+ {
+  "q": "What did a landowner once push over South Falls to draw crowds?",
+  "options": [
+   "Barrels",
+   "Old cars",
+   "Pianos"
+  ],
+  "answer": 1,
+  "why": "He charged people to watch in the late 1920s. The land is now part of Silver Falls State Park, and you can walk behind the water.",
+  "about": "silver-falls",
+  "source": "Batch 3"
+ },
+ {
+  "q": "When the first Oregon Pinot noir makers wrote to 400 wine lovers, how many answered?",
+  "options": [
+   "One",
+   "About half",
+   "None"
+  ],
+  "answer": 0,
+  "why": "That was David and Diana Lett's first try. Today the Willamette Valley has more than 700 wineries.",
+  "about": "dundee-hills",
+  "source": "Batch 3. This one turns on a number, but the number is the story."
+ }
+]

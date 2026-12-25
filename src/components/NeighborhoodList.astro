@@ -9,13 +9,20 @@ const names = Object.fromEntries((await allPlaces()).map((p) => [p.id, p.name]))
 {Astro.props.items.map((n) => (
   <section id={anchor(n.name)}>
     <h2>{n.name}</h2>
-    <p>{n.text}</p>
-    {(n.places.length > 0 || n.walk) && (
-      <ul>
+    <p class="lead">{n.sentence}</p>
+    {n.text.map((t) => <p>{t}</p>)}
+    <dl class="facts">
+      {n.start && <><dt>Start</dt><dd>{n.start}</dd></>}
+      {n.look.length > 0 && <><dt>Look for</dt><dd><ul>{n.look.map((l) => <li>{l}</li>)}</ul></dd></>}
+      {n.goodFor && <><dt>Good for</dt><dd>{n.goodFor}</dd></>}
+    </dl>
+    {(n.places.length > 0 || n.walk || n.official) && (
+      <ul class="links">
         {n.walk && <li><a href={`/walks/${n.walk}/`}>Walk: {walks.find((w) => w.slug === n.walk)!.title}</a></li>}
         {n.places.map((p) => <li><a href={`/places/${p}/`}>{names[p]}</a></li>)}
+        {n.official && <li><a href={n.official.url}>{n.official.label}</a></li>}
       </ul>
     )}
   </section>
 ))}
-<style>section { padding-top: var(--s3); } section p { margin-top: 0.375rem; } ul { padding-left: 1.1rem; margin-top: 0.25rem; } li a { display: inline-block; padding: 0.5rem 0; }</style>
+<style>section { padding-top: var(--s4); } section > * + * { margin-top: 0.625rem; } dd ul { padding-left: 1.1rem; }</style>

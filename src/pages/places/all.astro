@@ -1,7 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PlaceRows from '../../components/PlaceRows.astro';
+import { areas } from '../../data/areas';
 import { allPlaces } from '../../lib/places';
+const places = await allPlaces();
+const groups = [...areas.map((a) => ({ id: a.slug, title: a.full, places: places.filter((p) => p.slug === a.slug) })), { id: 'many-places', title: 'In many places', places: places.filter((p) => !p.slug) }].filter((g) => g.places.length);
 ---
 <Base title="All don't-miss places in and around Portland | PDX Tour Guide" description="Gardens, viewpoints, a giant bookstore and a waterfall: places to see in and around Portland, Oregon, and the stories behind them.">
   <h1>All don't-miss places</h1>
@@ -12,16 +15,27 @@ import { allPlaces } from '../../lib/places';
     <label><input type="radio" name="show" value="free" /> Free</label>
     <label><input type="radio" name="show" value="indoors" /> Out of the rain</label>
   </fieldset>
-  <PlaceRows places={await allPlaces()} />
+  <nav aria-label="Jump to an area"><ul class="jump">{groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}</ul></nav>
+  {groups.map((g) => <section id={g.id}><h2>{g.title}</h2><PlaceRows places={g.places} /></section>)}
 </Base>
 <script>
-  const items = document.querySelectorAll<HTMLElement>('#places > li');
+  const groups = document.querySelectorAll<HTMLElement>('#main section');
   document.querySelectorAll<HTMLInputElement>('input[name=show]').forEach((r) => {
-    const apply = () => { if (r.checked) items.forEach((li) => (li.hidden = r.value !== 'all' && !(r.value in li.dataset))); };
+    const apply = () => {
+      if (!r.checked) return;
+      groups.forEach((g) => {
+        const items = [...g.querySelectorAll<HTMLElement>('.list > li')];
+        items.forEach((li) => (li.hidden = r.value !== 'all' && !(r.value in li.dataset)));
+        g.hidden = items.every((li) => li.hidden);
+        (document.querySelector<HTMLElement>(`.jump a[href="#${g.id}"]`)!.parentElement as HTMLElement).hidden = g.hidden;
+      });
+    };
     r.addEventListener('change', apply); apply();
   });
 </script>
 <style>
   fieldset { border: 0; padding: 0; margin-inline: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.25rem; } legend { float: left; font-weight: 700; margin-right: 1rem; padding: 0; }
   label { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; } input { width: 1.25rem; height: 1.25rem; accent-color: var(--bridge); margin: 0; }
+  .jump { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; } .jump a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  section { padding-top: var(--s3); } h2 { margin-bottom: 0.5rem; }
 </style>

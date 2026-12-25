@@ -1,0 +1,577 @@
+[
+ {
+  "name": "Downtown",
+  "sentence": "The easiest place to start, with short blocks, a brick living room and trains in every direction.",
+  "at": [
+   -122.6785,
+   45.5175
+  ],
+  "text": [
+   "Walk ten blocks in downtown Portland and you can feel very proud of yourself. Don't check the map.",
+   "Each block is only 200 feet long. Most big American cities have much longer blocks. Nobody is quite sure why Portland's founders drew them so small in 1845, but your feet will thank them. There's always another corner to turn.",
+   "Look for the bronze drinking fountains on the sidewalks. A lumber baron named Simon Benson paid for the first 20 of them. He hoped his workers would drink water instead of beer. The fountains are still here. So is the beer.",
+   "Pioneer Courthouse Square is the center of things. From there it's an easy walk west to the South Park Blocks, a long strip of grass and trees with the art museum and the history museum beside it. Walk east instead, and you'll reach the river."
+  ],
+  "start": "Pioneer Courthouse Square, on the MAX light rail lines",
+  "look": [
+   "The bronze drinking fountains with four bowls, called Benson Bubblers",
+   "Portlandia, the copper giant over a doorway on SW 5th Avenue"
+  ],
+  "goodFor": "A first morning, museums, and getting anywhere else",
+  "places": [
+   "pioneer-courthouse-square",
+   "waterfront-park",
+   "portland-art-museum"
+  ],
+  "walk": "classic-portland",
+  "sources": [
+   "Portland Monthly",
+   "American Heritage",
+   "Oregon Encyclopedia"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Waterfront and Saturday Market",
+  "sentence": "A river path, a grand old fountain and, on Saturdays, hundreds of things made by hand.",
+  "at": [
+   -122.6705,
+   45.5215
+  ],
+  "text": [
+   "When Skidmore Fountain was dedicated in 1888, a local brewer offered to fill it with beer. It runs on water.",
+   "The fountain was a gift from Stephen Skidmore, a druggist who had arrived by covered wagon. He left money for a fountain that would serve \"men, horses and dogs.\" Look for the stone troughs around the base, where the animals could drink. Metal cups once hung there on chains for everyone else.",
+   "On Saturdays from March to Christmas Eve, the area fills with the stalls of Portland Saturday Market. It began in 1974, and you buy from the people who made the things. Come hungry, because there are food stalls too.",
+   "Take MAX to Old Town/Chinatown. The old Skidmore Fountain station has closed, whatever your guidebook says."
+  ],
+  "start": "Skidmore Fountain in Ankeny Plaza",
+  "look": [
+   "The lion heads that pour water into the fountain's stone troughs",
+   "The words carved around its base: \"Good citizens are the riches of a city\""
+  ],
+  "goodFor": "Saturdays from March to Christmas Eve",
+  "places": [
+   "waterfront-park",
+   "lan-su-chinese-garden"
+  ],
+  "walk": "classic-portland",
+  "sources": [
+   "https://www.portland.gov/parks/ankeny-plaza",
+   "https://traveloregon.com/things-to-do/oregon-attractions/shopping/portland-saturday-market/",
+   "Portland Tribune"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Old Town Chinatown",
+  "sentence": "Portland's first downtown, and the home of its Chinatown and its Japantown.",
+  "at": [
+   -122.6735,
+   45.5245
+  ],
+  "text": [
+   "Start under the Chinatown Gateway and try to count the dragons. There are 78, so allow some time. The gate was dedicated in 1986, and the Chinese characters on one side mean \"Four Seas, One Family.\"",
+   "This was the first center of Portland. Chinese families and businesses settled here. In the late 1800s, only San Francisco had a larger Chinese community than Portland. Japanese families built a community on the same streets, which they called Nihonmachi, or Japantown. By 1940 it had more than 100 businesses.",
+   "In 1942 the US government forced nearly all of Portland's Japanese Americans from their homes and held them in camps. Japantown was destroyed.",
+   "You can learn both stories where they happened. The Japanese American Museum of Oregon and the Portland Chinatown Museum are here, a few blocks from each other. Lan Su Chinese Garden is close by."
+  ],
+  "start": "The Chinatown Gateway at NW 4th Avenue and Burnside Street",
+  "look": [
+   "The 78 dragons on the gateway",
+   "The Japanese American Museum of Oregon and the Portland Chinatown Museum"
+  ],
+  "goodFor": "Museums, the Chinese garden, and history you won't hear elsewhere",
+  "places": [
+   "lan-su-chinese-garden",
+   "waterfront-park"
+  ],
+  "walk": "history",
+  "sources": [
+   "Travel Portland",
+   "Wikipedia",
+   "National Park Service"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Pearl District",
+  "sentence": "Old warehouses that turned into galleries, shops, restaurants and homes.",
+  "at": [
+   -122.6825,
+   45.5285
+  ],
+  "text": [
+   "Don't bother looking for pearls. The Pearl District got its name in the 1980s, and the story goes that the old industrial buildings were like crusty oysters, with pearls hidden inside.",
+   "At the time, this was a district of warehouses and rail yards that had lost most of its business. Artists moved in because the rent was low. Later the warehouses became apartments, and the rent did what rent does.",
+   "Look for two concrete columns covered in painted figures. They once held up a road ramp, and a railroad watchman painted them. The ramp was torn down, but people fought to save his work, and two columns stand in a plaza today.",
+   "On the first Thursday of the month, from April to October, there's an art walk, and NW 13th Avenue closes to cars."
+  ],
+  "start": "Powell's City of Books, then walk north on NW 13th Avenue",
+  "look": [
+   "Two painted concrete columns, saved from a demolished ramp",
+   "Tanner Springs Park, a small park among the apartment blocks"
+  ],
+  "goodFor": "Art, food and a rainy afternoon among the bookshelves",
+  "places": [
+   "powells-city-of-books",
+   "lan-su-chinese-garden"
+  ],
+  "walk": "old-town-to-pearl",
+  "sources": [
+   "Portland Monthly",
+   "Willamette Week",
+   "KOIN",
+   "Travel Portland",
+   "Wikipedia"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Northwest 23rd",
+  "sentence": "Victorian houses full of shops, on streets that run in alphabetical order.",
+  "at": [
+   -122.6985,
+   45.5295
+  ],
+  "text": [
+   "You can't really get lost here, as long as you know the alphabet. Going north from Burnside, the streets run Burnside, Couch, Davis, Everett, Flanders and so on up the letters.",
+   "If some of those names ring a bell, thank a cartoonist. Matt Groening is from Portland, and he borrowed Flanders, Lovejoy and Quimby for The Simpsons.",
+   "People also call this neighborhood Nob Hill, after the wealthy part of San Francisco. Many of the big Victorian houses are still here, but now you can walk in the front door and buy something. Most of the shops and restaurants are on NW 23rd and NW 21st avenues, two blocks apart.",
+   "The Portland Streetcar brings you here from downtown and the Pearl District. If you'd like trees after all that shopping, Forest Park begins just to the west."
+  ],
+  "start": "NW 23rd Avenue, where the Portland Streetcar line ends",
+  "look": [
+   "Flanders, Lovejoy and Quimby streets, if you know The Simpsons",
+   "Cinema 21, a movie house from 1926, on NW 21st Avenue"
+  ],
+  "goodFor": "Window shopping, lunch and old houses",
+  "places": [
+   "pittock-mansion",
+   "forest-park"
+  ],
+  "walk": null,
+  "sources": [
+   "Portland Monthly",
+   "Travel Portland",
+   "Wikipedia"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "South Waterfront",
+  "sentence": "Glass towers and a river path on ground where ships were built and broken up.",
+  "at": [
+   -122.6711,
+   45.4985
+  ],
+  "text": [
+   "Plenty of neighborhoods are proud of what was built there. This one is also proud of what was taken apart.",
+   "During World War II, workers along this stretch of river built ships. When the war ended, a family company named Zidell took old ships apart here and sold the metal. Later it built barges.",
+   "A century of that kind of work leaves a mess behind. The ground had to be cleaned up before anyone could live on it. The first new towers went up in the early 2000s, and in June 2017 Zidell launched its last barge into the river.",
+   "Now it's one of the most densely built neighborhoods in Oregon. There are doctors' offices, apartments and a path beside the water.",
+   "Most visitors come for the Aerial Tram. Give yourself half an hour for the riverside path as well."
+  ],
+  "start": "The lower station of the Portland Aerial Tram",
+  "look": [
+   "The tram cabins passing overhead",
+   "The South Waterfront Greenway along the river"
+  ],
+  "goodFor": "The tram, a flat riverside walk and modern buildings",
+  "places": [
+   "portland-aerial-tram",
+   "omsi"
+  ],
+  "walk": null,
+  "sources": [
+   "OPB",
+   "Wikipedia"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Alberta Arts District",
+  "sentence": "Murals, galleries and bookshops on a street where Black history is marked in the sidewalk.",
+  "at": [
+   -122.6465,
+   45.559
+  ],
+  "text": [
+   "Last Thursday has nobody in charge. The people behind it are proud of that, and they'd like you to know it isn't a street fair. On the last Thursday of each month, artists, musicians and vendors simply turn up. In June, July and August the street closes to cars.",
+   "The first art walk, in 1997, had fewer than ten stops. The name \"Art District\" first appeared in a real estate brochure, and it stuck.",
+   "This area was once the center of Portland's Black community. Look down as you walk between 11th and 24th avenues. Black artists and storytellers made the heritage markers here, which tell the story of the Black community here.",
+   "Look up again for the murals. Then step into the bookshops. In 2026 a local newspaper counted six specialty ones within a dozen blocks."
+  ],
+  "start": "NE Alberta Street and NE 11th Avenue, then walk east",
+  "look": [
+   "The Black Heritage Markers, between NE 11th and NE 24th avenues",
+   "The mural called A Voice To Be Thankful For, which honors women of color",
+   "The Alberta Rose Theatre, a 1927 movie house that now has live shows"
+  ],
+  "goodFor": "Art, books and a summer evening outdoors",
+  "places": [],
+  "walk": null,
+  "sources": [
+   "https://albertamainst.org/ams-history",
+   "https://travelportland.com/neighborhoods/alberta-arts-district/",
+   "https://www.lastthursdayalberta.org/info-1",
+   "Willamette Week"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Hawthorne",
+  "sentence": "Vintage clothes, books and a 1927 movie palace, with an extinct volcano at the end of the street.",
+  "at": [
+   -122.6235,
+   45.512
+  ],
+  "text": [
+   "This street used to be called Asylum Avenue. Dr. J.C. Hawthorne ran Oregon's first mental hospital here from the 1860s. After it closed, neighbors wanted a different name, and in 1888 the city named the street after the doctor.",
+   "In 1975 the Bagdad Theater held the Oregon premiere of One Flew Over the Cuckoo's Nest, a film set in an Oregon mental hospital. Jack Nicholson came.",
+   "The Bagdad opened in 1927, when people were still excited about the discovery of King Tut's tomb. The architect gave it a Middle Eastern look, with frescoes in the lobby. You can still see a movie there, now with pizza and beer.",
+   "Around it are blocks of vintage shops, bookstores and cafes. Keep going east and the street leads you toward Mount Tabor, a park on a volcano. It's extinct, so take your time."
+  ],
+  "start": "The Bagdad Theater, at SE 37th Avenue and Hawthorne Boulevard",
+  "look": [
+   "The big lit-up sign of the Bagdad Theater",
+   "Powell's smaller bookstore, across the street",
+   "Mount Tabor, the volcano to the east"
+  ],
+  "goodFor": "Vintage shopping, a movie and a walk up a volcano",
+  "places": [
+   "omsi",
+   "powells-city-of-books"
+  ],
+  "walk": null,
+  "sources": [
+   "https://www.oregonencyclopedia.org/articles/bagdad_theater/",
+   "Portland Monthly",
+   "Travel Portland",
+   "Lonely Planet"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Northeast Broadway",
+  "sentence": "A main street of long-running local shops, with grand old houses a short walk north.",
+  "at": [
+   -122.6475,
+   45.535
+  ],
+  "text": [
+   "Years ago, a boy who lived on this street gathered golf balls from the course nearby and sold them back to the golfers. He also raced the streetcars. You can still take a streetcar across the river to get here.",
+   "Check your map for the word \"Northeast,\" because there's a Broadway downtown too. It's the same street. Downtown it runs north and south. Then it crosses the river, turns east and changes its name a little.",
+   "Shops grew up here to serve new neighborhoods such as Irvington, which was built between 1887 and 1930 as a streetcar suburb. Walk a block or two north to see it. You'll pass Queen Anne houses, Craftsman bungalows and Tudor-style homes. The whole neighborhood is on the National Register of Historic Places.",
+   "People live in these houses, so enjoy them from the sidewalk."
+  ],
+  "start": "Broadway Books, at 1714 NE Broadway",
+  "look": [
+   "Broadway Books, here since 1992",
+   "The porches and gables of the Irvington Historic District, north of Broadway"
+  ],
+  "goodFor": "Everyday local shopping and a stroll past beautiful houses",
+  "places": [],
+  "walk": null,
+  "sources": [
+   "https://www.portland.gov/neighborhoods/irvington",
+   "https://ventureportland.org/?p=24987",
+   "Wikipedia",
+   "McMenamins"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Mississippi",
+  "sentence": "Used doors, rare records and live music on one busy North Portland street.",
+  "at": [
+   -122.6756,
+   45.552
+  ],
+  "text": [
+   "On Mississippi Avenue you can buy a used front door, a jar of fancy salt and a single light bulb. It's a good street for people who came in for one thing.",
+   "The doors are at the ReBuilding Center, a nonprofit that has sold building parts saved from old houses since 1998. Up the street, Mississippi Studios took the same idea further. It was a Baptist church, and when it was rebuilt as a music venue, some of the church's own materials went back in.",
+   "This is part of Albina, once a separate city and later the heart of Portland's Black community. In the 20th century, hundreds of homes in Albina were torn down for an arena, a freeway and a hospital project, and many families had to leave. Now a group called the 1803 Fund is leading new building at North Russell Street, in the historic center of Albina."
+  ],
+  "start": "The ReBuilding Center, at 3625 N Mississippi Avenue",
+  "look": [
+   "The tree sculpture at the entrance to the ReBuilding Center",
+   "Sunlan Lighting, a shop devoted to light bulbs",
+   "Mississippi Studios, a music venue that used to be a church"
+  ],
+  "goodFor": "Unusual shops by day and live music at night",
+  "places": [],
+  "walk": null,
+  "sources": [
+   "https://www.travelportland.com/neighborhoods/mississippi/",
+   "https://www.portland.gov/phb/nnehousing/framework/historical-overview",
+   "Portland Monthly",
+   "OPB",
+   "Wikipedia"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "St. Johns",
+  "sentence": "A former city with its own main street, its own movie house and Portland's grandest bridge.",
+  "at": [
+   -122.7545,
+   45.5903
+  ],
+  "text": [
+   "St. Johns used to be its own city. When it joined Portland in 1915, the mayor's last order was to free the only prisoner in the jail.",
+   "It had been a small place with small-place problems. In 1904, residents asked the city council to do something about the cattle wandering through town and into their gardens. The town was named for James John, a settler who ran a store and a ferry. One history calls him an \"eccentric hermit,\" which must have been hard on the ferry business.",
+   "The old city hall still stands beside the bridge. The movie house on Lombard Street has been there since 1913, two years before Portland took over.",
+   "It still feels like a small town, with shops gathered around a plaza. From there, walk down to Cathedral Park and look up at the bridge."
+  ],
+  "start": "St. Johns Plaza, at N Lombard Street and N Philadelphia Avenue",
+  "look": [
+   "The old St. Johns City Hall, beside the bridge",
+   "The St. Johns Twin Cinema, which opened in 1913",
+   "The green towers of the St. Johns Bridge"
+  ],
+  "goodFor": "A small-town main street, a movie and the bridge",
+  "places": [
+   "cathedral-park",
+   "forest-park"
+  ],
+  "walk": null,
+  "sources": [
+   "https://en.wikipedia.org/wiki/St._Johns,_Portland,_Oregon",
+   "Portland Monthly",
+   "TriMet"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Forest Park",
+  "sentence": "A forest eight miles long, inside the city, with a castle that isn't one.",
+  "at": [
+   -122.73611,
+   45.54528
+  ],
+  "text": [
+   "There's a castle in Forest Park. It was built as a public restroom.",
+   "Workers put it up in the mid-1930s, when the government was creating jobs during the Great Depression. Storm damage and vandals ended its working life in the 1960s, and park crews took part of it down. Then the moss moved in. Its proper name is the Stone House, but plenty of people call it the Witch's Castle.",
+   "To find it, start at Lower Macleay and follow Balch Creek uphill through the trees. Small native trout live in the water beside you. The Stone House stands where the trail meets the Wildwood Trail, which goes on for miles.",
+   "This is less a neighborhood than a forest with a city around it. Check the city's trail closures page before you set out."
+  ],
+  "start": "The Lower Macleay trailhead",
+  "look": [
+   "The Stone House, where the Lower Macleay and Wildwood trails meet",
+   "Balch Creek, home to native cutthroat trout"
+  ],
+  "goodFor": "A walk in deep forest without leaving town",
+  "places": [
+   "forest-park",
+   "pittock-mansion"
+  ],
+  "walk": null,
+  "sources": [
+   "https://www.oregonencyclopedia.org/articles/macleay_park/"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Multnomah Village",
+  "sentence": "A small town that grew up around a train stop, then found itself inside Portland.",
+  "at": [
+   -122.71282,
+   45.46719
+  ],
+  "text": [
+   "In 1987, Portland's mayor fired the police chief over breakfast at the Fat City Cafe. For years, a plaque marked the booth.",
+   "It's the kind of place where everybody hears the news. In the early 1900s, the Oregon Electric Railway put a station here. It was called Multnomah, after a Chinookan people of this area. Shops and houses grew up around it. The trains stopped, but the main street stayed, and in 1950 Portland took in the whole town.",
+   "It still feels like one. The street curves past a bookstore, a toy store, cafes and small galleries, most of them locally owned. You can see it all in an hour, or take a whole morning.",
+   "In August, the village holds Multnomah Days, with a parade and more than 150 stalls. For more space, walk or take the bus to Gabriel Park, which has 91 acres of grass, trees and play areas."
+  ],
+  "start": "SW Capitol Highway, outside John's Marketplace. The railway station once stood here. Buses 44 and 45 stop in the village.",
+  "look": [
+   "Annie Bloom's Books, selling books here since 1978",
+   "Multnomah Arts Center, in an old school building",
+   "Fat City Cafe, on the main street"
+  ],
+  "goodFor": "A slow morning of breakfast, books and window shopping.",
+  "places": [],
+  "official": {
+   "label": "Travel Portland's village page",
+   "url": "https://www.travelportland.com/article/multnomah-village/"
+  },
+  "sources": [
+   "https://www.travelportland.com/article/multnomah-village/",
+   "https://en.wikipedia.org/wiki/Multnomah,_Portland,_Oregon",
+   "https://ventureportland.org/multnomah-village"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Sellwood-Moreland",
+  "sentence": "A former rival town of Portland's, now known for antiques, an old cinema and roller skates.",
+  "at": [
+   -122.65,
+   45.465
+  ],
+  "text": [
+   "In 1890, Sellwood had two hotels, two saloons, three shoemakers and its own brewery. It didn't need Portland, and it said so.",
+   "Three years later it joined the city anyway. The streetcar had arrived, and it's hard to stay rivals with people you see every morning.",
+   "It still feels like a town with its own ideas. In the 1960s, antique dealers found cheap shops on 13th Avenue. By the 1970s there were at least 30 of them, and plenty are still here. You can spend an hour looking for nothing and go home with a lamp.",
+   "Look for the small white church above the river. It was built in Milwaukie, the next town south, and floated here on a barge in 1961.",
+   "North of there, in Westmoreland, an old single-screen cinema still shows new films. Oaks Park, with its rides and roller rink, is down the hill by the water."
+  ],
+  "start": "SE 13th Avenue and Tacoma Street, in the middle of the antique shops",
+  "look": [
+   "The Moreland Theater, showing films since the 1920s",
+   "The little white Oaks Pioneer Church, which came here by barge",
+   "The antique malls, where one building can hold dozens of sellers"
+  ],
+  "goodFor": "Browsing old things, a movie and an afternoon at Oaks Park",
+  "places": [
+   "oaks-amusement-park",
+   "crystal-springs-rhododendron-garden"
+  ],
+  "official": {
+   "label": "Travel Portland's page",
+   "url": "https://travelportland.com/neighborhoods/sellwood-moreland-shopping"
+  },
+  "sources": [
+   "https://smba.squarespace.com/explore-blog/history",
+   "https://travelportland.com/neighborhoods/sellwood-moreland-shopping",
+   "https://www.wanderwithwonder.com/wandering-portlands-sellwood-neighborhood/",
+   "https://ventureportland.org/?p=24986"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Division and Clinton",
+  "sentence": "Two streets of restaurants and small shops, where a freeway was supposed to go.",
+  "at": [
+   -122.63996,
+   45.50321
+  ],
+  "text": [
+   "If things had gone as planned, you'd be standing in the fast lane.",
+   "In the 1950s, the state drew up a freeway to run through Southeast Portland toward Mount Hood. It would have been four blocks wide, all along Division Street. People who lived here fought it for years. In 1974 a judge stopped the project, and the city and county dropped it.",
+   "So the houses stayed, and so did the corner shops. Then the cooks moved in. Today Division is one of the best places in the city to be hungry, with small restaurants block after block.",
+   "Clinton Street, one block south, is quieter. Its cinema opened in 1915, and it has shown The Rocky Horror Picture Show every Saturday night since 1978. People come in costume and shout at the screen. It's all part of the show, and you'll soon know what to shout."
+  ],
+  "start": "SE 26th Avenue and Clinton Street, outside the Clinton Street Theater",
+  "look": [
+   "The Clinton Street Theater, open since 1915",
+   "The line outside for Rocky Horror on a Saturday night",
+   "Old low buildings next to brand-new ones"
+  ],
+  "goodFor": "Dinner, ice cream and a strange film",
+  "places": [],
+  "official": {
+   "label": "Travel Portland's page",
+   "url": "https://travelportland.com/neighborhoods/division-clinton/"
+  },
+  "sources": [
+   "https://www.oregonencyclopedia.org/articles/mt__hood_freeway/",
+   "https://www.portlandmercury.com/bikes/the-dead-freeway-society-1676323/",
+   "https://travelportland.com/neighborhoods/division-clinton/",
+   "https://www.pdxmonthly.com/home-and-real-estate/portland-neighborhood-guide-division-and-clinton"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Jade District",
+  "sentence": "Some of Portland's best Asian food, along a wide avenue in the southeast.",
+  "at": [
+   -122.57848,
+   45.501556
+  ],
+  "text": [
+   "Come hungry, and don't fill up at the first place.",
+   "The Jade District gathers around 82nd Avenue and Division Street. Vietnamese and Chinese restaurants and grocery stores opened here first, and cooks from many other places have joined them. Some of the kitchens have been run by the same family for years.",
+   "The area got its name in 2013. APANO, a group that works with Asian and Pacific Islander communities, wanted people to see it as a real district, with its own story. The next year it held a night market in a parking lot. The hope was that a few hundred would come. About 6,000 did.",
+   "The Jade International Night Market now happens every August, with food, dancers and drummers under strings of lights.",
+   "On any other day, start at Fubonn. The supermarket is a trip in itself, and small restaurants share the building. Pick a noodle soup you've never heard of."
+  ],
+  "start": "SE 82nd Avenue and Division Street",
+  "look": [
+   "Fubonn, a shopping center with a big Asian supermarket inside",
+   "Menus in several languages",
+   "Lanterns and stage lights in August, when the night market is on"
+  ],
+  "goodFor": "Eating well, and then eating a little more",
+  "places": [],
+  "official": {
+   "label": "Travel Portland's page",
+   "url": "https://www.travelportland.com/neighborhoods/jade-district/"
+  },
+  "sources": [
+   "https://www.travelportland.com/neighborhoods/jade-district/",
+   "https://traveloregon.com/things-to-do/eat-drink/feasting-in-portlands-jade-district/",
+   "https://en.wikipedia.org/wiki/Jade_District",
+   "https://www.opb.org/article/2024/08/10/jade-night-market-10-anniversary/",
+   "https://www.travelportland.com/events/jade-international-night-market/"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Williams Avenue",
+  "sentence": "The street that was the heart of Black Portland, with its stories told on signs along the sidewalk.",
+  "at": [
+   -122.6675,
+   45.544167
+  ],
+  "text": [
+   "Williams Avenue was once the heart of Portland's Black community. People called it Black Broadway. There were churches, businesses, community groups and nightclubs.",
+   "From the 1950s on, much of the neighborhood was torn down. The city and state cleared homes and businesses for a freeway, an arena and a hospital expansion. Many families had to leave.",
+   "The people who remembered decided that the street should remember too. A committee of community members led the Historic Black Williams Project, and in 2017 its art walk was finished. Local artists Cleo Davis and Kayin Talton Davis collected people's stories and turned them into signs along the avenue.",
+   "Walk slowly and read them. They tell you who lived here, what they built and what it meant.",
+   "Today the street has new apartments, cafes and bicycles. The signs make sure that visitors know whose street this was, and that its story is still being told."
+  ],
+  "start": null,
+  "look": [
+   "The Historic Black Williams signs, made by local artists from neighbors' memories",
+   "Dean's Beauty Salon and Barber Shop, a few blocks away",
+   "Names and faces on the signs"
+  ],
+  "goodFor": "History, a slow walk and a good meal afterward",
+  "places": [
+   "deans-beauty-salon"
+  ],
+  "official": {
+   "label": "Historic Black Williams Project",
+   "url": "https://www.portland.gov/transportation/pbot-projects/construction/historic-black-williams-project"
+  },
+  "sources": [
+   "https://www.portland.gov/transportation/pbot-projects/construction/historic-black-williams-project",
+   "https://i5rosequarter.org/history-of-albina"
+  ],
+  "checked": "2026-12-23"
+ },
+ {
+  "name": "Ladd's Addition",
+  "sentence": "A neighborhood shaped like a wagon wheel, with four rose gardens and a good chance of getting lost.",
+  "at": [
+   -122.649413,
+   45.508539
+  ],
+  "text": [
+   "Almost all of Portland is laid out in neat squares. Then there's this place.",
+   "In 1891, a banker named William Ladd decided to turn his farm into a neighborhood. He'd admired the plan of Washington, D.C., so he drew streets that run at an angle and meet at a circle in the middle. From the air, it looks like a wagon wheel. From the ground, it looks as if somebody has moved the street you just walked down.",
+   "In 1909, the city's parks chief planted four rose gardens here. Each is shaped like a diamond, and each sits a short walk from the circle. In June they're at their best.",
+   "There's nothing to buy a ticket for. You come to walk under the big trees, smell the roses and look at the old houses. People live here, so stay on the sidewalk and keep your voice down.",
+   "If you do lose your way, keep going. You'll reach a square corner sooner or later."
+  ],
+  "start": "Ladd Circle, the round garden in the middle",
+  "look": [
+   "Four diamond-shaped rose gardens, one in each direction from the circle",
+   "Tall old elm trees over the streets",
+   "Your own footprints, if you've gone in a circle"
+  ],
+  "goodFor": "A slow walk, roses in June and people who like maps",
+  "places": [],
+  "official": {
+   "label": "Portland Parks page",
+   "url": "https://www.portland.gov/parks/ladd-circle-park-and-rose-gardens"
+  },
+  "sources": [
+   "https://www.portland.gov/parks/ladd-circle-park-and-rose-gardens",
+   "https://oregonencyclopedia.org/articles/ladd_s_addition_portland_/"
+  ],
+  "checked": "2026-12-23"
+ }
+]

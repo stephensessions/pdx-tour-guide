@@ -2,6 +2,7 @@
 // The map people see first in Portland map, Neighborhood guides and Don't-miss places.
 import type { Pin } from '../lib/pins';
 import { areas } from '../data/areas';
+import { allPlaces } from '../lib/places';
 interface Props {
   title: string; prompt: string;
   /** Where an area's list page is. The area's slug is added to the end. */
@@ -11,6 +12,8 @@ interface Props {
   pins: Pin[];
 }
 const { title, prompt, to, section, list, pins } = Astro.props;
+const counts: Record<string, number> = {};
+for (const p of await allPlaces()) if (p.slug) counts[p.slug] = (counts[p.slug] ?? 0) + 1;
 ---
 <link rel="preload" as="fetch" href="https://tiles.openfreemap.org/planet" crossorigin />
 <div class="chooser">
@@ -19,7 +22,7 @@ const { title, prompt, to, section, list, pins } = Astro.props;
     <p id="prompt">{prompt}</p>
   </header>
   <div class="frame">
-    <div id="map" data-to={to} data-section={section} data-pins={JSON.stringify(pins)} data-prompt={prompt}>
+    <div id="map" data-to={to} data-section={section} data-pins={JSON.stringify(pins)} data-counts={JSON.stringify(counts)} data-prompt={prompt}>
       <!-- Works before the map loads, without scripts, and where maps cannot be drawn. -->
       <nav id="no-map" aria-label="Areas">
         <p id="no-map-note">The map is loading. You can also pick an area here.</p>

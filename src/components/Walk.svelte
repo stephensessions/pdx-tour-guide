@@ -114,7 +114,7 @@
     if (!map || !lib) return;
     const from = walk.stops[Math.max(0, index - 1)].at;
     const box = new lib.LngLatBounds(stop.at, stop.at).extend(from);
-    map.fitBounds(box, { padding: { top: 60, bottom: 50, left: 45, right: 45 }, maxZoom: 16.5, animate: !calm() });
+    map.fitBounds(box, { padding: { top: 90, bottom: 50, left: 45, right: 45 }, maxZoom: 16.5, animate: !calm() });
   }
 
   function findMe() {
@@ -165,7 +165,7 @@
 
 <svelte:window onkeydown={escape} />
 {#if walking}
-  <div class="player" role="dialog" aria-modal="true" aria-label={`${walk.title} walk`}>
+  <div class="player" role="dialog" aria-modal="true" aria-label={walk.title}>
     <div class="map">
       <div class="canvas" bind:this={mapBox}></div>
       <button class="chip close" onclick={() => history.back()}>End walk</button>
@@ -187,6 +187,7 @@
       {#if open}
         <div class="story">
           {#each stop.story as t}<p>{t}</p>{/each}
+          {#if stop.look}<p><strong>Look for:</strong> {stop.look}</p>{/if}
           {#if stop.next}<p class="next"><strong>Next:</strong> {stop.next}</p>{/if}
           {#if last}<p class="next">That's the end of the walk. <a href="/trivia/">Try the trivia</a> and see what stuck.</p>{/if}
           {#if location === 'off'}<p class="quiet">Location is off. Use "Next stop" as you go, or allow location in your browser settings.</p>{/if}

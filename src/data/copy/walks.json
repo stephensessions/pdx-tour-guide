@@ -1,0 +1,1590 @@
+[
+ {
+  "slug": "classic-portland",
+  "title": "Classic Portland",
+  "summary": "From the city's living room to the river, past a copper giant and a park two feet wide.",
+  "time": "About 1 hour with stops",
+  "hills": "Mostly flat",
+  "ground": "City sidewalks and a paved river path",
+  "before": null,
+  "start": "MAX at Pioneer Courthouse Square",
+  "end": "Old Town/Chinatown MAX",
+  "rest": "Seats and an accessible restroom at Pioneer Courthouse Square and in Waterfront Park. Benson Bubbler drinking fountains stand on many downtown corners.",
+  "goodFor": "Anyone with an hour",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "Pioneer Courthouse Square",
+    "at": [
+     -122.67933,
+     45.51899
+    ],
+    "story": [
+     "A shoemaker bought this block in 1849 for $24 and a pair of boots. Later it held a grand hotel, and then about 30 years of parked cars. In 1969 the city said no to a bigger garage and asked for a public square instead. Money ran short, so supporters sold about 50,000 bricks, each marked with a donor's name. The Square opened in 1984. You're standing on the donor list. Be here at noon if you can, when the Weather Machine performs."
+    ],
+    "look": "The iron gate from the old Portland Hotel.",
+    "next": "Walk south to 5th Avenue and Main Street. Look up at the building with the copper figure over its door.",
+    "where": "SW Broadway and Yamhill Street",
+    "sources": [
+     "https://www.portland.gov/parks/pioneer-courthouse-square",
+     "https://en.wikipedia.org/wiki/Pioneer_Courthouse_Square"
+    ]
+   },
+   {
+    "name": "Portlandia",
+    "at": [
+     -122.67906,
+     45.51584
+    ],
+    "story": [
+     "Look up. A giant copper woman is kneeling over the doorway and reaching down toward you. Sculptor Raymond Kaskey based her on the figure in the city seal. Only one hammered copper statue in the United States is larger, and it's the Statue of Liberty. Portlandia came to town by river barge in October 1985 and was lifted into place here. She holds a trident in one hand. The other hand has been reaching for the sidewalk ever since."
+    ],
+    "look": null,
+    "next": "Head toward the river on Main and Salmon streets, then along Taylor Street to Naito Parkway.",
+    "where": "The Portland Building, SW 5th Avenue between Madison and Main streets",
+    "sources": [
+     "https://www.oregonhistoryproject.org/articles/historical-records/the-portland-building/",
+     "Oregon History Project",
+     "KATU"
+    ]
+   },
+   {
+    "name": "Mill Ends Park",
+    "at": [
+     -122.67325,
+     45.51621
+    ],
+    "story": [
+     "That small circle in the road is a real city park, two feet across. In the 1940s it was an empty hole, meant for a pole that never came. Dick Fagan, a newspaper writer, planted flowers in it and wrote stories about the leprechauns who lived there. For decades it held the record for the world's smallest park. A tiny park in Nagaizumi, Japan, has the title now. Portland is being very brave about it. Traffic passes on both sides, so look from the crosswalk."
+    ],
+    "look": "The little sign, which takes up a good part of the park.",
+    "next": "Cross to the river side of Naito Parkway and turn right. The fountain is a block south.",
+    "where": "SW Naito Parkway and Taylor Street",
+    "sources": [
+     "https://www.opb.org/article/2026/03/17/portland-mill-ends-park-50th-anniversary-second-smallest/",
+     "https://oregonencyclopedia.org/articles/mill_ends_park/",
+     "https://www.portland.gov/parks/mill-ends-park",
+     "Oregon Encyclopedia",
+     "OPB"
+    ]
+   },
+   {
+    "name": "Salmon Street Springs",
+    "at": [
+     -122.67309,
+     45.51532
+    ],
+    "story": [
+     "Until 1974 you'd have been standing in traffic. A six-lane highway ran along the river here, and Portland tore it up to make a park. It's often called the first major American highway removed on purpose. The fountain was dedicated in 1988, and a contest gave it its name a year later. Its 185 jets keep changing pattern. On hot days people run through them, some in more clothes than they'd planned."
+    ],
+    "look": "The pattern called the wedding cake.",
+    "next": "Follow the path by the river wall north, with the water on your right, for just over half a mile. Cross Naito Parkway at Ankeny Street.",
+    "where": "Waterfront Park, at the end of SW Salmon Street",
+    "sources": [
+     "https://www.portland.gov/parks/governor-tom-mccall-waterfront-park",
+     "https://www.cnu.org/what-we-do/build-great-places/harbor-drive-removal"
+    ]
+   },
+   {
+    "name": "Skidmore Fountain",
+    "at": [
+     -122.6709,
+     45.52243
+    ],
+    "story": [
+     "When this fountain was dedicated in 1888, a local brewer offered to fill it with beer. It runs on water. Stephen Skidmore, a druggist, left money for a fountain to serve \"men, horses and dogs.\" Animals drank from the stone troughs, and people used metal cups on chains. The plaza was the center of the city then. On Saturdays from March to Christmas Eve, the stalls of Portland Saturday Market fill the area."
+    ],
+    "look": "The words around the base: \"Good citizens are the riches of a city.\"",
+    "next": "Go back toward the river, then follow the path north under the Burnside Bridge.",
+    "where": "Ankeny Plaza, SW 1st Avenue and Ankeny Street",
+    "sources": [
+     "https://www.portland.gov/parks/ankeny-plaza"
+    ]
+   },
+   {
+    "name": "Japanese American Historical Plaza",
+    "at": [
+     -122.67004,
+     45.52411
+    ],
+    "story": [
+     "This plaza stands beside what was once Nihonmachi, Portland's Japantown. In 1942 the US government forced the Japanese American families who lived there from their homes and held them in camps. The plaza was designed by landscape architect Robert Murase and dedicated on August 3, 1990. Words are cut into the stones. Walk through slowly and read them. About 100 cherry trees bloom beside the river here in spring."
+    ],
+    "look": "The stone that names the camps.",
+    "next": null,
+    "where": "Waterfront Park, north of the Burnside Bridge",
+    "sources": [
+     "https://www.portland.gov/parks/governor-tom-mccall-waterfront-park",
+     "Japanese American Museum of Oregon"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "best-of-portland",
+  "title": "Best of Portland",
+  "summary": "One long walk past the art, the river, the garden, the trains and a million books.",
+  "time": "4 to 5 hours with stops, or most of a day if you go inside",
+  "hills": "Mostly flat",
+  "ground": "City sidewalks and a paved river path",
+  "before": "To split it in two, stop after Skidmore Fountain and start there the next day.",
+  "start": "Portland Streetcar at Art Museum",
+  "end": "Portland Streetcar near Powell's",
+  "rest": "Seats and an accessible restroom at Pioneer Courthouse Square and in Waterfront Park. The art museum and Powell's have restrooms inside. Benson Bubbler drinking fountains stand on many downtown corners.",
+  "goodFor": "A full day and good shoes",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "Portland Art Museum",
+    "at": [
+     -122.6834,
+     45.5162
+    ],
+    "story": [
+     "This museum began in 1892 with about 100 plaster copies of famous statues. It didn't own an original work until 1908. It has since caught up. Come in through the glass Rothko Pavilion, which opened in November 2025 and is named for painter Mark Rothko, who grew up in Portland. Inside, look for Monet's Waterlilies. You need a ticket, unless you're 17 or under, or it's the first Thursday of the month. There's sculpture outside for everyone."
+    ],
+    "look": "The outdoor sculptures around the building.",
+    "next": "Walk north through the Park Blocks to Yamhill Street and turn right.",
+    "where": "1219 SW Park Avenue",
+    "sources": [
+     "https://portlandartmuseum.org/mission-and-history/",
+     "https://www.travelportland.com/attractions/portland-art-museum/",
+     "https://portlandartmuseum.org/accessibility",
+     "https://portlandartmuseum.org/visitor-guide/",
+     "https://en.wikipedia.org/wiki/Literary_Arts,_Inc."
+    ]
+   },
+   {
+    "name": "Pioneer Courthouse Square",
+    "at": [
+     -122.67933,
+     45.51899
+    ],
+    "story": [
+     "A shoemaker bought this block in 1849 for $24 and a pair of boots. Later it held a grand hotel, and then about 30 years of parked cars. In 1969 the city said no to a bigger garage and asked for a public square instead. Money ran short, so supporters sold about 50,000 bricks, each marked with a donor's name. The Square opened in 1984. You're standing on the donor list. Be here at noon if you can, when the Weather Machine performs."
+    ],
+    "look": "The iron gate from the old Portland Hotel.",
+    "next": "Walk down to 5th Avenue, then south to Main Street.",
+    "where": "SW Broadway and Yamhill Street",
+    "sources": [
+     "https://www.portland.gov/parks/pioneer-courthouse-square",
+     "https://en.wikipedia.org/wiki/Pioneer_Courthouse_Square"
+    ]
+   },
+   {
+    "name": "Portlandia",
+    "at": [
+     -122.67906,
+     45.51584
+    ],
+    "story": [
+     "Look up. A giant copper woman is kneeling over the doorway and reaching down toward you. Sculptor Raymond Kaskey based her on the figure in the city seal. Only one hammered copper statue in the United States is larger, and it's the Statue of Liberty. Portlandia came to town by river barge in October 1985 and was lifted into place here. She holds a trident in one hand. The other hand has been reaching for the sidewalk ever since."
+    ],
+    "look": null,
+    "next": "Go east on Main Street for two blocks.",
+    "where": "The Portland Building, SW 5th Avenue between Madison and Main streets",
+    "sources": [
+     "https://www.oregonhistoryproject.org/articles/historical-records/the-portland-building/",
+     "Oregon History Project",
+     "KATU"
+    ]
+   },
+   {
+    "name": "Thompson Elk Fountain",
+    "at": [
+     -122.677485,
+     45.515721
+    ],
+    "story": [
+     "There's an elk in the middle of the road, and the traffic goes around him. He has been here since 1900. The fountain below was built to give drinking water to people and animals. In 2020, fires during protests damaged the stone, and the elk went into storage. The city and its partners rebuilt the fountain with granite from the original quarry in Vermont. In April 2026 he came home, and people gathered to cheer. Look at him from the sidewalk or the crosswalk."
+    ],
+    "look": "The water basins around the base, made for horses as well as people.",
+    "next": "Keep going east on Main or Salmon Street to the river.",
+    "where": "SW Main Street between 3rd and 4th avenues",
+    "sources": [
+     "https://www.portland.gov/water/improvements/construction/thompson-elk-fountain-restoration-project",
+     "OPB"
+    ]
+   },
+   {
+    "name": "Salmon Street Springs",
+    "at": [
+     -122.67309,
+     45.51532
+    ],
+    "story": [
+     "Until 1974 you'd have been standing in traffic. A six-lane highway ran along the river here, and Portland tore it up to make a park. It's often called the first major American highway removed on purpose. The fountain was dedicated in 1988, and a contest gave it its name a year later. Its 185 jets keep changing pattern. On hot days people run through them, some in more clothes than they'd planned."
+    ],
+    "look": "The pattern called the wedding cake.",
+    "next": "Follow the river path north for just over half a mile. Cross Naito Parkway at Ankeny Street.",
+    "where": "Waterfront Park, at the end of SW Salmon Street",
+    "sources": [
+     "https://www.portland.gov/parks/governor-tom-mccall-waterfront-park",
+     "https://www.cnu.org/what-we-do/build-great-places/harbor-drive-removal"
+    ]
+   },
+   {
+    "name": "Skidmore Fountain",
+    "at": [
+     -122.6709,
+     45.52243
+    ],
+    "story": [
+     "When this fountain was dedicated in 1888, a local brewer offered to fill it with beer. It runs on water. Stephen Skidmore, a druggist, left money for a fountain to serve \"men, horses and dogs.\" Animals drank from the stone troughs, and people used metal cups on chains. The plaza was the center of the city then. On Saturdays from March to Christmas Eve, the stalls of Portland Saturday Market fill the area."
+    ],
+    "look": "The words around the base: \"Good citizens are the riches of a city.\"",
+    "next": "Walk north on 1st Avenue, then left on Everett Street to the garden walls.",
+    "where": "Ankeny Plaza, SW 1st Avenue and Ankeny Street",
+    "sources": [
+     "https://www.portland.gov/parks/ankeny-plaza"
+    ]
+   },
+   {
+    "name": "Lan Su Chinese Garden",
+    "at": [
+     -122.67299,
+     45.52565
+    ],
+    "story": [
+     "Behind these walls is a garden that arrived in pieces. Craftspeople in Suzhou, China, made the buildings by hand. Then the parts were shipped to Portland, and dozens of the makers came too. They spent nine months putting it together, and the garden opened in 2000. More than 500 tons of rock went into it. You need a ticket to go in. Allow an hour, or longer if you stop at the teahouse, which is the correct decision."
+    ],
+    "look": "The zigzag bridge over the lake.",
+    "next": "Walk west to 6th Avenue, then north until you see the clock tower.",
+    "where": "239 NW Everett Street",
+    "sources": [
+     "https://lansugarden.org/about-the-garden",
+     "https://oregonencyclopedia.org/articles/classical_chinese_garden/",
+     "https://lansugarden.org/faq",
+     "https://en.wikipedia.org/wiki/Lan_Su_Chinese_Garden"
+    ]
+   },
+   {
+    "name": "Portland Union Station",
+    "at": [
+     -122.6768,
+     45.529
+    ],
+    "story": [
+     "Someone has to wind this clock every week. It was added to the tower in 1898, two years after the station opened, and each face is 12 feet across. The tower is 150 feet tall. In 1948 it got its neon message, \"Go By Train.\" That's still good advice, because trains still leave from here. Go inside, if the doors are open, for the high ceiling and the long wooden benches."
+    ],
+    "look": "The \"Go By Train\" sign. It's best after dark.",
+    "next": "Go west on Hoyt or Irving Street to 10th Avenue, then north to Johnson Street.",
+    "where": "800 NW 6th Avenue",
+    "sources": [
+     "https://www.pdxmonthly.com/news-and-city-life/2016/01/union-station-turns-120"
+    ]
+   },
+   {
+    "name": "Jamison Square",
+    "at": [
+     -122.682,
+     45.5289
+    ],
+    "story": [
+     "This fountain has a tide. Water pours over the stone steps, fills a shallow pool, and then drains away until it starts again. In warm weather it fills with children too. The square opened in 2002, where rail yards used to be. The four tall, bright poles by the streetcar line are the work of artist Kenny Scharf. They're there to hide the poles that carry the wires, which is the most cheerful cover-up in Portland."
+    ],
+    "look": "The faces on Scharf's poles.",
+    "next": "Walk south on 11th Avenue to Couch Street.",
+    "where": "NW 11th Avenue and Johnson Street",
+    "sources": [
+     "Wikipedia",
+     "Regional Arts and Culture Council"
+    ]
+   },
+   {
+    "name": "Powell's City of Books",
+    "at": [
+     -122.68159,
+     45.52334
+    ],
+    "story": [
+     "The biggest attraction in downtown Portland is a shop, and it will happily let you wander for hours without buying a thing. More than a million new and used books fill the whole block. It used to be a car dealership, and one ceiling beam still reads \"Used Car Dept.\" The rooms are named by color. Take a map from a kiosk and agree on a meeting place before your group splits up."
+    ],
+    "look": "The stone stack of books at the 11th and Couch door.",
+    "next": null,
+    "where": "1005 W Burnside Street",
+    "sources": [
+     "https://www.powells.com/locations/powells-city-of-books",
+     "https://www.travelportland.com/attractions/powells/",
+     "https://mwg.aaa.com/via/places-visit/powells-bookstore-portland-oregon",
+     "https://www.powells.com/post/book-news/a-tribute-to-fup-store-cat",
+     "https://www.travelportland.com/plan/accessible-portland/",
+     "https://en.wikipedia.org/wiki/Powell%27s_Books"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "history",
+  "title": "Portland history walk",
+  "summary": "The city's first streets, and the communities who built their lives on them.",
+  "time": "2 hours, longer with the museums",
+  "hills": "Flat",
+  "ground": "City sidewalks and a paved river path",
+  "before": "Check the museums' open days first.",
+  "start": "Old Town/Chinatown MAX",
+  "end": "MAX at Union Station",
+  "rest": "The museums have restrooms for visitors. There are benches in Waterfront Park.",
+  "goodFor": "People who like to know what stood here before",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "Skidmore Fountain",
+    "at": [
+     -122.6709,
+     45.52243
+    ],
+    "story": [
+     "When this fountain was dedicated in 1888, a local brewer offered to fill it with beer. It runs on water. Stephen Skidmore, a druggist, left money for a fountain to serve \"men, horses and dogs.\" Animals drank from the stone troughs, and people used metal cups on chains. The plaza was the center of the city then. On Saturdays from March to Christmas Eve, the stalls of Portland Saturday Market fill the area."
+    ],
+    "look": "The words around the base: \"Good citizens are the riches of a city.\"",
+    "next": "Walk north on 1st Avenue under the bridge, then turn right on Couch Street.",
+    "where": "Ankeny Plaza, SW 1st Avenue and Ankeny Street",
+    "sources": [
+     "https://www.portland.gov/parks/ankeny-plaza"
+    ]
+   },
+   {
+    "name": "The White Stag sign",
+    "at": [
+     -122.670519,
+     45.523386
+    ],
+    "story": [
+     "Every December, this leaping stag gets a red nose. The sign didn't start out as a deer, though. It was first lit in 1940 as an advertisement for sugar. Later it advertised a clothing company, and then a chain of gift shops. The city took it over in 2010, and that November the words were changed to \"Portland Oregon.\" It's still an advertisement. The product is where you're standing."
+    ],
+    "look": "The outline of the state of Oregon around the words.",
+    "next": "Cross Naito Parkway to the river path and turn left.",
+    "where": "White Stag Building, NW Couch Street near Naito Parkway",
+    "sources": [
+     "https://en.wikipedia.org/wiki/White_Stag_sign"
+    ]
+   },
+   {
+    "name": "Japanese American Historical Plaza",
+    "at": [
+     -122.67004,
+     45.52411
+    ],
+    "story": [
+     "This plaza stands beside what was once Nihonmachi, Portland's Japantown. In 1942 the US government forced the Japanese American families who lived there from their homes and held them in camps. The plaza was designed by landscape architect Robert Murase and dedicated on August 3, 1990. Words are cut into the stones. Walk through slowly and read them. About 100 cherry trees bloom beside the river here in spring."
+    ],
+    "look": "The stone that names the camps.",
+    "next": "Cross back over Naito Parkway and walk west on Couch Street to 3rd Avenue.",
+    "where": "Waterfront Park, north of the Burnside Bridge",
+    "sources": [
+     "https://www.portland.gov/parks/governor-tom-mccall-waterfront-park",
+     "Japanese American Museum of Oregon"
+    ]
+   },
+   {
+    "name": "Portland Chinatown Museum",
+    "at": [
+     -122.673667,
+     45.524278
+    ],
+    "story": [
+     "This museum tells the story of Chinese Portland in the neighborhood where it happened. It opened in December 2018. In the late 1800s, only San Francisco had a larger Chinese community than Portland. New Chinatown later grew up on these blocks, with homes, shops and family associations. The National Park Service lists the area as the New Chinatown/Japantown Historic District, because two communities shared the same streets. Check the museum's open days before you come. If it's closed, look at the old buildings around you."
+    ],
+    "look": null,
+    "next": "Go one block west to 4th Avenue, then south to Burnside Street.",
+    "where": "127 NW 3rd Avenue",
+    "sources": [
+     "Smithsonian",
+     "National Park Service"
+    ]
+   },
+   {
+    "name": "Chinatown Gateway",
+    "at": [
+     -122.674413,
+     45.523291
+    ],
+    "story": [
+     "Two bronze lions guard this gate, and 78 dragons decorate it. It was built in Taiwan and dedicated in 1986. The characters on one side read \"Four Seas, One Family.\" Behind it are the streets of New Chinatown, Portland's second Chinatown. In 1890, more than one in ten people in Portland were Chinese. Families later moved to other parts of the city, but the history is still told here."
+    ],
+    "look": "The dragons. Count as many as you can.",
+    "next": "Walk north through the gate on 4th Avenue to Flanders Street.",
+    "where": "NW 4th Avenue and Burnside Street",
+    "sources": [
+     "Fodor's",
+     "National Park Service"
+    ]
+   },
+   {
+    "name": "Japanese American Museum of Oregon",
+    "at": [
+     -122.67472,
+     45.52611
+    ],
+    "story": [
+     "By 1900, many Japanese immigrants were living in rooming houses nearby, including on Couch and Flanders streets. The neighborhood became Nihonmachi, or Japantown. More than 100 Japanese businesses were here before the spring of 1942, when the government forced the community into camps. The museum says that by staying here it keeps a presence where the community once flourished. It opened in 1998 and moved to this building in 2021. Allow about an hour, and check its open days first."
+    ],
+    "look": "The copy of an old Japantown storefront inside.",
+    "next": "Go west to Broadway, then one block south to Everett Street.",
+    "where": "411 NW Flanders Street",
+    "sources": [
+     "Oregon Encyclopedia",
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Golden West Hotel",
+    "at": [
+     -122.677865,
+     45.525331
+    ],
+    "story": [
+     "In 1906, William Duncan Allen opened a hotel here for Black travelers, at a time when most Portland hotels turned them away. Many guests were railroad workers from Union Station, a few blocks north. The Golden West became a center of Black life in the city for about 25 years. In 2022 the building was added to the National Register of Historic Places. It's a private building now, so read its story from the sidewalk."
+    ],
+    "look": null,
+    "next": "Walk east to 6th Avenue, then north to the clock tower.",
+    "where": "NW Broadway and Everett Street",
+    "sources": [
+     "Oregon Encyclopedia",
+     "KOIN"
+    ]
+   },
+   {
+    "name": "Portland Union Station",
+    "at": [
+     -122.6768,
+     45.529
+    ],
+    "story": [
+     "Someone has to wind this clock every week. It was added to the tower in 1898, two years after the station opened, and each face is 12 feet across. The tower is 150 feet tall. In 1948 it got its neon message, \"Go By Train.\" That's still good advice, because trains still leave from here. Go inside, if the doors are open, for the high ceiling and the long wooden benches."
+    ],
+    "look": "The \"Go By Train\" sign. It's best after dark.",
+    "next": null,
+    "where": "800 NW 6th Avenue",
+    "sources": [
+     "https://www.pdxmonthly.com/news-and-city-life/2016/01/union-station-turns-120"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "old-town-to-pearl",
+  "title": "Old Town to the Pearl District",
+  "summary": "From a garden shipped from China to a bookstore the size of a block.",
+  "time": "2 hours, longer with the garden",
+  "hills": "Flat",
+  "ground": "City sidewalks, with stairs or slopes into one park",
+  "before": null,
+  "start": "Old Town/Chinatown MAX",
+  "end": "Portland Streetcar near Powell's",
+  "rest": "Restrooms at Lan Su for ticket holders, and at Powell's. Seats in every park.",
+  "goodFor": "A slow afternoon",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "Lan Su Chinese Garden",
+    "at": [
+     -122.67299,
+     45.52565
+    ],
+    "story": [
+     "Behind these walls is a garden that arrived in pieces. Craftspeople in Suzhou, China, made the buildings by hand. Then the parts were shipped to Portland, and dozens of the makers came too. They spent nine months putting it together, and the garden opened in 2000. More than 500 tons of rock went into it. You need a ticket to go in. Allow an hour, or longer if you stop at the teahouse, which is the correct decision."
+    ],
+    "look": "The zigzag bridge over the lake.",
+    "next": "Walk one block south to Davis Street, then west past 5th Avenue.",
+    "where": "239 NW Everett Street",
+    "sources": [
+     "https://lansugarden.org/about-the-garden",
+     "https://oregonencyclopedia.org/articles/classical_chinese_garden/",
+     "https://lansugarden.org/faq",
+     "https://en.wikipedia.org/wiki/Lan_Su_Chinese_Garden"
+    ]
+   },
+   {
+    "name": "Nepenthes",
+    "at": [
+     -122.676177,
+     45.524438
+    ],
+    "story": [
+     "These four giant plants eat sunlight and glow after dark. Artist Dan Corson named them for real plants that trap insects in deep cups. His don't eat anything. Solar panels on top collect power by day, and lights inside switch on at night. They were put here in 2013 to brighten the walk between Old Town and the Pearl District. Come at dusk to catch them waking up."
+    ],
+    "look": null,
+    "next": "Keep going west to the Park Blocks, then half a block north.",
+    "where": "NW Davis Street, between 5th and 8th avenues",
+    "sources": [
+     "Regional Arts and Culture Council"
+    ]
+   },
+   {
+    "name": "Dog Bowl",
+    "at": [
+     -122.67897,
+     45.52469
+    ],
+    "story": [
+     "Portland has a public drinking fountain for dogs, and it was designed by an artist. William Wegman is known for photographs of his own dogs, often in clothes. In 2001 he made this bronze bowl and set it on a floor that looks like a kitchen. The patch of grass beside it is fake. Your dog will find that out before you do."
+    ],
+    "look": "The kitchen floor, in the middle of a park.",
+    "next": "Walk back east to 6th Avenue, then north to the clock tower.",
+    "where": "North Park Blocks, between NW Davis and Everett streets",
+    "sources": [
+     "Regional Arts and Culture Council"
+    ]
+   },
+   {
+    "name": "Portland Union Station",
+    "at": [
+     -122.6768,
+     45.529
+    ],
+    "story": [
+     "Someone has to wind this clock every week. It was added to the tower in 1898, two years after the station opened, and each face is 12 feet across. The tower is 150 feet tall. In 1948 it got its neon message, \"Go By Train.\" That's still good advice, because trains still leave from here. Go inside, if the doors are open, for the high ceiling and the long wooden benches."
+    ],
+    "look": "The \"Go By Train\" sign. It's best after dark.",
+    "next": "Go west on Irving Street to 10th Avenue, then north to Marshall Street.",
+    "where": "800 NW 6th Avenue",
+    "sources": [
+     "https://www.pdxmonthly.com/news-and-city-life/2016/01/union-station-turns-120"
+    ]
+   },
+   {
+    "name": "Tanner Springs Park",
+    "at": [
+     -122.681894,
+     45.531203
+    ],
+    "story": [
+     "A creek once ran through here. The city grew over it, and in 2005 this park brought back a small piece of the wetland. Paths and stairs lead down to a pond with tall grass around it, one full block of quiet among the apartment towers. The wavy wall is made of old railroad tracks, set on end. This whole district was once rail yards, so the park remembers both the creek and what came after it. Dogs aren't allowed."
+    ],
+    "look": "Pieces of glass set between the rails.",
+    "next": "Walk south on 10th or 11th Avenue for about three blocks.",
+    "where": "NW 10th Avenue and Marshall Street",
+    "sources": [
+     "Travel Portland",
+     "Regional Arts and Culture Council"
+    ]
+   },
+   {
+    "name": "Jamison Square",
+    "at": [
+     -122.682,
+     45.5289
+    ],
+    "story": [
+     "This fountain has a tide. Water pours over the stone steps, fills a shallow pool, and then drains away until it starts again. In warm weather it fills with children too. The square opened in 2002, where rail yards used to be. The four tall, bright poles by the streetcar line are the work of artist Kenny Scharf. They're there to hide the poles that carry the wires, which is the most cheerful cover-up in Portland."
+    ],
+    "look": "The faces on Scharf's poles.",
+    "next": "Keep going south on 10th Avenue to Everett Street.",
+    "where": "NW 11th Avenue and Johnson Street",
+    "sources": [
+     "Wikipedia",
+     "Regional Arts and Culture Council"
+    ]
+   },
+   {
+    "name": "The Lovejoy Columns",
+    "at": [
+     -122.68102,
+     45.52557
+    ],
+    "story": [
+     "These two concrete columns used to hold up a road. A railroad watchman painted figures on them while he worked in the yards below. When the road ramp was torn down, people fought to save his paintings, and two of the columns now stand here in a small plaza. The trains are gone, and so is the ramp. The part nobody ordered is the part that lasted."
+    ],
+    "look": "The painted figures, and the rough edges where the ramp was.",
+    "next": "Continue south on 10th Avenue to Burnside Street.",
+    "where": null,
+    "sources": [
+     "Portland Monthly",
+     "Wikipedia"
+    ]
+   },
+   {
+    "name": "Powell's City of Books",
+    "at": [
+     -122.68159,
+     45.52334
+    ],
+    "story": [
+     "The biggest attraction in downtown Portland is a shop, and it will happily let you wander for hours without buying a thing. More than a million new and used books fill the whole block. It used to be a car dealership, and one ceiling beam still reads \"Used Car Dept.\" The rooms are named by color. Take a map from a kiosk and agree on a meeting place before your group splits up."
+    ],
+    "look": "The stone stack of books at the 11th and Couch door.",
+    "next": null,
+    "where": "1005 W Burnside Street",
+    "sources": [
+     "https://www.powells.com/locations/powells-city-of-books",
+     "https://www.travelportland.com/attractions/powells/",
+     "https://mwg.aaa.com/via/places-visit/powells-bookstore-portland-oregon",
+     "https://www.powells.com/post/book-news/a-tribute-to-fup-store-cat",
+     "https://www.travelportland.com/plan/accessible-portland/",
+     "https://en.wikipedia.org/wiki/Powell%27s_Books"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "washington-park-gardens",
+  "title": "Washington Park gardens",
+  "summary": "Trees, a Japanese garden and thousands of roses, on a hill above the city.",
+  "time": "3 hours, longer inside the Japanese garden",
+  "hills": "Hilly. The first part goes up, and the rest goes mostly down.",
+  "ground": "Forest trails and park paths, some steep and muddy",
+  "before": "The free park shuttle stops at every place on this walk, so you can ride any part of it. All its vehicles are wheelchair accessible.",
+  "start": "Washington Park MAX",
+  "end": "Bus 63 near the rose garden, or the free park shuttle",
+  "rest": null,
+  "goodFor": "Garden lovers with sturdy shoes",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "Washington Park MAX station",
+    "at": [
+     -122.716869,
+     45.510661
+    ],
+    "story": [
+     "You start 260 feet underground. This is the deepest transit station in North America, and the only one on the whole MAX system that's below ground. The elevator takes you up through the hill. When the doors open you're in Washington Park, with the zoo beside you and forest all around. Use the restrooms and fill your water bottle before you set off, because the first part of this walk goes uphill."
+    ],
+    "look": null,
+    "next": "Walk up SW Knights Boulevard for about 0.2 miles.",
+    "where": "Washington Park, beside the Oregon Zoo",
+    "sources": [
+     "https://www.explorewashingtonpark.org/faqs"
+    ]
+   },
+   {
+    "name": "Vietnam Veterans of Oregon Memorial",
+    "at": [
+     -122.71857,
+     45.512
+    ],
+    "story": [
+     "This memorial honors the people of Oregon who died or went missing in the Vietnam War. It was dedicated in 1987. A path climbs in a spiral past curved walls of black granite, where their names are written with the years in which they served. The design was inspired by the memorial in Washington, D.C. The path is quiet, with trees on all sides. Take your time. The Wildwood Trail begins close by."
+    ],
+    "look": "The names, and what was happening back home in the same year.",
+    "next": "Follow the Wildwood and Overlook trails uphill to the visitor center.",
+    "where": "4000 SW Canyon Road",
+    "sources": [
+     "Travel Portland",
+     "Explore Washington Park"
+    ]
+   },
+   {
+    "name": "Hoyt Arboretum",
+    "at": [
+     -122.7163,
+     45.5157
+    ],
+    "story": [
+     "An arboretum is a museum where the exhibits are alive. This one has about 6,000 trees from six continents. One kind, the dawn redwood, was known only from fossils until living trees were found in China in the 1940s. The arboretum's trees grew from seeds sent here in 1950. Pick up a free map at the visitor center and ask which trail passes one. There are restrooms and a drinking fountain here too."
+    ],
+    "look": "The dawn redwood on Bray Lane, beside a small sign.",
+    "next": "Follow the Wildwood Trail downhill, then turn onto the Garden Connector Trail.",
+    "where": null,
+    "sources": [
+     "https://www.hoytarboretum.org/",
+     "https://www.portland.gov/parks/nature/trail-closures-and-delays",
+     "https://www.hoytarboretum.org/majestic-redwoods-at-hoyt-arboretum/"
+    ]
+   },
+   {
+    "name": "Portland Japanese Garden",
+    "at": [
+     -122.708,
+     45.51872
+    ],
+    "story": [
+     "This hillside used to be the city zoo. In the 1960s Professor Takuma Tono of Tokyo turned it into a garden, partly to help mend ties between Japan and the United States after the war. He planned five styles side by side, and more have been added since. The teahouse was built in Japan, taken apart and put back together here. You need a timed ticket, and the garden is closed on Tuesdays. Allow at least 90 minutes if you go in."
+    ],
+    "look": "The five-story stone tower from Sapporo, Portland's sister city.",
+    "next": "Walk down to the rose garden, just below.",
+    "where": null,
+    "sources": [
+     "https://japanesegarden.org/history/",
+     "https://oregonencyclopedia.org/articles/portland_japanese_garden/",
+     "https://www.portland.gov/parks/portland-japanese-garden",
+     "https://japanesegarden.org/accessibility/",
+     "https://japanesegarden.org/hours-admission/",
+     "https://en.wikipedia.org/wiki/Portland_Japanese_Garden"
+    ]
+   },
+   {
+    "name": "International Rose Test Garden",
+    "at": [
+     -122.7054,
+     45.5191
+    ],
+    "story": [
+     "Some of these roses have no name yet. New kinds are tested for two years under a number, while judges score them. The garden began in 1917, during World War I, as a safe place for roses that European growers were afraid of losing. Now there are more than 10,000 bushes, and it's free to visit. The best time is from late May to October. In winter you'll see a lot of very well-kept sticks, but the view of the city is there all year."
+    ],
+    "look": "The Shakespeare Garden and its brick wall.",
+    "next": "Follow the park road or the Cloud Forest Walk downhill.",
+    "where": "400 SW Kingston Avenue",
+    "sources": [
+     "https://www.portland.gov/parks/washington-park-international-rose-test-garden",
+     "https://en.wikipedia.org/wiki/International_Rose_Test_Garden"
+    ]
+   },
+   {
+    "name": "Oregon Holocaust Memorial",
+    "at": [
+     -122.703611,
+     45.522222
+    ],
+    "story": [
+     "This memorial remembers the people murdered in the Holocaust, and the survivors who made their homes in Oregon and southwest Washington. A stone bench stands beneath the trees. A path leads to a curved wall, where the history is told in the words of people who lived through it. The memorial is open and free. Please walk quietly and leave the objects where they are. A shaded trail called the Cloud Forest Walk begins nearby."
+    ],
+    "look": "The words on the wall.",
+    "next": null,
+    "where": "SW Washington Way and Wright Avenue",
+    "sources": [
+     "Explore Washington Park"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "art",
+  "title": "Portland art walk",
+  "summary": "A copper giant, a bronze elephant, glowing plants and a dish for dogs.",
+  "time": "2 hours, longer inside the museum",
+  "hills": "Mostly flat",
+  "ground": "City sidewalks and park paths",
+  "before": "Start in the late afternoon so the last stop is lit up.",
+  "start": "Portland Streetcar at Art Museum",
+  "end": "MAX or streetcar near NW Davis Street",
+  "rest": "Restrooms in the art museum and at Pioneer Courthouse Square. Seats in the Park Blocks.",
+  "goodFor": "Anyone who likes art better with fresh air",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "Portland Art Museum",
+    "at": [
+     -122.6834,
+     45.5162
+    ],
+    "story": [
+     "This museum began in 1892 with about 100 plaster copies of famous statues. It didn't own an original work until 1908. It has since caught up. Come in through the glass Rothko Pavilion, which opened in November 2025 and is named for painter Mark Rothko, who grew up in Portland. Inside, look for Monet's Waterlilies. You need a ticket, unless you're 17 or under, or it's the first Thursday of the month. There's sculpture outside for everyone."
+    ],
+    "look": "The outdoor sculptures around the building.",
+    "next": "Step into the Park Blocks and walk north.",
+    "where": "1219 SW Park Avenue",
+    "sources": [
+     "https://portlandartmuseum.org/mission-and-history/",
+     "https://www.travelportland.com/attractions/portland-art-museum/",
+     "https://portlandartmuseum.org/accessibility",
+     "https://portlandartmuseum.org/visitor-guide/",
+     "https://en.wikipedia.org/wiki/Literary_Arts,_Inc."
+    ]
+   },
+   {
+    "name": "Shemanski Fountain",
+    "at": [
+     -122.682144,
+     45.517282
+    ],
+    "story": [
+     "Look for a small stone fountain with a bronze woman inside, carrying a water jug. Her name is Rebecca, and artist Oliver Barrett made her in 1926. The South Park Blocks are a long line of small parks with grass and tall trees."
+    ],
+    "look": "Rebecca's water jug.",
+    "next": "Go east on Main Street to 5th Avenue.",
+    "where": "South Park Blocks, between SW Salmon and Main streets",
+    "sources": [
+     "https://racc.org/wp-content/uploads/2024/07/ArtWalk_2014.pdf"
+    ]
+   },
+   {
+    "name": "Portlandia",
+    "at": [
+     -122.67906,
+     45.51584
+    ],
+    "story": [
+     "Look up. A giant copper woman is kneeling over the doorway and reaching down toward you. Sculptor Raymond Kaskey based her on the figure in the city seal. Only one hammered copper statue in the United States is larger, and it's the Statue of Liberty. Portlandia came to town by river barge in October 1985 and was lifted into place here. She holds a trident in one hand. The other hand has been reaching for the sidewalk ever since."
+    ],
+    "look": null,
+    "next": "Walk north on 5th Avenue to Yamhill Street.",
+    "where": "The Portland Building, SW 5th Avenue between Madison and Main streets",
+    "sources": [
+     "https://www.oregonhistoryproject.org/articles/historical-records/the-portland-building/",
+     "Oregon History Project",
+     "KATU"
+    ]
+   },
+   {
+    "name": "Animals in Pools",
+    "at": [
+     -122.678241,
+     45.51891
+    ],
+    "story": [
+     "Watch your step, because there's wildlife on the sidewalk. Artist Georgia Gerber made these 23 bronze animals in 1986. They play in and around small pools of water, right beside the light rail tracks. They're low to the ground, so children usually spot them first. Many have shiny patches where thousands of hands have patted them. You're allowed to help with that."
+    ],
+    "look": "The one that looks most pleased with itself.",
+    "next": "Go one block west to Pioneer Courthouse Square.",
+    "where": null,
+    "sources": [
+     "Willamette Week",
+     "Regional Arts and Culture Council"
+    ]
+   },
+   {
+    "name": "Allow Me",
+    "at": [
+     -122.67933,
+     45.51899
+    ],
+    "story": [
+     "This man in a suit has been holding out his umbrella since the 1980s, and nobody has taken it. He's bronze, by J. Seward Johnson, an artist known for life-size figures that people mistake for real ones. Stand beside him for a photo. Then look around at everyone else in the rain. Portland people are famous for not carrying umbrellas, so he may be the only one."
+    ],
+    "look": "What he's wearing. The clothes are bronze too.",
+    "next": "Walk north on Park Avenue to Burnside Street, and cross at the light.",
+    "where": "Pioneer Courthouse Square, SW Broadway and Yamhill Street",
+    "sources": [
+     "Wikipedia"
+    ]
+   },
+   {
+    "name": "Bao Bao",
+    "at": [
+     -122.678775,
+     45.523376
+    ],
+    "story": [
+     "This bronze elephant is a very large copy of a very old pot. The original was made in China during the Shang dynasty, more than 3,000 years ago. Da Tung's version arrived in 2002. Come close and you'll see a second, smaller elephant riding on its back. Animals and patterns cover its sides, just as they did on the first one."
+    ],
+    "look": "The little elephant on top.",
+    "next": "Walk north through the North Park Blocks.",
+    "where": "North Park Blocks at W Burnside Street",
+    "sources": [
+     "Regional Arts and Culture Council"
+    ]
+   },
+   {
+    "name": "Dog Bowl",
+    "at": [
+     -122.67897,
+     45.52469
+    ],
+    "story": [
+     "Portland has a public drinking fountain for dogs, and it was designed by an artist. William Wegman is known for photographs of his own dogs, often in clothes. In 2001 he made this bronze bowl and set it on a floor that looks like a kitchen. The patch of grass beside it is fake. Your dog will find that out before you do."
+    ],
+    "look": "The kitchen floor, in the middle of a park.",
+    "next": "Go back to Davis Street and turn left.",
+    "where": "North Park Blocks, between NW Davis and Everett streets",
+    "sources": [
+     "Regional Arts and Culture Council"
+    ]
+   },
+   {
+    "name": "Nepenthes",
+    "at": [
+     -122.676177,
+     45.524438
+    ],
+    "story": [
+     "These four giant plants eat sunlight and glow after dark. Artist Dan Corson named them for real plants that trap insects in deep cups. His don't eat anything. Solar panels on top collect power by day, and lights inside switch on at night. They were put here in 2013 to brighten the walk between Old Town and the Pearl District. Come at dusk to catch them waking up."
+    ],
+    "look": null,
+    "next": null,
+    "where": "NW Davis Street, between 5th and 8th avenues",
+    "sources": [
+     "Regional Arts and Culture Council"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "odd-portland",
+  "title": "Odd Portland",
+  "summary": "A park for leprechauns, a deer with a red nose and a cat who ran a bookstore.",
+  "time": "2 hours with stops",
+  "hills": "Mostly flat",
+  "ground": "City sidewalks and a paved river path",
+  "before": "Start just before noon to catch the Weather Machine.",
+  "start": "MAX at Pioneer Courthouse Square",
+  "end": "Portland Streetcar near Powell's",
+  "rest": "Seats and an accessible restroom at Pioneer Courthouse Square and in Waterfront Park. Powell's has restrooms. Benson Bubbler drinking fountains stand on many downtown corners.",
+  "goodFor": "Older children, and adults who never quite stopped",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "The Weather Machine",
+    "at": [
+     -122.67933,
+     45.51899
+    ],
+    "story": [
+     "Portland gets one weather report a day from a metal column. At noon it sounds a fanfare and sprays mist. Then one of three figures appears. A golden sun means clear skies, a blue heron means drizzle, and a dragon means a storm. The column is 33 feet tall and has stood here since 1988. If you miss it, the forecast is also available by looking up."
+    ],
+    "look": null,
+    "next": "Walk east on Taylor Street to Naito Parkway.",
+    "where": "Pioneer Courthouse Square, SW Broadway and Yamhill Street",
+    "sources": [
+     "Regional Arts and Culture Council"
+    ]
+   },
+   {
+    "name": "Mill Ends Park",
+    "at": [
+     -122.67325,
+     45.51621
+    ],
+    "story": [
+     "That small circle in the road is a real city park, two feet across. In the 1940s it was an empty hole, meant for a pole that never came. Dick Fagan, a newspaper writer, planted flowers in it and wrote stories about the leprechauns who lived there. For decades it held the record for the world's smallest park. A tiny park in Nagaizumi, Japan, has the title now. Portland is being very brave about it. Traffic passes on both sides, so look from the crosswalk."
+    ],
+    "look": "The little sign, which takes up a good part of the park.",
+    "next": "Cross to the river path and walk north, under the Burnside Bridge.",
+    "where": "SW Naito Parkway and Taylor Street",
+    "sources": [
+     "https://www.opb.org/article/2026/03/17/portland-mill-ends-park-50th-anniversary-second-smallest/",
+     "https://oregonencyclopedia.org/articles/mill_ends_park/",
+     "https://www.portland.gov/parks/mill-ends-park",
+     "Oregon Encyclopedia",
+     "OPB"
+    ]
+   },
+   {
+    "name": "The White Stag sign",
+    "at": [
+     -122.670519,
+     45.523386
+    ],
+    "story": [
+     "Every December, this leaping stag gets a red nose. The sign didn't start out as a deer, though. It was first lit in 1940 as an advertisement for sugar. Later it advertised a clothing company, and then a chain of gift shops. The city took it over in 2010, and that November the words were changed to \"Portland Oregon.\" It's still an advertisement. The product is where you're standing."
+    ],
+    "look": "The outline of the state of Oregon around the words.",
+    "next": "Walk west to 3rd Avenue, then south across Burnside Street.",
+    "where": "White Stag Building, NW Couch Street near Naito Parkway",
+    "sources": [
+     "https://en.wikipedia.org/wiki/White_Stag_sign"
+    ]
+   },
+   {
+    "name": "Voodoo Doughnut",
+    "at": [
+     -122.673116,
+     45.522662
+    ],
+    "story": [
+     "One of the best-known doughnuts here has bacon on it. Voodoo opened in 2003 and helped make strange doughnuts a Portland habit. The bacon maple bar mixes sweet and salty, and it works better than it sounds. There are about 100 other kinds, so read the board while you wait in line. This is the original shop. It's open most of the night, for reasons that are clear if you've been out in Old Town."
+    ],
+    "look": null,
+    "next": "Go back across Burnside Street and north to Davis Street. Turn left.",
+    "where": "22 SW 3rd Avenue",
+    "sources": [
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Nepenthes",
+    "at": [
+     -122.676177,
+     45.524438
+    ],
+    "story": [
+     "These four giant plants eat sunlight and glow after dark. Artist Dan Corson named them for real plants that trap insects in deep cups. His don't eat anything. Solar panels on top collect power by day, and lights inside switch on at night. They were put here in 2013 to brighten the walk between Old Town and the Pearl District. Come at dusk to catch them waking up."
+    ],
+    "look": null,
+    "next": "Keep going west to the Park Blocks, then half a block north.",
+    "where": "NW Davis Street, between 5th and 8th avenues",
+    "sources": [
+     "Regional Arts and Culture Council"
+    ]
+   },
+   {
+    "name": "Dog Bowl",
+    "at": [
+     -122.67897,
+     45.52469
+    ],
+    "story": [
+     "Portland has a public drinking fountain for dogs, and it was designed by an artist. William Wegman is known for photographs of his own dogs, often in clothes. In 2001 he made this bronze bowl and set it on a floor that looks like a kitchen. The patch of grass beside it is fake. Your dog will find that out before you do."
+    ],
+    "look": "The kitchen floor, in the middle of a park.",
+    "next": "Walk west on Couch Street to 10th Avenue.",
+    "where": "North Park Blocks, between NW Davis and Everett streets",
+    "sources": [
+     "Regional Arts and Culture Council"
+    ]
+   },
+   {
+    "name": "The cat in the Rare Book Room",
+    "at": [
+     -122.68159,
+     45.52334
+    ],
+    "story": [
+     "There's a cat's grave inside this bookstore. It belongs to Fup, who lived at a smaller Powell's shop nearby. She cleared the place of mice in 1990, decided it was hers, and lived to be 19. You'll find her in the Rare Book Room, along with a book printed in 1494. Ask for a free pass in the Pearl Room. Be quiet and respectful. She was management."
+    ],
+    "look": "The column covered in authors' signatures.",
+    "next": null,
+    "where": "Powell's City of Books, 1005 W Burnside Street",
+    "sources": [
+     "Travel Portland"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "food",
+  "title": "Portland food walk",
+  "summary": "Food carts, turkey, a doughnut with bacon and a seafood house from 1892.",
+  "time": "3 to 4 hours, depending on you",
+  "hills": "Mostly flat",
+  "ground": "City sidewalks",
+  "before": "Share everything. Call ahead about allergies, because kitchens change.",
+  "start": "MAX at Pioneer Courthouse Square",
+  "end": "Portland Streetcar near SW 11th Avenue",
+  "rest": "Restrooms at Pioneer Courthouse Square, and for customers at the restaurants. Benson Bubbler drinking fountains stand on many downtown corners.",
+  "goodFor": "Hungry people in small groups",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "Breakfast or lunch at the Square",
+    "at": [
+     -122.67933,
+     45.51899
+    ],
+    "story": [
+     "Start small, because there are five stops to go. A few food carts stand at the edge of the Square, and they've been feeding office workers for years. In Portland, a food cart isn't a truck that drives around. Most stay in one place, often in groups that people call pods. Share something here, sit on the brick steps, and plan the rest of your day. The usual mistake on a food walk is finishing the first plate."
+    ],
+    "look": "The brick steps. They make good seats.",
+    "next": "Walk east on Morrison Street to 3rd Avenue, then north.",
+    "where": "Pioneer Courthouse Square, SW Broadway and Yamhill Street",
+    "sources": [
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Huber's Cafe",
+    "at": [
+     -122.67483,
+     45.520027
+    ],
+    "story": [
+     "This may be Portland's oldest restaurant. It opened as a saloon in 1879, and the specialty is roast turkey. The Louie family has owned it for more than a century. Jim Louie came from China at the age of 11, and he was in charge of the turkey here for decades. During the flood of 1894 he kept serving from a rowboat. These days people also come for Spanish coffee, which is set on fire at your table. Look up at the stained-glass ceiling while your eyebrows are safe."
+    ],
+    "look": "The old bar with its stained-glass skylight, at the back.",
+    "next": "Walk north on 3rd Avenue almost to Burnside Street.",
+    "where": "411 SW 3rd Avenue",
+    "sources": [
+     "https://www.oregonencyclopedia.org/articles/hubers/",
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Voodoo Doughnut",
+    "at": [
+     -122.673116,
+     45.522662
+    ],
+    "story": [
+     "One of the best-known doughnuts here has bacon on it. Voodoo opened in 2003 and helped make strange doughnuts a Portland habit. The bacon maple bar mixes sweet and salty, and it works better than it sounds. There are about 100 other kinds, so read the board while you wait in line. This is the original shop. It's open most of the night, for reasons that are clear if you've been out in Old Town."
+    ],
+    "look": null,
+    "next": "Cross Burnside Street and keep going north on 3rd Avenue to Everett Street.",
+    "where": "22 SW 3rd Avenue",
+    "sources": [
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Tea at Lan Su",
+    "at": [
+     -122.67299,
+     45.52565
+    ],
+    "story": [
+     "Time to sit down. There's a teahouse inside Lan Su Chinese Garden, beside the lake, and it serves Chinese teas and small snacks. You need a garden ticket to reach it. In return you get a table, a pot of tea and a view of water and rock, a few steps from city traffic. Stay as long as the pot lasts. If you'd rather keep walking, Old Town has other places to eat nearby."
+    ],
+    "look": "The falling water you can hear from inside the garden.",
+    "next": "Walk west on Davis Street to the Park Blocks, then south across Burnside Street.",
+    "where": "Lan Su Chinese Garden, 239 NW Everett Street",
+    "sources": [
+     "https://lansugarden.org/about-the-garden",
+     "https://oregonencyclopedia.org/articles/classical_chinese_garden/",
+     "https://lansugarden.org/faq",
+     "https://en.wikipedia.org/wiki/Lan_Su_Chinese_Garden"
+    ]
+   },
+   {
+    "name": "The Cart Blocks",
+    "at": [
+     -122.67861,
+     45.52261
+    ],
+    "story": [
+     "Portland's best-known food carts lost their home in 2019, when a hotel tower was planned for their parking lot. Two years later they came back here, at a site made for them beside the Park Blocks. There's food from many countries, with tables to eat at. Everyone in your group can choose something different, and nobody has to agree. Walk past every cart once before you order. It's the only way to be sure, and you'll still wonder about the other one."
+    ],
+    "look": "The line. The longest one is usually a clue.",
+    "next": "Walk south to Harvey Milk Street, then west to 12th Avenue.",
+    "where": "SW Park Avenue and W Burnside Street",
+    "sources": [
+     "https://www.portland.gov/transportation/news/2021/9/7/cart-blocks-comeback",
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Jake's Famous Crawfish",
+    "at": [
+     -122.683472,
+     45.522556
+    ],
+    "story": [
+     "Jake's has been serving seafood since 1892. It's a dark, old-fashioned room with a long bar, and the menu follows what's fresh from the Northwest. Crawfish are small freshwater shellfish, like lobsters that never got the chance. Try them if they're on the menu, or go for salmon or oysters. It fills up in the evening, so book ahead if this is dinner. If it's only a drink, find a seat at the bar."
+    ],
+    "look": null,
+    "next": null,
+    "where": "401 SW 12th Avenue",
+    "sources": [
+     "Travel Portland"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "coffee",
+  "title": "Portland coffee walk",
+  "summary": "Four very good coffees, with a rest and a bookstore to help you slow down.",
+  "time": "2 to 3 hours",
+  "hills": "Mostly flat",
+  "ground": "City sidewalks",
+  "before": "Order small cups. Decaf counts.",
+  "start": "Portland Streetcar near the Central Library",
+  "end": "Portland Streetcar near Powell's",
+  "rest": "Restrooms at Pioneer Courthouse Square and Powell's. Benson Bubbler drinking fountains stand on many downtown corners. Use them.",
+  "goodFor": "Morning people, or people hoping to become one",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "Case Study Coffee",
+    "at": [
+     -122.68233,
+     45.519173
+    ],
+    "story": [
+     "Begin across the street from the Central Library, where the coffee comes with good reading. Case Study started as a coffee stand for parties and events, and grew into a small group of cafes. It roasts its own beans and makes its own syrups. If you drink coffee black, ask what they're most excited about today. Portland baristas are rarely short of an answer."
+    ],
+    "look": null,
+    "next": "Walk east on Yamhill Street to the Square.",
+    "where": "802 SW 10th Avenue",
+    "sources": [
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Pioneer Courthouse Square",
+    "at": [
+     -122.67933,
+     45.51899
+    ],
+    "story": [
+     "A shoemaker bought this block in 1849 for $24 and a pair of boots. Later it held a grand hotel, and then about 30 years of parked cars. In 1969 the city said no to a bigger garage and asked for a public square instead. Money ran short, so supporters sold about 50,000 bricks, each marked with a donor's name. The Square opened in 1984. You're standing on the donor list. Be here at noon if you can, when the Weather Machine performs."
+    ],
+    "look": "The iron gate from the old Portland Hotel.",
+    "next": "Walk east on Morrison Street to 3rd Avenue, then north.",
+    "where": "SW Broadway and Yamhill Street",
+    "sources": [
+     "https://www.portland.gov/parks/pioneer-courthouse-square",
+     "https://en.wikipedia.org/wiki/Pioneer_Courthouse_Square"
+    ]
+   },
+   {
+    "name": "Stumptown Coffee Roasters",
+    "at": [
+     -122.673291,
+     45.52174
+    ],
+    "story": [
+     "Portland's coffee story changed in 1999, when Duane Sorenson opened the first Stumptown on Division Street. He paid attention to where beans came from and roasted them himself, and other small roasters followed. \"Stumptown\" is an old nickname for Portland, from the days when trees were cut faster than their stumps could be pulled out. Order an espresso or a cold brew here, and you're drinking a bit of local history."
+    ],
+    "look": "The bags of beans, which make a good present.",
+    "next": "Cross Burnside Street into Old Town.",
+    "where": "128 SW 3rd Avenue",
+    "sources": [
+     "Portland Monthly",
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Deadstock Coffee",
+    "at": [
+     -122.674736,
+     45.523393
+    ],
+    "story": [
+     "This is a coffee shop for people who love sneakers. Rare Air Jordans sit on display, and old basketball souvenirs cover the walls. In the shoe world, \"deadstock\" means a pair that has never been worn. Portland is a serious sneaker city, because several big shoe companies are based around here. The coffee is serious too. Try not to spill any on your shoes."
+    ],
+    "look": "The oldest pair of shoes in the room.",
+    "next": "Walk west on Couch or Davis Street into the Pearl District.",
+    "where": "15 NW 4th Avenue, in the Hoxton hotel, Old Town",
+    "sources": [
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Abba Coffee Roasters",
+    "at": [
+     -122.682429,
+     45.526916
+    ],
+    "story": [
+     "Abba has been roasting since 2019, but it opened its first cafe in early 2023. The shop takes ideas from Korean coffee culture, so you may see flavors you haven't met in a coffee before, such as shiso leaf or chili paste. The room is bright, with plenty of seats. By now you may have had three coffees. This would be a good time for a glass of water."
+    ],
+    "look": "The menu of seasonal drinks.",
+    "next": "Walk south to Burnside Street.",
+    "where": "525 NW 11th Avenue, Pearl District",
+    "sources": [
+     "Portland Monthly"
+    ]
+   },
+   {
+    "name": "Powell's City of Books",
+    "at": [
+     -122.68159,
+     45.52334
+    ],
+    "story": [
+     "The biggest attraction in downtown Portland is a shop, and it will happily let you wander for hours without buying a thing. More than a million new and used books fill the whole block. It used to be a car dealership, and one ceiling beam still reads \"Used Car Dept.\" The rooms are named by color. Take a map from a kiosk and agree on a meeting place before your group splits up."
+    ],
+    "look": "The stone stack of books at the 11th and Couch door.",
+    "next": null,
+    "where": "1005 W Burnside Street",
+    "sources": [
+     "https://www.powells.com/locations/powells-city-of-books",
+     "https://www.travelportland.com/attractions/powells/",
+     "https://mwg.aaa.com/via/places-visit/powells-bookstore-portland-oregon",
+     "https://www.powells.com/post/book-news/a-tribute-to-fup-store-cat",
+     "https://www.travelportland.com/plan/accessible-portland/",
+     "https://en.wikipedia.org/wiki/Powell%27s_Books"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "bar-crawl",
+  "title": "Portland bar crawl",
+  "summary": "Six old bars and grand rooms, a flaming drink and motorcycles on the ceiling.",
+  "time": "An evening",
+  "hills": "Mostly flat",
+  "ground": "City sidewalks",
+  "before": "Eat first, drink water at every stop, and skip the drink but not the room if you like. Don't drive. Check the last train or bus before you start, or book a ride home.",
+  "start": "Old Town/Chinatown MAX",
+  "end": "Bus 20 on Burnside Street",
+  "rest": "Restrooms and water at every stop, for customers.",
+  "goodFor": "Adults 21 and over. Bars check ID, so bring a passport or driver's license.",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "Old Town Brewing",
+    "at": [
+     -122.672694,
+     45.524278
+    ],
+    "story": [
+     "Start with pizza, because it's a long evening. This brewpub sits in the lobby of the old Merchant Hotel, built in 1880. The brewery makes its own beer. Before the war, Japanese families ran a laundry, a bath and a barbershop in the building. There's also said to be a ghost named Nina, who smells of perfume. The staff have heard all the jokes."
+    ],
+    "look": null,
+    "next": "Walk south on 3rd Avenue, across Burnside Street, to Harvey Milk Street.",
+    "where": "226 NW Davis Street",
+    "sources": [
+     "Oregon Encyclopedia",
+     "Axios"
+    ]
+   },
+   {
+    "name": "Huber's Cafe",
+    "at": [
+     -122.67483,
+     45.520027
+    ],
+    "story": [
+     "This may be Portland's oldest restaurant. It opened as a saloon in 1879, and the specialty is roast turkey. The Louie family has owned it for more than a century. Jim Louie came from China at the age of 11, and he was in charge of the turkey here for decades. During the flood of 1894 he kept serving from a rowboat. These days people also come for Spanish coffee, which is set on fire at your table. Look up at the stained-glass ceiling while your eyebrows are safe."
+    ],
+    "look": "The old bar with its stained-glass skylight, at the back.",
+    "next": "Go one block west on Washington Street.",
+    "where": "411 SW 3rd Avenue",
+    "sources": [
+     "https://www.oregonencyclopedia.org/articles/hubers/",
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Kelly's Olympian",
+    "at": [
+     -122.6765,
+     45.5199
+    ],
+    "story": [
+     "The motorcycles are above you. About a dozen old ones hang from the ceiling of this bar, which opened in 1902 and is one of the oldest in the city. It was first called the Olympian Saloon, after a beer. The neon signs came later, with an owner who needed somewhere to keep his collection. In 2026 the bar and its building had a major renovation. The motorcycles stayed."
+    ],
+    "look": "The neon signs, some from old gas stations.",
+    "next": "Walk west to Broadway, then one block north.",
+    "where": "426 SW Washington Street",
+    "sources": [
+     "Willamette Week"
+    ]
+   },
+   {
+    "name": "The Benson Hotel lobby",
+    "at": [
+     -122.678561,
+     45.521918
+    ],
+    "story": [
+     "Simon Benson made his money in lumber and gave Portland its first bronze drinking fountains, so that his workers would have something other than beer. It's slightly awkward, then, that his hotel has such a good bar. It opened in 1913. Order one drink, take a comfortable chair and enjoy the carved wood of the lobby. You don't have to be a guest. Dress however you like, but you may feel like standing up straight."
+    ],
+    "look": "The Benson Bubbler drinking fountains on nearby streets.",
+    "next": "Walk west on Harvey Milk Street to 12th Avenue.",
+    "where": "309 SW Broadway",
+    "sources": [
+     "Oregon Encyclopedia",
+     "Axios"
+    ]
+   },
+   {
+    "name": "Jake's Famous Crawfish",
+    "at": [
+     -122.683472,
+     45.522556
+    ],
+    "story": [
+     "Jake's has been serving seafood since 1892. It's a dark, old-fashioned room with a long bar, and the menu follows what's fresh from the Northwest. Crawfish are small freshwater shellfish, like lobsters that never got the chance. Try them if they're on the menu, or go for salmon or oysters. It fills up in the evening, so book ahead if this is dinner. If it's only a drink, find a seat at the bar."
+    ],
+    "look": null,
+    "next": "Walk north to Burnside Street, then west to 14th Avenue.",
+    "where": "401 SW 12th Avenue",
+    "sources": [
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Crystal Ballroom and Ringlers",
+    "at": [
+     -122.684864,
+     45.522755
+    ],
+    "story": [
+     "The dance floor upstairs moves. It opened in 1914 on a system of rockers and ball bearings, so it bounces under your feet. The first owner, Montrose Ringler, was arrested more than once for breaking Portland's rules on dancing. Jazz bands played here, and later the Grateful Dead. McMenamins reopened it in 1997. You need a ticket for shows, but Ringlers, the pub on the ground floor, is a good place to end the night."
+    ],
+    "look": null,
+    "next": null,
+    "where": "1332 W Burnside Street",
+    "sources": [
+     "https://crystalballroompdx.com/1902-cbr-ballroom-history",
+     "Portland Monthly",
+     "Frommer's",
+     "McMenamins"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "spooky",
+  "title": "Spooky Portland",
+  "summary": "Polite ghosts, a tunnel story that isn't true and a kidnapping story that is.",
+  "time": "About 2 hours",
+  "hills": "Mostly flat",
+  "ground": "City sidewalks",
+  "before": "Go at dusk with a friend, and keep to busy, well-lit streets.",
+  "start": "Old Town/Chinatown MAX",
+  "end": "Bus 20 on Burnside Street",
+  "rest": "Restrooms at Powell's, and for customers at the bars.",
+  "goodFor": "Older children and up. Two stops are inside bars, so children may only see them from outside.",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "The old waterfront",
+    "at": [
+     -122.6709,
+     45.52243
+    ],
+    "story": [
+     "In the 1800s, a sailor who drank with the wrong stranger here could wake up at sea. Men called crimpers were paid to find crews, and some weren't fussy about how. It was called shanghaiing, and it really happened in Portland. A famous crimper called Bunco Kelly is said to have sold a captain a wooden cigar store statue, wrapped up and passed off as a sleeping sailor. No record of that sale has ever turned up, but it's a hard story to throw away."
+    ],
+    "look": null,
+    "next": "Walk north on 1st Avenue, then left on Davis Street.",
+    "where": "Ankeny Plaza, SW 1st Avenue and Ankeny Street",
+    "sources": [
+     "https://www.oregonencyclopedia.org/articles/shanghai_tunnels_myth/"
+    ]
+   },
+   {
+    "name": "The Merchant Hotel",
+    "at": [
+     -122.672694,
+     45.524278
+    ],
+    "story": [
+     "People say a ghost named Nina lives here, and that you smell her perfume before you see her. This was a hotel, built in 1880, and its old lobby is now a brewpub. You'll also hear that secret tunnels under these streets were used to kidnap sailors. Historians have looked, and they've found basements but no tunnel network. The kidnapping was real. The tunnels are a story that began in the 1970s. Nina hasn't commented."
+    ],
+    "look": null,
+    "next": "Walk south on 3rd Avenue to Washington Street, then right.",
+    "where": "226 NW Davis Street",
+    "sources": [
+     "Oregon Encyclopedia",
+     "Axios"
+    ]
+   },
+   {
+    "name": "Kelly's Olympian after dark",
+    "at": [
+     -122.6765,
+     45.5199
+    ],
+    "story": [
+     "Behind the bar here is a hatch in the floor. Stairs lead down to a big basement, where there are still traces of a secret bar from Prohibition, the years when alcohol was against the law. Staff go down there for ice. The bar upstairs has been here since 1902, so plenty of people have come and gone. Whether all of them went is a question for the night shift."
+    ],
+    "look": "The motorcycles overhead. They look different when you're nervous.",
+    "next": "Walk west to Broadway, then one block north.",
+    "where": "426 SW Washington Street",
+    "sources": [
+     "Willamette Week"
+    ]
+   },
+   {
+    "name": "The Benson Hotel",
+    "at": [
+     -122.678561,
+     45.521918
+    ],
+    "story": [
+     "Simon Benson, who built this hotel, didn't approve of heavy drinking. He paid for drinking fountains all over downtown to give people another choice. He died in 1942. Guests still say they've seen a man in formal clothes on the stairs, and that he sometimes knocks drinks out of people's hands at the bar. Others have seen a woman in a blue dress in the lobby mirror. By all accounts, the ghosts here are polite. Hold your glass firmly anyway."
+    ],
+    "look": "The lobby mirror. Check who's behind you.",
+    "next": "Walk north to Burnside Street, then west to 10th Avenue.",
+    "where": "309 SW Broadway",
+    "sources": [
+     "Axios"
+    ]
+   },
+   {
+    "name": "The cat in the Rare Book Room",
+    "at": [
+     -122.68159,
+     45.52334
+    ],
+    "story": [
+     "There's a cat's grave inside this bookstore. It belongs to Fup, who lived at a smaller Powell's shop nearby. She cleared the place of mice in 1990, decided it was hers, and lived to be 19. You'll find her in the Rare Book Room, along with a book printed in 1494. Ask for a free pass in the Pearl Room. Be quiet and respectful. She was management."
+    ],
+    "look": "The column covered in authors' signatures.",
+    "next": "Walk west on Burnside Street to 14th Avenue.",
+    "where": "Powell's City of Books, 1005 W Burnside Street",
+    "sources": [
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "The Crystal Ballroom",
+    "at": [
+     -122.684864,
+     45.522755
+    ],
+    "story": [
+     "End where the floor moves on its own. That part is real. The ballroom opened in 1914 with a floor that rides on rockers and ball bearings, and it still bounces when people dance. It has seen more than a century of dancers, from tango to rock concerts, and ghost tours like to include it. If there's a show tonight, buy a ticket and feel the floor lift you. If you aren't dancing at the time, tell someone."
+    ],
+    "look": null,
+    "next": null,
+    "where": "1332 W Burnside Street",
+    "sources": [
+     "McMenamins"
+    ]
+   }
+  ]
+ },
+ {
+  "slug": "sports",
+  "title": "Portland sports walk",
+  "summary": "A 100-year-old stadium, a sneaker cafe and the court where Portland won it all.",
+  "time": "About 2.5 hours",
+  "hills": "Mostly flat, with a bridge",
+  "ground": "City sidewalks and a bridge path",
+  "before": "For a shorter version, ride MAX from Providence Park to Old Town/Chinatown.",
+  "start": "Providence Park MAX",
+  "end": "Rose Quarter MAX",
+  "rest": "Restrooms for customers at the cafe. Seats in Waterfront Park.",
+  "goodFor": "Fans, and people who travel with them",
+  "checked": "2026-12-23",
+  "stops": [
+   {
+    "name": "Providence Park",
+    "at": [
+     -122.690872,
+     45.521691
+    ],
+    "story": [
+     "This stadium turned 100 in October 2026. Sports have been played on the spot even longer, since 1893, when a local athletic club built a field in the gulch. Before that, it was a large Chinese vegetable garden that fed much of the city. Now it's home to two soccer teams, the Timbers and the Thorns. In 2019 the Thorns filled it with 25,218 people, a league record at the time. If there's a match on, you'll hear it before you see it."
+    ],
+    "look": null,
+    "next": "Follow 18th Avenue along the edge of the stadium.",
+    "where": "1844 SW Morrison Street",
+    "sources": [
+     "https://www.portland.gov/venues/news/2026/10/15/happy-100th-birthday-providence-park",
+     "Wikipedia"
+    ]
+   },
+   {
+    "name": "Thorns and Timbers country",
+    "at": [
+     -122.690872,
+     45.521691
+    ],
+    "story": [
+     "Walk along the edge of the stadium and imagine a match night. The Timbers have been playing here since 1975, when soccer was a new idea to most of the city. The Thorns joined in 2013 and won the first championship of their league that same year. Fans sing for the whole match, and they take it seriously. You can buy a ticket even if you don't know the rules. The people around you will explain them, loudly."
+    ],
+    "look": "Team scarves. On match days they're everywhere.",
+    "next": "Walk east on Morrison Street to 4th Avenue, then north into Old Town. Or take MAX.",
+    "where": "SW 18th Avenue, beside the stadium",
+    "sources": [
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Deadstock Coffee",
+    "at": [
+     -122.674736,
+     45.523393
+    ],
+    "story": [
+     "Halftime. This coffee shop is also a small museum of sneakers, with rare Air Jordans and old basketball souvenirs on show. It's a good place to rest your feet and admire what other people have put on theirs. Ask about the shoes and you'll probably get a story. When you're ready, you'll cross the river to where Portland's basketball teams play."
+    ],
+    "look": "Anything from the Trail Blazers.",
+    "next": "Walk to the river path and cross the Steel Bridge on its lower walkway.",
+    "where": "15 NW 4th Avenue, in the Hoxton hotel, Old Town",
+    "sources": [
+     "Travel Portland"
+    ]
+   },
+   {
+    "name": "Veterans Memorial Coliseum",
+    "at": [
+     -122.669444,
+     45.532222
+    ],
+    "story": [
+     "People call this building a teacup in a glass box. The curved bowl of seats sits inside four walls of glass, and at night you can see right through. On this court in June 1977, the Portland Trail Blazers beat Philadelphia to win the NBA championship. It's still the only one they've won. The Beatles and Elvis Presley played here too. The building honors veterans, so look for the memorial walls outside."
+    ],
+    "look": "The bowl, through the glass.",
+    "next": "Walk around the building to the arena next door.",
+    "where": "Rose Quarter",
+    "sources": [
+     "https://www.portland.gov/omf/veterans-memorial-coliseum"
+    ]
+   },
+   {
+    "name": "Moda Center",
+    "at": [
+     -122.66667,
+     45.53167
+    ],
+    "story": [
+     "Portland's biggest arena opened in 1995. For its first 18 years it was called the Rose Garden, which sent a few visitors to the wrong side of town looking for basketball among the flowers. The Trail Blazers play here from fall to spring. In May 2026 a women's team, the Portland Fire, began playing here as well, bringing back a name last used in 2002. The city owns the building and has plans to renovate it."
+    ],
+    "look": null,
+    "next": null,
+    "where": "1 N Center Court Street",
+    "sources": [
+     "Portland Monthly",
+     "Wikipedia"
+    ]
+   }
+  ]
+ }
+]

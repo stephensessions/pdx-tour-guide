@@ -6,30 +6,34 @@ export function getStaticPaths() { return walks.map((walk) => ({ params: { slug:
 const { walk } = Astro.props;
 const sources = [...new Set(walk.stops.flatMap((s) => s.sources))];
 ---
-<Base title={`${walk.title} walk | PDX Tour Guide`} description={`A free ${walk.distance} self-guided walk in Portland with ${walk.stops.length} stops: ${walk.summary}`}>
+<Base title={`${/walk|crawl/i.test(walk.title) ? walk.title : `${walk.title} walk`} | PDX Tour Guide`} description={`A free ${walk.distance} self-guided walk in Portland with ${walk.stops.length} stops: ${walk.summary}`}>
   <h1>{walk.title}</h1>
   <p class="lead">{walk.summary}</p>
-  <div id="walk-app" data-slug={walk.slug}><button class="button start" disabled>Start walk</button></div>
+  <div id="walk-app" data-walk={JSON.stringify(walk)}><button class="button start" disabled>Start walk</button></div>
   <dl class="facts">
     <dt>Distance</dt><dd>{walk.distance}</dd>
     <dt>Time</dt><dd>{walk.time}</dd>
+    <dt>Hills</dt><dd>{walk.hills}</dd>
     <dt>Ground</dt><dd>{walk.ground}</dd>
     <dt>Start</dt><dd>{walk.start}</dd>
     <dt>End</dt><dd>{walk.end}</dd>
+    {walk.goodFor && <><dt>Good for</dt><dd>{walk.goodFor}</dd></>}
+    {walk.rest && <><dt>Rest stops</dt><dd>{walk.rest}</dd></>}
   </dl>
+  {walk.before && <p><strong>Before you go:</strong> {walk.before}</p>}
   {!walk.walkedInPerson && <p class="tip"><strong>Test route.</strong> Nobody has walked this route to check it yet. Follow the signs and crossings you see on the street. We have not checked it for stairs or steep ramps.</p>}
   <h2>Stops</h2>
   <ol class="stops">
-    {walk.stops.map((s) => <li><h3>{s.name}</h3>{s.story.map((t) => <p>{t}</p>)}</li>)}
+    {walk.stops.map((s) => <li><h3>{s.name}</h3>{s.story.map((t) => <p>{t}</p>)}{s.look && <p><strong>Look for:</strong> {s.look}</p>}{s.where && <p class="quiet">{s.where}</p>}</li>)}
   </ol>
   <Sources sources={sources} checked={walk.checked} />
 </Base>
 <script>
   import { mount } from 'svelte';
   import Walk from '../../components/Walk.svelte';
-  import { walks } from '../../data/walks';
+  import type { Walk as WalkData } from '../../data/walks';
   const el = document.getElementById('walk-app')!;
-  const walk = walks.find((w) => w.slug === el.dataset.slug)!;
+  const walk: WalkData = JSON.parse(el.dataset.walk!);
   el.replaceChildren();
   mount(Walk, { target: el, props: { walk } });
 </script>

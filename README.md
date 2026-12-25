@@ -20,7 +20,8 @@ Needs Node 22.12 or newer.
 
 | Path | Holds |
 |---|---|
-| `src/content/places/*.md` | One file for each don't-miss place |
+| `src/content/places/*.md` | One file for each don't-miss place, made by `scripts/import-copy.py` |
+| `src/data/copy/*.json` | Neighborhoods, areas, walks, trips, trivia and tips, made by the same script |
 | `src/data/walks.ts`, `src/data/routes/` | Walks, their stops and route lines |
 | `src/data/areas.ts` | The six parts of Portland and the areas beyond it |
 | `src/data/region-shapes.json` | Colored shapes for the zoomed-out map, made by `scripts/region-shapes.py` |
@@ -41,9 +42,8 @@ Every event in `events.ts` stays in the list from year to year. Set `dates` only
 ## Before launch
 
 - [ ] Test on a real iPhone and a real Android phone, including airplane mode
-- [ ] Walk the downtown route, correct it, then set `walkedInPerson: true`
-- [ ] Add the Old Town to Pearl walk and the Washington Park walk
-- [ ] Bring trivia up to 60 questions (20 now)
+- [ ] Walk all twelve routes and correct them
+- [ ] Find sources for the 185 entries held back, and official links for 180 more
 - [ ] Photos, through Image-Dropper
 - [ ] Accounts, favorites and the email list. Downloads are open to everyone until then
 - [ ] Automatic event sources

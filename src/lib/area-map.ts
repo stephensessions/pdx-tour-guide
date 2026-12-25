@@ -8,6 +8,7 @@ import type { Pin } from './pins';
 
 const PORTLAND = '#2f9e4f';
 const CLOSE = 8.7; // closer than this, the city shows as six parts. Further out, it is one shape among the other areas.
+const around = (pins: Pin[], start: Bounds = [180, 90, -180, -90]) => pins.reduce<Bounds>(([w, s, e, n], { at: [x, y] }) => [Math.min(w, x), Math.min(s, y), Math.max(e, x), Math.max(n, y)], start);
 const corners = ([w, s, e, n]: Bounds): [[number, number], [number, number]] => [[w, s], [e, n]];
 
 export function startAreaMap() {
@@ -16,6 +17,7 @@ export function startAreaMap() {
   const [back, wide, find, msg, card, prompt] = ['back', 'wide', 'find', 'msg', 'card', 'prompt'].map(get);
   const section = box.dataset.section!;
   const pins: Pin[] = JSON.parse(box.dataset.pins!);
+  const counts: Record<string, number> = JSON.parse(box.dataset.counts!);
   const href = (a: Area) => `${location.pathname}#${a.slug}`;
   const say = (t: string) => { msg.textContent = t; msg.hidden = !t; };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -55,7 +57,9 @@ export function startAreaMap() {
   const portland = link('Portland', 'Portland: show its six parts', location.pathname, [-122.68, 45.53], 'top', 'city').getElement();
   portland.onclick = (e) => { e.preventDefault(); show(CITY); };
 
-  const pinMarkers = pins.map((p) => {
+  // There are hundreds of places, so circles are made only for the area someone picks.
+  let pinMarkers: { close: () => void; remove: () => void }[] = [];
+  const single = (p: Pin) => {
     const el = document.createElement('button');
     el.type = 'button';
     el.className = 'spot';
@@ -66,16 +70,47 @@ export function startAreaMap() {
     const a = Object.assign(document.createElement('a'), { href: p.href, textContent: p.name });
     a.style.fontWeight = '800';
     body.append(a, Object.assign(document.createElement('p'), { textContent: p.text }));
-    if (p.also) body.append(Object.assign(document.createElement('a'), { href: p.also.href, textContent: p.also.text }));
+    for (const x of p.also ?? []) body.append(Object.assign(document.createElement('a'), { href: x.href, textContent: x.text }));
     const marker = new Marker({ element: el }).setLngLat(p.at as [number, number]).setPopup(new Popup({ offset: 12, closeButton: false }).setDOMContent(body)).addTo(map);
-    return { el, close: () => { if (marker.getPopup()?.isOpen()) marker.togglePopup(); } };
-  });
+    return { close: () => { if (marker.getPopup()?.isOpen()) marker.togglePopup(); }, remove: () => { marker.remove(); } };
+  };
+
+  // Circles that would cover each other become one circle with a number. Tapping it zooms in until they come apart.
+  const crowd = (group: Pin[], at: [number, number]) => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'crowd';
+    el.textContent = `${group.length}`;
+    el.style.setProperty('--spot', areas.find((a) => a.slug === group[0].area)?.pin ?? '#046a38');
+    el.setAttribute('aria-label', `${group.length} places close together: ${group.map((p) => p.name).join(', ')}. Zoom in.`);
+    const [w, s, e, n] = around(group);
+    el.onclick = () => map.fitBounds([[w, s], [e, n]], { padding: { top: 90, bottom: card.offsetHeight + 60, left: 50, right: 50 }, maxZoom: Math.min(18, map.getZoom() + 4), animate: !calm });
+    const marker = new Marker({ element: el }).setLngLat(at).addTo(map);
+    return { close: () => {}, remove: () => { marker.remove(); } };
+  };
+  let shown = '';
+  function mark() {
+    const groups = pins.filter((p) => p.area === picked?.slug).map((p) => ({ ...map.project(p.at as [number, number]), pins: [p] }));
+    // Join the closest two until no two circles touch. A joined circle sits in the middle of its places.
+    for (;;) {
+      let best = 30, a = 0, b = 0;
+      for (let i = 0; i < groups.length; i++) for (let j = i + 1; j < groups.length; j++) { const d = Math.hypot(groups[i].x - groups[j].x, groups[i].y - groups[j].y); if (d < best) [best, a, b] = [d, i, j]; }
+      if (best === 30) break;
+      const [g, h] = [groups[a], groups[b]], n = g.pins.length, m = h.pins.length;
+      groups[a] = { x: (g.x * n + h.x * m) / (n + m), y: (g.y * n + h.y * m) / (n + m), pins: [...g.pins, ...h.pins] };
+      groups.splice(b, 1);
+    }
+    const now = groups.map((g) => g.pins.map((p) => p.href).join()).join('|');
+    if (now === shown) return; // nothing joined or came apart, so leave any open pop-up alone
+    shown = now;
+    pinMarkers.forEach((p) => { p.close(); p.remove(); });
+    pinMarkers = groups.map((g) => (g.pins.length > 1 ? crowd(g.pins, map.unproject([g.x, g.y]).toArray() as [number, number]) : single(g.pins[0])));
+  }
 
   function draw() {
     const near = map.getZoom() >= CLOSE;
     buttons.forEach((b) => (b.el.hidden = !!picked || (b.kind === 'city') !== near));
     portland.hidden = !!picked || near;
-    pinMarkers.forEach(({ el }) => (el.hidden = !picked));
     back.hidden = !picked;
     wide.hidden = !!picked;
     if (!picked) prompt.textContent = near ? box.dataset.prompt! : 'Tap an area to zoom in.';
@@ -110,12 +145,13 @@ export function startAreaMap() {
     draw();
   });
   map.on('move', draw);
+  map.on('moveend', mark);
   wide.onclick = () => show(map.getZoom() >= CLOSE ? REGION : CITY);
   // Zooming well out of a picked area lets go of it, so the colored areas come back.
   let settled: number | undefined;
   map.on('moveend', () => { if (picked && settled === undefined) settled = map.getZoom(); });
   map.on('zoomend', () => {
-    if (!picked || settled === undefined || map.getZoom() > settled - 1.3) return;
+    if (!picked || settled === undefined || map.getZoom() > settled - 0.9) return;
     // Step back through history where we can, so the phone's back button does not need an extra press.
     if (history.state?.pdx) { stayPut = true; history.back(); } else { history.replaceState(null, '', location.pathname); pick('stay put'); }
   });
@@ -127,13 +163,14 @@ export function startAreaMap() {
     const was = picked;
     picked = areas.find((a) => a.slug === location.hash.slice(1));
     settled = undefined;
-    pinMarkers.forEach((p) => p.close());
+    pinMarkers.forEach((p) => { p.close(); p.remove(); });
+    pinMarkers = []; shown = '';
     card.hidden = !picked;
     prompt.textContent = picked ? 'Tap a circle to read about it.' : box.dataset.prompt!;
     if (picked) {
-      const n = pins.filter((p) => p.area === picked!.slug && p.kind === 'place').length;
+      const n = counts[picked.slug] ?? 0;
       const h = Object.assign(document.createElement('h2'), { textContent: picked.full, tabIndex: -1 });
-      const p = Object.assign(document.createElement('p'), { textContent: picked.trip ?? picked.text[0] });
+      const p = Object.assign(document.createElement('p'), { textContent: picked.kind === 'city' ? picked.text[0] : picked.trip ?? picked.text[0] });
       const places = Object.assign(document.createElement('a'), { href: `/places/in/${picked.slug}/`, textContent: n === 1 ? '1 place to see' : `${n} places to see` });
       const about = Object.assign(document.createElement('a'), { href: `/neighborhoods/${picked.slug}/`, textContent: picked.kind === 'city' ? 'Neighborhoods' : 'About this area' });
       if (section === 'places') { places.className = 'button'; places.textContent = n === 1 ? 'See 1 place' : `See ${n} places`; }
@@ -143,7 +180,9 @@ export function startAreaMap() {
     }
     box.style.setProperty('--lift', `${card.hidden ? 0 : card.offsetHeight}px`); // keeps the map credit above the card
     draw();
-    if (how !== 'stay put') show(picked ? picked.view : was?.kind === 'region' ? REGION : CITY, how === 'move');
+    const all = around(pins.filter((p) => p.area === picked?.slug), picked?.view);
+    if (how !== 'stay put') show(picked ? all : was?.kind === 'region' ? REGION : CITY, how === 'move');
+    mark();
   }
   addEventListener('hashchange', () => { pick(stayPut ? 'stay put' : 'move'); stayPut = false; });
   back.onclick = () => { if (history.state?.pdx) history.back(); else location.hash = ''; };

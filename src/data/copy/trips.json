@@ -1,0 +1,238 @@
+[
+ {
+  "name": "First time in Portland",
+  "slug": "first-time",
+  "summary": "Three days of gardens, books, a river and a fountain that was nearly full of beer.",
+  "length": "3 days",
+  "pace": "Steady, with time to sit down",
+  "car": "Not needed, apart from a ride up to Pittock Mansion if you'd like one",
+  "best_time": "Any season. Roses bloom from late May.",
+  "day_notes": "Don't do day 2 on a Tuesday, when the Japanese garden is closed.",
+  "days": [
+   {
+    "title": "Downtown and the river",
+    "stops": [
+     "pioneer-courthouse-square",
+     "waterfront-park",
+     "powells-city-of-books"
+    ]
+   },
+   {
+    "title": "Gardens and the big view",
+    "stops": [
+     "portland-japanese-garden",
+     "international-rose-test-garden",
+     "pittock-mansion"
+    ]
+   },
+   {
+    "title": "Old Town, then a neighborhood",
+    "stops": [
+     "lan-su-chinese-garden",
+     "neighborhood:old-town-chinatown",
+     "neighborhood:mississippi"
+    ]
+   }
+  ],
+  "checked": "2026-12-23",
+  "text": [
+   "**Day 1.** Be at Pioneer Courthouse Square a few minutes before noon, when the Weather Machine puts on its daily show. Then take the downtown walking tour to the river. Finish at Powell's. Give it an hour, and then admit you need two.",
+   "**Day 2.** Go up to Washington Park for the Japanese garden, with a ticket booked ahead. The rose garden is close by and free. End at Pittock Mansion for the view over the city.",
+   "**Day 3.** Start in Old Town at Lan Su Chinese Garden, and visit one of the neighborhood's museums. Then cross the river to Mississippi for dinner and live music. If you'd like murals and bookshops better, choose Alberta."
+  ]
+ },
+ {
+  "name": "Family trip",
+  "slug": "family",
+  "summary": "Animals, a real submarine and a ride through the sky, with room for naps.",
+  "length": "3 days",
+  "pace": "One big thing a day",
+  "car": "Not needed",
+  "best_time": "Summer for the fountain, winter for ZooLights",
+  "day_notes": "OMSI is usually closed on Mondays outside summer. The tram doesn't run on Sundays.",
+  "days": [
+   {
+    "title": "The zoo",
+    "stops": [
+     "oregon-zoo",
+     "international-rose-test-garden"
+    ]
+   },
+   {
+    "title": "Science, then water",
+    "stops": [
+     "omsi",
+     "waterfront-park"
+    ]
+   },
+   {
+    "title": "Up in the air",
+    "stops": [
+     "portland-aerial-tram",
+     "powells-city-of-books"
+    ]
+   }
+  ],
+  "checked": "2026-12-23",
+  "text": [
+   "**Day 1.** Take MAX to Washington Park. The station is 260 feet underground, and the elevator ride up is a good start to any day. Spend the morning at the zoo. If anyone still has energy, there's a children's playground by the rose garden.",
+   "**Day 2.** Go to OMSI, the science museum on the river. To go inside its submarine, children must be at least 3 years old and 36 inches tall. On a hot day, cross the river afterward to the Salmon Street fountain. Bring dry clothes.",
+   "**Day 3.** Ride the Portland Aerial Tram up the hill and back. Then take the streetcar to Powell's and let everyone choose a book for the trip home."
+  ]
+ },
+ {
+  "name": "No car needed",
+  "slug": "no-car",
+  "summary": "Three days by train, streetcar and bus, including one of the tallest waterfalls in the country.",
+  "length": "3 days",
+  "pace": "Steady",
+  "car": "Not needed",
+  "best_time": "Any season",
+  "day_notes": "Don't do day 2 on a Tuesday, when the Japanese garden is closed.",
+  "days": [
+   {
+    "title": "Downtown and the Pearl",
+    "stops": [
+     "pioneer-courthouse-square",
+     "neighborhood:pearl-district",
+     "powells-city-of-books"
+    ]
+   },
+   {
+    "title": "Washington Park",
+    "stops": [
+     "portland-japanese-garden",
+     "international-rose-test-garden",
+     "hoyt-arboretum"
+    ]
+   },
+   {
+    "title": "The waterfall bus",
+    "stops": [
+     "multnomah-falls"
+    ]
+   }
+  ],
+  "checked": "2026-12-23",
+  "text": [
+   "**Day 1.** Ride the MAX Red Line from the airport to Pioneer Courthouse Square. You've arrived, and nobody had to find parking. Walk or take the streetcar to the Pearl District, and end at Powell's.",
+   "**Day 2.** Bus 63 runs about once an hour from Pioneer Courthouse Square to the rose garden and the Japanese garden. Or take MAX to Washington Park and change to the free park shuttle. It also stops at Hoyt Arboretum, a park full of trees from around the world.",
+   "**Day 3.** Take MAX to Gateway Transit Center and board the Columbia Gorge Express. It goes to Multnomah Falls every day. In summer 2026, drivers needed a timed permit to park there. Bus riders didn't. Check the time of the last bus back before you leave."
+  ]
+ },
+ {
+  "name": "Free and low-cost",
+  "slug": "free-and-low-cost",
+  "summary": "Two days of roses, forest, books and a very tall bridge, and none of them needs a ticket.",
+  "length": "2 days",
+  "pace": "Lots of walking",
+  "car": "Not needed, though a car makes Pittock Mansion easier",
+  "best_time": "Late spring to early fall",
+  "day_notes": "Saturday Market runs on Saturdays, March to Christmas Eve, so make that day 1.",
+  "days": [
+   {
+    "title": "Books, stalls and the river",
+    "stops": [
+     "powells-city-of-books",
+     "neighborhood:waterfront-and-saturday-market",
+     "waterfront-park",
+     "cathedral-park"
+    ]
+   },
+   {
+    "title": "The green side of town",
+    "stops": [
+     "international-rose-test-garden",
+     "hoyt-arboretum",
+     "pittock-mansion"
+    ]
+   }
+  ],
+  "checked": "2026-12-23",
+  "text": [
+   "**Day 1.** Browse at Powell's, where looking is free and leaving empty-handed is the hard part. Walk to the river. On a Saturday in season, the market will be there too. In the afternoon, take a bus to St. Johns and stand under the arches at Cathedral Park.",
+   "**Day 2.** Start at the rose garden, which is free all year. Walk or take the free park shuttle to Hoyt Arboretum and ask for a trail map. Then head to Pittock Mansion. The house needs a ticket, but the grounds and the view don't.",
+   "**More ways to save.** The Portland Art Museum is free for everyone on the first Thursday of the month, and always free for visitors 17 and under. The lower gardens at The Grotto are free. On transit, tap the same card or phone all day, and you'll never pay more than the price of a day pass."
+  ]
+ },
+ {
+  "name": "Rainy days",
+  "slug": "rainy-days",
+  "summary": "Two days of art, science, books and a movie with pizza. Bring a coat anyway.",
+  "length": "2 days",
+  "pace": "Slow and dry",
+  "car": "Not needed",
+  "best_time": "Whenever it's raining",
+  "day_notes": "The art museum is closed on Mondays, and OMSI usually is too.",
+  "days": [
+   {
+    "title": "Art, then books",
+    "stops": [
+     "portland-art-museum",
+     "powells-city-of-books"
+    ]
+   },
+   {
+    "title": "Science, then a movie",
+    "stops": [
+     "omsi",
+     "neighborhood:hawthorne"
+    ]
+   }
+  ],
+  "checked": "2026-12-23",
+  "text": [
+   "**Day 1.** Spend the morning at the Portland Art Museum. Then take the streetcar to Powell's, which fills a whole city block. You could stay until the rain stops, but pack a snack.",
+   "**Day 2.** Go to OMSI for the exhibits and a tour of a real submarine, which was designed for worse weather than this. In the evening, see a movie at the Bagdad Theater on Hawthorne. It opened in 1927, and it serves pizza and beer.",
+   "**If the rain is only light,** go to the Japanese garden. It's a good visit in any season."
+  ]
+ },
+ {
+  "name": "City and nature",
+  "slug": "city-and-nature",
+  "summary": "Four days: one for the city, one for waterfalls, one for a mountain and one for the forest in town.",
+  "length": "4 days",
+  "pace": "Full days, with some driving",
+  "car": "Needed for days 2 and 3 as written",
+  "best_time": "Late spring to early fall for easier roads",
+  "day_notes": "In winter, Vista House usually opens only from Friday to Monday.",
+  "days": [
+   {
+    "title": "Portland on foot",
+    "stops": [
+     "pioneer-courthouse-square",
+     "waterfront-park",
+     "powells-city-of-books"
+    ]
+   },
+   {
+    "title": "The Columbia River Gorge",
+    "stops": [
+     "vista-house",
+     "multnomah-falls"
+    ]
+   },
+   {
+    "title": "Mount Hood",
+    "stops": [
+     "timberline-lodge"
+    ]
+   },
+   {
+    "title": "The forest in town",
+    "stops": [
+     "forest-park",
+     "cathedral-park"
+    ]
+   }
+  ],
+  "checked": "2026-12-23",
+  "text": [
+   "**Day 1.** Take the downtown walking tour, then get lost in Powell's. It's good practice for the forest.",
+   "**Day 2.** Drive east to Vista House for the view down the Columbia River Gorge. Go on to Multnomah Falls. In summer 2026, parking off I-84 there took a timed permit, so check before your trip.",
+   "**Day 3.** Drive about 60 miles to Timberline Lodge, high on Mount Hood. You can look around without staying the night. Check the road conditions first, and carry chains in winter.",
+   "**Day 4.** Stay in town and walk in Forest Park, starting at Lower Macleay. Look for the stone castle that was built as a public restroom. End the day at Cathedral Park, under the St. Johns Bridge.",
+   "**Without a car:** buses go to Multnomah Falls and to Timberline Lodge. The Mount Hood trip has two changes, so allow most of a day."
+  ]
+ }
+]

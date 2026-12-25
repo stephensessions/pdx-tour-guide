@@ -1,14 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
+import { questions } from '../data/trivia';
+import { stopLinks } from '../lib/stops';
+const list = questions(await stopLinks()).map(({ source, ...q }) => q);
 ---
 <Base title="Portland, Oregon trivia | PDX Tour Guide" description="Ten quick questions about Portland, Oregon, with the story behind every answer.">
   <h1>Fun Portland trivia</h1>
-  <div id="trivia"><p>Loading questions…</p></div>
+  <div id="trivia" data-questions={JSON.stringify(list)}><p>Loading questions…</p></div>
 </Base>
 <script>
   import { mount } from 'svelte';
   import Trivia from '../components/Trivia.svelte';
   const el = document.getElementById('trivia')!;
   el.replaceChildren();
-  mount(Trivia, { target: el });
+  mount(Trivia, { target: el, props: { questions: JSON.parse(el.dataset.questions!) } });
 </script>

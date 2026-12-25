@@ -1,0 +1,212 @@
+{
+ "north": {
+  "text": [
+   "People here call it the Fifth Quadrant. Portland had Northwest, Northeast, Southwest and Southeast, and then it had this, which didn't fit.",
+   "North Portland is the wedge of land between two rivers, west of Williams Avenue. Come for North Mississippi Avenue, with its music and unusual shops. Then go out to St. Johns, which was its own city until 1915 and still feels like one. Stand under the St. Johns Bridge at Cathedral Park. In summer, stop to smell the flowers at the Peninsula Park Rose Garden."
+  ],
+  "trip": "Buses 4, 44 and 75 go to downtown St. Johns.",
+  "sources": [
+   "Travel Portland",
+   "Wikipedia"
+  ]
+ },
+ "northeast": {
+  "text": [
+   "In 1926 a movie house called the Hollywood Theatre opened here. The neighbors liked it so much that they renamed their neighborhood after it. The theater still shows films, and the area is still called Hollywood.",
+   "Northeast is north of Burnside Street and east of Williams Avenue. Alberta Street has murals, galleries and bookshops. Irvington has big old houses on quiet streets. The Grotto is a peaceful garden at the foot of a cliff. The airport is in Northeast too, so you may have been here already without knowing it."
+  ],
+  "trip": "The MAX Red Line runs between the airport and downtown.",
+  "sources": [
+   "https://www.oregonencyclopedia.org/articles/hollywood_theatre/"
+  ]
+ },
+ "southeast": {
+  "text": [
+   "In the early 1970s, Division Street was marked for destruction. A freeway to Mount Hood was going to run through it. The freeway was never built, and now people come to Division Street for dinner.",
+   "Southeast is south of Burnside Street and east of the river. Hawthorne Boulevard has vintage shops, bookstores and a grand old movie theater. OMSI, the science museum, sits on the riverbank with its own submarine. For a view, climb Mount Tabor, a city park on an extinct volcano."
+  ],
+  "trip": "The MAX Orange Line serves the riverside. Buses reach the main shopping streets.",
+  "sources": [
+   "Travel Portland",
+   "Fodor's"
+  ]
+ },
+ "south": {
+  "text": [
+   "Some addresses here used to start with a zero. If you wanted 0100 and went to 100, you were on the right street and in the wrong place. In May 2020 the city dropped the zeros and gave the area its own name. That made it the sixth part of Portland, and the newest.",
+   "It's a thin strip between Naito Parkway and the river, south of downtown. Ride the Portland Aerial Tram for the view. Then follow the path along the water, past the towers of South Waterfront toward Willamette Park."
+  ],
+  "trip": "Take the Portland Streetcar or the MAX Orange Line from downtown.",
+  "sources": [
+   "https://www.portland.gov/transportation/pbot-projects/construction/south-portland-addressing-project",
+   "OPB",
+   "Wikipedia"
+  ]
+ },
+ "southwest": {
+  "text": [
+   "Most first visits to Portland start here, mainly because this is where the train lets you out.",
+   "Southwest has downtown, the riverfront park and the hills behind them.",
+   "Those hills hold Washington Park, with its rose garden, Japanese garden, arboretum and zoo. Higher up is Council Crest, which had an amusement park from 1907 to 1929. The rides are gone, but the view stayed. On a clear day you can see five mountains.",
+   "If you have only a few hours, stay downtown. Start at Pioneer Courthouse Square and walk to the river."
+  ],
+  "trip": "MAX light rail stops at Pioneer Courthouse Square.",
+  "sources": [
+   "https://www.portland.gov/parks/council-crest-park",
+   "AFAR"
+  ]
+ },
+ "northwest": {
+  "text": [
+   "In one day here you can get lost in a bookstore and then in a forest. Bring a map for both.",
+   "Northwest is north of Burnside Street and west of the river. It begins in Old Town, the city's first downtown, where you'll find Lan Su Chinese Garden and museums of Chinese and Japanese American history. Next comes the Pearl District, full of old warehouses with new lives. Keep going to reach the shops of Northwest 23rd Avenue. Beyond them the hills rise into Forest Park, which is about eight miles long."
+  ],
+  "trip": "The Portland Streetcar links the Pearl District and Northwest 23rd with downtown.",
+  "sources": [
+   "Travel Portland"
+  ]
+ },
+ "vancouver": {
+  "text": [
+   "There are two Vancouvers. The famous one is in Canada. This one is older, and it's just across the river, so check your map before you set off.",
+   "It began with Fort Vancouver, a British fur trading post built in 1825. You can walk through a rebuilt version of the fort today. Nearby is Washington's oldest public square. The riverfront used to be industrial land. Now it has a park, restaurants and the Grant Street Pier, which hangs from cables and reaches 90 feet out over the Columbia River."
+  ],
+  "trip": "About 15 minutes from Portland by car when traffic is light.",
+  "sources": [
+   "https://explorewashingtonstate.com/vancouver/",
+   "Fodor's"
+  ]
+ },
+ "gorge": {
+  "text": [
+   "This canyon was made by too much water arriving all at once.",
+   "Some of the largest floods ever known helped shape it. Near the end of the last ice age, water crashed through again and again. It left cliffs behind, and streams still fall over them.",
+   "The Gorge is 80 miles long and up to 4,000 feet deep, with Oregon on one side and Washington on the other. The Nez Perce, Umatilla, Warm Springs and Yakama tribes have treaty rights to fish the Columbia River, and their members still fish for salmon.",
+   "Start at Vista House for the long view. Then see Multnomah Falls."
+  ],
+  "trip": "Crown Point is about 25 miles from downtown Portland. The Columbia Gorge Express bus runs daily to Multnomah Falls.",
+  "sources": [
+   "https://www.fs.usda.gov/r06/columbiarivergorge/about-area",
+   "https://critfc.org/member-tribes-overview/",
+   "Oregon Encyclopedia"
+  ]
+ },
+ "mt-hood": {
+  "text": [
+   "The village on the side of this volcano was nearly named Pompeii. The idea didn't last. It's called Government Camp, because the US Army had to leave its wagons there in the snow in 1849.",
+   "Mount Hood is the highest point in Oregon, at about 11,240 feet. On a clear day you can see it from Portland. Up close, visit Timberline Lodge, a grand wooden hotel from the 1930s that's open to everyone.",
+   "Snow and ice can close roads, and you may need tire chains. Check conditions before you drive up."
+  ],
+  "trip": "Timberline Lodge is about 60 miles from Portland. Allow an hour and a half by car, and longer in snow.",
+  "sources": [
+   "https://mthoodmuseum.org/local-history/",
+   "Oregon Encyclopedia"
+  ]
+ },
+ "astoria": {
+  "text": [
+   "Astoria is named after John Jacob Astor, a rich New Yorker who never came to see it. In 1811 his company built a fur trading post here, near the mouth of the Columbia River. That makes it the oldest American settlement west of the Rocky Mountains.",
+   "This is Chinook and Clatsop country. The Chinook Indian Nation, whose five tribes include the Clatsop, has about 3,000 members today.",
+   "Walk beside the river, climb the painted Astoria Column, and look for sea lions. If you love The Goonies, you'll recognize the old jail. It's now the Oregon Film Museum."
+  ],
+  "trip": "About 96 miles from Portland, or roughly two hours by car.",
+  "sources": [
+   "https://chinooknation.org/?p=3445",
+   "https://visittheoregoncoast.com/visitor-resources/weather/",
+   "Frommer's",
+   "Travel + Leisure"
+  ]
+ },
+ "coast": {
+  "text": [
+   "In many places, a hotel can own a piece of the beach. Oregon has thought about that idea twice, and said no both times.",
+   "In 1913 Governor Oswald West wanted to keep the beaches open to everyone. So he persuaded lawmakers to declare the wet sand, between high and low tide, a public highway. That worked for more than 50 years.",
+   "Then a Cannon Beach hotel tried to keep part of the dry sand for its own guests. In 1967 the state passed a stronger law, and today every beach in Oregon is free and open to all.",
+   "Come for wide sand and huge sea rocks. The ocean is powerful, and sneaker waves arrive without warning. Never turn your back on the water, and keep children close."
+  ],
+  "trip": "Cannon Beach is about 80 miles from Portland. Allow one and a half to two hours by car.",
+  "sources": [
+   "https://sos.oregon.gov/blue-book/Pages/explore/exhibits/beaches/introduction.aspx"
+  ]
+ },
+ "wine-country": {
+  "text": [
+   "In 1979 an Oregon wine did so well at a tasting in Paris that a French winemaker asked for a rematch. The Oregon wine came in second. People have taken these hills seriously ever since.",
+   "The wine was a Pinot noir made by David Lett, who planted his first vines here in 1965. Today vineyards cover the slopes around Newberg, Dundee and McMinnville.",
+   "Pinot noir is still the grape to try. Many wineries welcome visitors for tastings. Book ahead, and choose a driver or a tour before the first glass."
+  ],
+  "trip": "The Dundee Hills are about 30 miles southwest of Portland.",
+  "sources": [
+   "Willamette Valley Visitors Association"
+  ]
+ },
+ "willamette-valley": {
+  "text": [
+   "Near Silverton there's a covered bridge called Gallon House. During Prohibition, when alcohol was against the law, moonshiners met there to do business. Nobody has changed the name.",
+   "The Willamette Valley runs about 150 miles south from Portland, between two mountain ranges. It's farm country, with small towns, vineyards and old wooden bridges. Salem, the state capital, is here. A golden pioneer stands on top of its Capitol building.",
+   "At Silver Falls State Park, one trail passes ten waterfalls. Say it \"wil-LAM-it\" and you'll sound local."
+  ],
+  "trip": "Silver Falls State Park is east of Salem.",
+  "sources": [
+   "Travel Portland",
+   "Wikipedia",
+   "Travel Oregon",
+   "Travel Salem"
+  ]
+ },
+ "central-oregon": {
+  "text": [
+   "Portland gets the rain. Central Oregon gets the sun, and it's only one mountain range away.",
+   "This is the dry side of the Cascades, a high desert of juniper, sagebrush and old lava. Bend is the biggest city, with a volcano inside the city limits. Smith Rock is where climbers come to hang off cliffs. The Newberry volcano has two lakes in its crater, and the Painted Hills are striped like a cake.",
+   "Bring water, sunscreen and a warm layer. Desert nights are cold, even in summer."
+  ],
+  "trip": "Bend is about 160 miles from Portland. Allow three to three and a half hours by car. Mountain passes can need tire chains in winter.",
+  "sources": [
+   "Wikipedia"
+  ]
+ },
+ "southern-oregon": {
+  "text": [
+   "Southern Oregon is where the state keeps its dramatic side. It has a drowned volcano, a marble cave and a town that takes Shakespeare very personally.",
+   "Crater Lake is the deepest lake in the country and an unlikely shade of blue. Ashland puts on plays from March to October. Oregon Caves winds through a mountain of marble. In between are pear orchards, wild rivers and long, hot summer afternoons.",
+   "It's a big area, so give it at least two nights. Summer brings heat, and sometimes wildfire smoke, so check conditions first."
+  ],
+  "trip": "Ashland is about 285 miles from Portland on Interstate 5.",
+  "sources": [
+   "https://oregonencyclopedia.org/articles/oregon_shakespeare_festival/",
+   "https://osfashland.org/en/company/our-history/ashland-festival.aspx",
+   "https://www.osfashland.org/news-multimedia/news-announcements/2027-season-announcement",
+   "https://en.wikipedia.org/wiki/Crater_Lake",
+   "https://en.wikipedia.org/wiki/Oregon_Caves_National_Monument_and_Preserve"
+  ]
+ },
+ "eastern-oregon": {
+  "text": [
+   "People in Portland talk about rain. People in eastern Oregon talk about the last time they saw any.",
+   "This is wide, dry country of wheat, cattle and big skies, with the snowy Wallowa Mountains rising in the far corner. Pendleton has a famous rodeo and a woolen mill. Joseph sits near a clear, deep lake.",
+   "It's the homeland of the Cayuse, Umatilla, Walla Walla and Nez Perce peoples, among others. Tamástslikt Cultural Institute, near Pendleton, is the place to hear from the tribes themselves. Towns are far apart, so fill up when you can."
+  ],
+  "trip": "Pendleton is about 210 miles from Portland on Interstate 84.",
+  "sources": [
+   "https://traveloregon.com/things-to-do/events/fairs-festivals/let-er-buck-this-summer/",
+   "https://en.wikipedia.org/wiki/Pendleton_Round-Up",
+   "https://www.pendletonroundup.com/",
+   "https://en.wikipedia.org/wiki/Wallowa_Lake_Tramway",
+   "https://www.tamastslikt.org/wp-content/uploads/2022/10/MediaKitTamastslikt.pdf",
+   "https://en.wikipedia.org/wiki/Pendleton,_Oregon"
+  ]
+ },
+ "washington": {
+  "text": [
+   "Washington has the taller mountain, and it's polite enough not to bring it up more than once a day.",
+   "Mount Rainier is 14,406 feet high and wrapped in glaciers. Seattle has ferries, a famous market and more coffee than anyone needs. Olympic National Park has rain forest, wild beaches and snowy peaks, all in one place.",
+   "None of these is a day trip, whatever the map says. Ferries fill up in summer, and mountain roads close with snow, so check before you leave. Vancouver, just over the river, has its own section."
+  ],
+  "trip": "Seattle is about 175 miles from Portland, by car or Amtrak train.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Mount_Rainier_National_Park",
+   "https://en.wikipedia.org/wiki/Seattle",
+   "https://en.wikipedia.org/wiki/Olympic_National_Park"
+  ]
+ }
+}

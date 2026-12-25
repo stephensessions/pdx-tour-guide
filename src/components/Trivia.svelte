@@ -1,6 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { questions } from '../data/trivia';
+  import type { Question } from '../data/trivia';
+  let { questions }: { questions: Question[] } = $props();
   const shuffle = <T,>(list: T[]) => list.map((v) => [Math.random(), v] as const).sort((a, b) => a[0] - b[0]).map(([, v]) => v);
   const deal = () => shuffle(questions).slice(0, 10).map((q) => ({ ...q, order: shuffle(q.options.map((_, i) => i)) }));
 

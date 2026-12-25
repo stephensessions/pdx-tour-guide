@@ -1,0 +1,16 @@
+---
+name: Big Obsidian Flow
+summary: A hillside of black volcanic glass, about 1,300 years old.
+order: 128
+at: [-121.236417, 43.696412]
+area: Newberry Volcano
+region: central-oregon
+entry: Ticket needed
+setting: Outdoors
+tip: Wear closed shoes, because the edges are razor sharp. No dogs, for the same reason, and leave the glass where it is.
+sources: ['https://en.wikipedia.org/wiki/Newberry_Volcano']
+checked: '2026-12-24'
+---
+This is what happens when a volcano makes glass. It made a square mile of it, and it didn't sweep up.
+
+About 1,300 years ago, thick lava oozed out of Newberry and cooled so quickly that it turned to glass. A one-mile trail climbs metal steps and loops through heaps of shiny black obsidian and pale, bubbly pumice. Native people came here for thousands of years to collect obsidian for tools and points, and pieces from Newberry have been found hundreds of miles away. In the sun, the whole hillside sparkles.
