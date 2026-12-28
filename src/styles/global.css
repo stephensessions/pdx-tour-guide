@@ -50,6 +50,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .thumb.bridge { background: var(--bridge); } .thumb.river { background: var(--river); }
 .thumb > svg[viewBox='0 0 24 24'] { width: 2.25rem; } .thumb.bridge > svg, .thumb.river > svg { width: 84%; height: 84%; }
 .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.photo img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; background: var(--park); }
+.photo figcaption { margin-top: 0.35rem; font-size: 0.8125rem; line-height: 1.4; color: var(--soft); }
+.photo figcaption a { color: inherit; }
 @media (max-width: 359px) { .thumb { width: 5rem; height: 5rem; } }
 @media (min-width: 640px) { .thumb { width: 11rem; height: 8.25rem; } .row.pic { gap: 1.25rem; } }
 

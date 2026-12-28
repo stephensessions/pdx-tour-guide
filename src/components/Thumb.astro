@@ -12,9 +12,4 @@ const p = of ? photo(of) : undefined;
   {art ? <RouteArt art={art} ground={tone === 'river' ? '#1d5472' : '#17483a'} /> : <Icon name={icon} size={36} />}
   {p && <img src={p.src} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" />}
 </span>
-<script>
-  // A photo that can't load steps aside for the icon underneath.
-  const drop = (img: HTMLImageElement) => { if (img.closest('.thumb')) img.hidden = true; };
-  document.addEventListener('error', (e) => { if (e.target instanceof HTMLImageElement) drop(e.target); }, true);
-  document.querySelectorAll<HTMLImageElement>('.thumb img').forEach((img) => { if (img.complete && !img.naturalWidth && img.currentSrc) drop(img); });
-</script>
+<script>import '../lib/photo-fallback';</script>

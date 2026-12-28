@@ -1,0 +1,3 @@
+// One picture for each trip, from a place on it or a good match for it.
+export const PICTURE: Record<string, string> = { 'first-time': 'powells-city-of-books', family: 'oregon-zoo', 'no-car': 'portland-streetcar-south', 'free-and-low-cost': 'waterfront-park', 'rainy-days': 'portland-art-museum', 'city-and-nature': 'forest-park' };
+export const PICTURE_ALT: Record<string, string> = { 'first-time': "Powell's City of Books", family: 'An elephant at the Oregon Zoo', 'no-car': 'A Portland streetcar', 'free-and-low-cost': 'Tom McCall Waterfront Park', 'rainy-days': 'Portland Art Museum', 'city-and-nature': 'A trail in Forest Park' };

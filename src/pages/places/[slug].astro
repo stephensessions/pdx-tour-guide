@@ -1,4 +1,5 @@
 ---
+import Photo from '../../components/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import CheckFirst from '../../components/CheckFirst.astro';
 import { beforeYouGo } from '../../data/live-links';
@@ -39,6 +40,7 @@ const facts = [
   <p class="crumb">{area ? <a href={`/places/#${area.slug}`}>{area.full} on the map</a> : <a href="/places/all/">All places</a>}</p>
   <h1>{p.name}</h1>
   <p class="lead">{p.summary}</p>
+  <Photo of={`places/${place.id}`} alt={p.name} />
   <Content />
   {p.look_for && <p><strong>Look for:</strong> {p.look_for}</p>}
   {p.tip && <p class="tip"><strong>Tip:</strong> {p.tip}</p>}

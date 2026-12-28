@@ -1,0 +1,14 @@
+---
+// The large photo on an item's own page, with its credit. Nothing shows if there's no photo, or if it can't load.
+import { licenseName, photo } from '../lib/photos';
+interface Props { of: string; alt: string; lazy?: boolean }
+const { of, alt, lazy } = Astro.props;
+const p = photo(of);
+---
+{p && (
+  <figure class="photo">
+    <img src={p.big} width={p.bw} height={p.bh} alt={alt} loading={lazy ? 'lazy' : 'eager'} decoding="async" />
+    <figcaption><a href={p.page}>Photo</a>{p.by && ` by ${p.by}`}, {p.terms ? <a href={p.terms}>{licenseName(p)}</a> : licenseName(p)}</figcaption>
+  </figure>
+)}
+<script>import '../lib/photo-fallback';</script>

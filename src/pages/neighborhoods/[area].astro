@@ -1,4 +1,5 @@
 ---
+import Photo from '../../components/Photo.astro';
 import Base from '../../layouts/Base.astro';
 import NeighborhoodList from '../../components/NeighborhoodList.astro';
 import PlaceRows from '../../components/PlaceRows.astro';
@@ -14,6 +15,7 @@ const places = (await allPlaces()).filter((p) => p.slug === area.slug);
 <Base title={`${area.full} guide for visitors | PDX Tour Guide`} description={`${area.text[0]}`}>
   <p class="crumb"><a href="/neighborhoods/">All neighborhood guides</a></p>
   <h1>{area.full}</h1>
+  <Photo of={`areas/${area.slug}`} alt={area.full} />
   {area.text.map((t) => <p>{t}</p>)}
   {area.trip && <p class="tip">{area.trip}</p>}
   <NeighborhoodList items={items} />

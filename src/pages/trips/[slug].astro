@@ -1,5 +1,7 @@
 ---
+import Photo from '../../components/Photo.astro';
 import Base from '../../layouts/Base.astro';
+import { PICTURE, PICTURE_ALT } from '../../lib/trip-pictures';
 import { trips } from '../../data/trips';
 import { stopLinks } from '../../lib/stops';
 export function getStaticPaths() { return trips.map((trip) => ({ params: { slug: trip.slug }, props: { trip } })); }
@@ -15,6 +17,7 @@ if (daily.length !== trip.days.length) throw new Error(`${trip.name}: ${trip.day
   <p class="crumb"><a href="/trips/">All trips</a></p>
   <h1>{trip.name}</h1>
   <p class="lead">{trip.summary}</p>
+  <Photo of={`places/${PICTURE[trip.slug]}`} alt={PICTURE_ALT[trip.slug]} />
   <p class="tip"><strong>Before you pick your days:</strong> {trip.day_notes}</p>
   <dl class="facts"><dt>Length</dt><dd>{trip.length}</dd><dt>Pace</dt><dd>{trip.pace}</dd><dt>Car</dt><dd>{trip.car}</dd><dt>Best time</dt><dd>{trip.best_time}</dd></dl>
   {trip.days.map((d, i) => (

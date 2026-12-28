@@ -2,18 +2,18 @@
 import Base from '../layouts/Base.astro';
 import { areas } from '../data/areas';
 import { allPlaces } from '../lib/places';
-import { page, photos } from '../lib/photos';
-import { restaurants } from '../lib/restaurants';
+import { licenseName, photos } from '../lib/photos';
+import { SURPRISE, restaurants } from '../lib/restaurants';
 const names: Record<string, string> = Object.fromEntries([
   ...(await allPlaces()).map((p) => [`places/${p.id}`, p.name]), ...(await restaurants()).map((r) => [r.href.slice(1, -1), r.name]), ...areas.map((a) => [`areas/${a.slug}`, a.full]),
 ]);
 const nameOf = (key: string) => { const n = names[key] ?? (key.startsWith('neighborhoods/') ? key.slice(14) : ''); if (!n) throw new Error(`The photo ${key} belongs to nothing in the app.`); return n; };
-const rows = Object.entries(photos).map(([key, p]) => ({ name: nameOf(key), p })).sort((a, b) => a.name.localeCompare(b.name));
+const rows = Object.entries(photos).filter(([key]) => key !== `restaurants/${SURPRISE}`).map(([key, p]) => ({ name: nameOf(key), p })).sort((a, b) => a.name.localeCompare(b.name));
 ---
 <Base title="Photo credits | PDX Tour Guide" description="Who took the photos in this guide, and the license each one is shared under.">
   <h1>Photo credits</h1>
-  <p class="lead">Thank you to everyone who shared these photos on Wikimedia Commons.</p>
-  <p>Lists show each photo smaller, and trimmed to fit. Tap a name to see the whole picture.</p>
-  <ul>{rows.map(({ name, p }) => <li><a href={page(p)}>{name}</a> <span class="quiet">{p.by ? `Photo: ${p.by}.` : 'Photographer not named.'} {p.terms ? <a href={p.terms}>{p.license}</a> : p.license === 'Attribution' ? 'Free to use with credit' : p.license}.</span></li>)}</ul>
+  <p class="lead">Thank you to everyone who shared these photos on Wikimedia Commons, Flickr and Unsplash.</p>
+  <p>We trim each photo to fit. Tap a name to see the whole picture.</p>
+  <ul>{rows.map(({ name, p }) => <li><a href={p.page}>{name}</a> <span class="quiet">{p.by ? `Photo: ${p.by}.` : 'Photographer not named.'} {p.terms ? <a href={p.terms}>{licenseName(p)}</a> : licenseName(p)}.</span></li>)}</ul>
 </Base>
 <style>ul { list-style: none; padding: 0; } li { padding: 0.5rem 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; } li > a { font-weight: 700; display: block; }</style>
