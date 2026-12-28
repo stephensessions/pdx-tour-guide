@@ -637,7 +637,7 @@ await test('Scenic Drives: three drives, each stop in order, safety note on ever
   for (let i = 0; i < 14; i++) {
     await sheet.getByText('Set your directions before you start moving').waitFor();
     assert.match(await sheet.getByRole('link', { name: 'Get directions to this stop' }).getAttribute('href'), /destination=45\.\d+,-12\d\.\d+&travelmode=driving$/);
-    if (i === 1) { await sheet.getByText('Get out, 8 minutes').waitFor(); await page.waitForTimeout(500); await shot(page, 'drive-stop-1'); await check(); }
+    if (i === 1) { await sheet.getByText('Get out, 5 minutes').waitFor(); await page.waitForTimeout(500); await shot(page, 'drive-stop-1'); await check(); }
     if (i < 13) await sheet.getByRole('button', { name: 'Next stop' }).click();
   }
   await sheet.getByText("That's the end of the drive").waitFor(); await sheet.getByRole('button', { name: 'Finish drive' }).click(); await page.getByRole('button', { name: 'Start drive' }).waitFor();
@@ -659,6 +659,18 @@ await test('the coast drive: Short or Long changes the stops, miles, map and add
   await page.goBack(); await page.getByRole('radio', { name: /Short/ }).check(); assert.deepEqual(await now(), [10, 'About 217 miles', 9, false]);
   for (const d of ['perfect-portland-drive', 'gorge-mount-hood-loop-drive', 'oregon-coast-day-drive']) assert.ok(!/\[NEED|\[Estimate|\*\*/.test(readFileSync(`dist/drives/${d}/index.html`, 'utf8')), d);
   await context.close();
+});
+
+await test('drive times: driving, plus 5 minutes at each timed stop and nothing more', () => {
+  const { drives } = JSON.parse(readFileSync('src/data/copy/drives.json', 'utf8'));
+  const mins = (t) => +(t.match(/(\d+) h(?:ou)?r/)?.[1] ?? 0) * 60 + +(t.match(/(\d+) min/)?.[1] ?? 0);
+  for (const d of drives) for (const v of d.versions) {
+    const sum = v.times.reduce((n, t) => n + mins(t.drive) + (t.stop?.includes('min') ? 5 : 0), 0);
+    for (const t of v.times) assert.ok(!/min/.test(t.stop ?? '') || t.stop === '5 min', `${d.slug}: ${t.to} ${t.stop}`);
+    for (const s of v.stops) assert.ok(!/\d+ minutes/.test(s.action ?? '') || /\b5 minutes/.test(s.action), `${d.slug}: ${s.name} ${s.action}`);
+    assert.ok(Math.abs(mins(v.time.split(':')[0]) - sum) <= 5, `${d.slug} ${v.key}: says ${v.time}, adds up to ${sum}`);
+    const end = v.times.at(-1).arrive; if (end) { const [h, m] = end.split(':').map(Number); const start = d.versions.length > 1 ? 7 : 8; assert.equal(((h + 12) * 60 + m) - start * 60, sum, `${d.slug} ${v.key} ends at ${end}`); }
+  }
 });
 
 await test('review fixes: pop-ups close, the walk can be started from its circle, Back needs one press', async () => {

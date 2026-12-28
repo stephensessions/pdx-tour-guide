@@ -1,6 +1,6 @@
 {
  "intro": "Portland is a walking city, but its best views are up hills, and some of those hills are rude. These drives do the climbing for you. One stays in town and takes under two hours. One goes past waterfalls and around a volcano, and brings you home for dinner. One goes to the ocean, and you can choose how much of it you want.",
- "note": "Times are without traffic. Set your directions before you start moving, and let a passenger read the stories. Check the road before you go.",
+ "note": "Times are without traffic, and allow 5 minutes at each stop. Meals and longer visits are extra. Set your directions before you start moving, and let a passenger read the stories. Check the road before you go.",
  "drives": [
   {
    "title": "The perfect drive to see everything in Portland",
@@ -55,14 +55,14 @@
      "key": "",
      "name": null,
      "distance": "About 26 miles",
-     "time": "About 1 hour 50 minutes: 86 minutes of driving and 25 minutes out of the car",
+     "time": "About 1 hour 40 minutes: 86 minutes of driving and 15 minutes out of the car",
      "times": [
       {
        "to": "Council Crest",
        "miles": "3.5",
        "drive": "11 min",
        "arrive": null,
-       "stop": "8 min"
+       "stop": "5 min"
       },
       {
        "to": "Vista Bridge",
@@ -83,7 +83,7 @@
        "miles": "1.9",
        "drive": "7 min",
        "arrive": null,
-       "stop": "10 min"
+       "stop": "5 min"
       },
       {
        "to": "NW 23rd Avenue, south end",
@@ -125,7 +125,7 @@
        "miles": "2.1",
        "drive": "7 min",
        "arrive": null,
-       "stop": "7 min"
+       "stop": "5 min"
       },
       {
        "to": "Hawthorne Boulevard",
@@ -173,7 +173,7 @@
       {
        "label": "Stop 1",
        "name": "Council Crest",
-       "action": "Get out, 8 minutes",
+       "action": "Get out, 5 minutes",
        "story": [
         "This is one of the highest places in the city, and a good place to begin, because you can see nearly everywhere you're about to go. On a clear day there are five volcanoes on the skyline. A sixth is hiding inside the city, covered in trees. You'll be parking on it in about an hour.",
         "A streetcar used to climb all the way up here from downtown, bringing people to an amusement park. The rides closed in 1929. The view stayed on."
@@ -234,7 +234,7 @@
       {
        "label": "Stop 4",
        "name": "Pittock Mansion",
-       "action": "Get out, 10 minutes",
+       "action": "Get out, 5 minutes",
        "story": [
         "A newspaper owner finished this stone house in 1914, about 1,000 feet above everybody who read his paper. Walk around to the lawn behind it. Downtown, the river, the bridges and Mount Hood line up as if they'd been told to.",
         "The grounds are free. The inside takes about an hour, so come back for that."
@@ -351,7 +351,7 @@
       {
        "label": "Stop 10",
        "name": "Mount Tabor",
-       "action": "Get out, 7 minutes",
+       "action": "Get out, 5 minutes",
        "story": [
         "Here's the volcano. It has been quiet for more than 300,000 years, so you can leave the engine off. The city bought the hill for a park in 1909 and found out what it was a few years later.",
         "Park near the bottom and walk to the edge of the open reservoirs. They were built to hold drinking water, and they do a second job as mirrors. The downtown towers stand behind them, with the West Hills beyond. An hour ago, you were up there looking at this."
@@ -458,7 +458,7 @@
    ],
    "less": [
     [
-     "About 75 minutes",
+     "About 65 minutes",
      "Stop 1 to stop 5, then go down W Burnside to downtown. That's the hills, the houses and the best views."
     ],
     [
@@ -470,7 +470,7 @@
   {
    "title": "The Gorge and Mount Hood loop",
    "slug": "gorge-mount-hood-loop-drive",
-   "summary": "Portland to the waterfalls, Hood River and Timberline Lodge, and home again in about six hours.",
+   "summary": "Portland to the waterfalls, Hood River and Timberline Lodge, and home again in about five hours.",
    "start": "Pioneer Courthouse Square",
    "end": "Pioneer Courthouse Square",
    "out": null,
@@ -479,7 +479,7 @@
    "clock": "The clock times are an example, for a quiet day with an 8 a.m. start.",
    "intro": [
     "In one day you can stand beside Oregon's tallest waterfall, buy lunch in a town full of kiteboarders, and stand at the edge of the snow on a volcano. Then you're back in Portland in time to be tired in a restaurant.",
-    "The road goes east through the Columbia River Gorge, south through orchards, and up to a lodge at 6,000 feet. Six hours is enough if you treat most stops like a good joke: get there, enjoy it, and leave before it's explained."
+    "The road goes east through the Columbia River Gorge, south through orchards, and up to a lodge at 6,000 feet. Five hours is enough if you treat most stops like a good joke: get there, enjoy it, and leave before it's explained."
    ],
    "before": [
     [
@@ -496,7 +496,7 @@
     ],
     [
      "Timing",
-     "A clear weekday from May to October is best. Leave by 8 a.m., and you'll reach the falls before the parking fills. On summer weekends, allow seven or eight hours."
+     "A clear weekday from May to October is best. Leave by 8 a.m., and you'll reach the falls before the parking fills. On summer weekends, allow six or seven hours."
     ],
     [
      "In winter",
@@ -520,7 +520,7 @@
      "key": "",
      "name": null,
      "distance": "About 178 miles",
-     "time": "About 6 hours: 4 hours 30 minutes of driving and 90 minutes of stops",
+     "time": "About 5 hours 10 minutes: 4 hours 30 minutes of driving and 40 minutes of stops",
      "times": [
       {
        "to": "Portland Women's Forum",
@@ -534,55 +534,55 @@
        "miles": "1.8",
        "drive": "5 min",
        "arrive": "8:47",
-       "stop": "10 min"
+       "stop": "5 min"
       },
       {
        "to": "Latourell Falls",
        "miles": "2.5",
        "drive": "4 min",
-       "arrive": "9:01",
-       "stop": "7 min"
+       "arrive": "8:56",
+       "stop": "5 min"
       },
       {
        "to": "Multnomah Falls",
        "miles": "5.9",
        "drive": "12 min",
-       "arrive": "9:20",
-       "stop": "15 min"
+       "arrive": "9:13",
+       "stop": "5 min"
       },
       {
        "to": "Horsetail Falls",
        "miles": "2.6",
        "drive": "5 min",
-       "arrive": "9:40",
-       "stop": "3 min"
+       "arrive": "9:23",
+       "stop": "5 min"
       },
       {
        "to": "Hood River",
        "miles": "30",
        "drive": "37 min",
-       "arrive": "10:20",
-       "stop": "25 min"
+       "arrive": "10:05",
+       "stop": "5 min"
       },
       {
        "to": "Panorama Point",
        "miles": "2.6",
        "drive": "5 min",
-       "arrive": "10:50",
+       "arrive": "10:15",
        "stop": "5 min"
       },
       {
        "to": "Timberline Lodge",
        "miles": "45",
        "drive": "70 min",
-       "arrive": "12:05",
-       "stop": "20 min"
+       "arrive": "11:30",
+       "stop": "5 min"
       },
       {
        "to": "Pioneer Courthouse Square",
        "miles": "63",
        "drive": "97 min",
-       "arrive": "2:02",
+       "arrive": "1:12",
        "stop": null
       }
      ],
@@ -629,7 +629,7 @@
       {
        "label": "Stop 2",
        "name": "Vista House",
-       "action": "10 minutes",
+       "action": "5 minutes",
        "story": [
         "It's a rest stop with marble floors and stained glass, built for the first drivers on the first great scenic road in the country. Rest stops have not kept this up.",
         "Walk all the way around the outside. The river is hundreds of feet below, and the wind is often a stop of its own. Hold the car door with both hands."
@@ -650,7 +650,7 @@
       {
        "label": "Stop 3",
        "name": "Latourell Falls",
-       "action": "7 minutes",
+       "action": "5 minutes",
        "story": [
         "The first waterfall is 249 feet high and drops in one straight line, past a wall splashed with bright yellow-green lichen. The best view is from close to the parking lot. The spray is from slightly closer than that."
        ],
@@ -670,9 +670,9 @@
       {
        "label": "Stop 4",
        "name": "Multnomah Falls",
-       "action": "15 minutes",
+       "action": "5 minutes",
        "story": [
-        "At 620 feet, this is the tallest waterfall in Oregon, and it's a very short walk from the road. Fifteen minutes gets you to the plaza at the bottom and one good photo. The bridge is a short, steep walk farther. Add 15 minutes if you can't resist it, and few people can.",
+        "At 620 feet, this is the tallest waterfall in Oregon, and it's a very short walk from the road. Five minutes gets you a quick look and one good photo. The bridge is a short, steep walk farther. Add 15 minutes if you can't resist it, and few people can.",
         "If the small lot is full, don't wait in the road. Drive on, enjoy it from the window, and give the time to the next stop."
        ],
        "look": "The bridge halfway up, and how small the people on it are.",
@@ -691,7 +691,7 @@
       {
        "label": "Stop 5",
        "name": "Horsetail Falls",
-       "action": "3 minutes",
+       "action": "5 minutes",
        "story": [
         "This one is 176 feet high and lands almost beside your parking space. After a morning of stairs and viewpoints, it's good of a waterfall to come to you."
        ],
@@ -711,7 +711,7 @@
       {
        "label": "Stop 6",
        "name": "Hood River",
-       "action": "25 minutes",
+       "action": "5 minutes",
        "story": [
         "Everything changes here. The wet green forest turns into dry gold hills in about 20 miles, and the wind picks up. In summer the river is covered in bright kites, with people attached to some of them.",
         "Buy lunch to go and fill the tank. It's a long way to the next gas station with this much choice. If you'd like to sit down for a meal, add 45 minutes and be happy about it."
@@ -751,7 +751,7 @@
       {
        "label": "Stop 8",
        "name": "Timberline Lodge",
-       "action": "20 minutes",
+       "action": "5 minutes",
        "story": [
         "Ninety minutes ago you were down by the river. Now you're at 6,000 feet, with the top of the volcano right above the parking lot. It may be snowing. It has done that in months when it shouldn't.",
         "Go inside. The lodge was built by hand in the 1930s to give people work, and their carving, metalwork and weaving are everywhere. Stand by the huge stone fireplace and look up. Then go out the back door and look up again."
@@ -855,7 +855,7 @@
     ],
     [
      "Bad weather on the mountain?",
-     "Turn around at Hood River and take I-84 home. That makes it about four hours."
+     "Turn around at Hood River and take I-84 home. That makes it about three and a half hours."
     ]
    ]
   },
@@ -871,7 +871,7 @@
    "clock": "The clock times are an example, for a quiet day with a 7 a.m. start.",
    "intro": [
     "The Oregon coast is about 90 minutes from Portland, if you go straight there. This drive doesn't. It follows the Columbia River to the place where it meets the Pacific, then turns left and stays beside the ocean for as long as you can stand it.",
-    "There are two versions. The short one turns for home at Cannon Beach, and takes about nine hours. The long one goes on to Tillamook, where there's cheese, and takes about eleven. You don't have to decide until lunch."
+    "There are two versions. The short one turns for home at Cannon Beach, and takes about six and a half hours. The long one goes on to Tillamook, where there's cheese, and takes just under eight. You don't have to decide until lunch."
    ],
    "before": [
     [
@@ -912,8 +912,8 @@
      "key": "short",
      "name": "Short",
      "distance": "About 217 miles",
-     "time": "About 9 hours: about 5 hours 50 minutes of driving and about 3 hours 15 minutes of stops",
-     "total": "About 9 hours",
+     "time": "About 6 hours 30 minutes: about 5 hours 50 minutes of driving and about 40 minutes of stops",
+     "total": "About 6 hours 30 minutes",
      "home": "Highway 26",
      "times": [
       {
@@ -921,62 +921,62 @@
        "miles": "74",
        "drive": "1 hr 55 min",
        "arrive": "8:55",
-       "stop": "10 min"
+       "stop": "5 min"
       },
       {
        "to": "Astoria Column",
        "miles": "23",
        "drive": "36 min",
-       "arrive": "9:41",
-       "stop": "25 min"
+       "arrive": "9:36",
+       "stop": "5 min"
       },
       {
        "to": "Downtown Astoria",
        "miles": "1.5",
        "drive": "4 min",
-       "arrive": "10:10",
-       "stop": "40 min"
+       "arrive": "9:45",
+       "stop": "5 min"
       },
       {
        "to": "Peter Iredale shipwreck",
        "miles": "11",
        "drive": "21 min",
-       "arrive": "11:11",
-       "stop": "15 min"
+       "arrive": "10:11",
+       "stop": "5 min"
       },
       {
        "to": "Seaside",
        "miles": "16",
        "drive": "27 min",
-       "arrive": "11:53",
-       "stop": "25 min"
+       "arrive": "10:43",
+       "stop": "5 min"
       },
       {
        "to": "Ecola State Park",
        "miles": "10",
        "drive": "22 min",
-       "arrive": "12:40",
-       "stop": "20 min"
+       "arrive": "11:10",
+       "stop": "5 min"
       },
       {
        "to": "Cannon Beach",
        "miles": "3.7",
        "drive": "12 min",
-       "arrive": "1:12",
-       "stop": "45 min"
+       "arrive": "11:27",
+       "stop": "5 min"
       },
       {
        "to": "Camp 18",
        "miles": "22",
        "drive": "32 min",
-       "arrive": "2:29",
-       "stop": "15 min"
+       "arrive": "12:04",
+       "stop": "5 min"
       },
       {
        "to": "Pioneer Courthouse Square",
        "miles": "57",
        "drive": "78 min",
-       "arrive": "4:02",
+       "arrive": "1:27",
        "stop": null
       }
      ],
@@ -1002,7 +1002,7 @@
       {
        "label": "Stop 1",
        "name": "Bradley Viewpoint",
-       "action": "10 minutes",
+       "action": "5 minutes",
        "story": [
         "You've been driving beside the Columbia for more than an hour, and here you can finally look down on it. The road climbs to the top of a ridge, and the river spreads out below, with Puget Island in the middle and Washington on the other side.",
         "The land was given for a park in the early 1920s, which makes this one of Oregon's oldest roadside parks. It has a view, picnic tables and restrooms, and by now at least one of those will be popular."
@@ -1021,7 +1021,7 @@
       {
        "label": "Stop 2",
        "name": "The Astoria Column",
-       "action": "25 minutes",
+       "action": "5 minutes",
        "story": [
         "Climb 164 steps inside a painted tower, and you can see everything you're about to do today: the river, the long green bridge, the ocean and the hills to the south. It's a map with wind.",
         "The pictures wrapped around the outside tell the story of this place, from the Clatsop and Chinook peoples to the arrival of the railroad. Buy a balsa wood plane at the shop and launch it from the top. Yours will go straight down. Somebody's child will send one to Washington."
@@ -1042,7 +1042,7 @@
       {
        "label": "Stop 3",
        "name": "Downtown Astoria and the Riverwalk",
-       "action": "40 minutes",
+       "action": "5 minutes",
        "story": [
         "Astoria is the oldest American town west of the Rockies, and it wears its age well. Victorian houses climb the hill, old canneries stand on stilts in the river, and fans of The Goonies walk around in small, happy groups.",
         "Get coffee, then walk along the river. If you have to choose one more thing, look at the Flavel House, a sea captain's mansion with a tower. The Maritime Museum is excellent, but it needs two hours, and you have a shipwreck waiting."
@@ -1066,7 +1066,7 @@
       {
        "label": "Stop 4",
        "name": "The wreck of the Peter Iredale",
-       "action": "15 minutes",
+       "action": "5 minutes",
        "story": [
         "In October 1906, a four-masted sailing ship missed the mouth of the Columbia in thick mist and ran onto this beach. Everybody walked away. The ship didn't, and its rusty ribs are still standing in the sand.",
         "This is also your first look at the open Pacific. Families have been taking the same photo here for more than a century, and the hats have changed more than the ship."
@@ -1088,7 +1088,7 @@
       {
        "label": "Stop 5",
        "name": "Seaside",
-       "action": "25 minutes",
+       "action": "5 minutes",
        "story": [
         "Seaside has been in the vacation business since the 1800s and has never felt the need to be subtle about it. Broadway runs straight to the sea past arcades, a carousel and saltwater taffy in colors that don't occur in nature.",
         "At the end is the Turnaround, where a statue of Lewis and Clark marks the end of their trail. It's a good place to do what they did: look at the ocean, eat something, and start thinking about the trip home."
@@ -1109,7 +1109,7 @@
       {
        "label": "Stop 6",
        "name": "Ecola State Park",
-       "action": "20 minutes",
+       "action": "5 minutes",
        "story": [
         "If you've ever seen one picture of the Oregon coast, it was probably taken from this lawn. The cliffs drop away, Haystack Rock stands in the distance, and the beach goes on until it turns into mist.",
         "Out to sea is a lump of rock with an old lighthouse on it. That's Terrible Tilly, and the keepers named her."
@@ -1131,7 +1131,7 @@
       {
        "label": "Stop 7",
        "name": "Cannon Beach and Haystack Rock",
-       "action": "45 minutes",
+       "action": "5 minutes",
        "story": [
         "Have lunch, then walk to the rock. It's 235 feet tall, about 17 million years old, and the only landmark on this drive that has never needed a coat of paint. At low tide you can walk right up and look into the pools around it. From about April to July, puffins nest on the top.",
         "The town behind it is small and tidy, with galleries, bookshops and a bakery with a line outside. Join the line. It knows something."
@@ -1153,7 +1153,7 @@
       {
        "label": "Stop 8",
        "name": "Camp 18",
-       "action": "15 minutes",
+       "action": "5 minutes",
        "story": [
         "This is a log cabin that kept going. The restaurant is held up by a single log 85 feet long, and the yard is full of steam engines, giant saws and railroad cars that once hauled the forest down to the sea.",
         "Stretch your legs among the machines, or go in for a cinnamon roll and share it with the rest of the car. There's also a quiet memorial here to loggers who died at work."
@@ -1195,8 +1195,8 @@
      "key": "long",
      "name": "Long",
      "distance": "About 252 miles",
-     "time": "About 11 hours 15 minutes: about 6 hours 50 minutes of driving and about 4 hours 25 minutes of stops",
-     "total": "About 11 hours 15 minutes",
+     "time": "About 7 hours 50 minutes: about 6 hours 50 minutes of driving and about 1 hour of stops",
+     "total": "About 7 hours 50 minutes",
      "home": "Highway 6",
      "times": [
       {
@@ -1204,90 +1204,90 @@
        "miles": "74",
        "drive": "1 hr 55 min",
        "arrive": "8:55",
-       "stop": "10 min"
+       "stop": "5 min"
       },
       {
        "to": "Astoria Column",
        "miles": "23",
        "drive": "36 min",
-       "arrive": "9:41",
-       "stop": "25 min"
+       "arrive": "9:36",
+       "stop": "5 min"
       },
       {
        "to": "Downtown Astoria",
        "miles": "1.5",
        "drive": "4 min",
-       "arrive": "10:10",
-       "stop": "40 min"
+       "arrive": "9:45",
+       "stop": "5 min"
       },
       {
        "to": "Peter Iredale shipwreck",
        "miles": "11",
        "drive": "21 min",
-       "arrive": "11:11",
-       "stop": "15 min"
+       "arrive": "10:11",
+       "stop": "5 min"
       },
       {
        "to": "Seaside",
        "miles": "16",
        "drive": "27 min",
-       "arrive": "11:53",
-       "stop": "25 min"
+       "arrive": "10:43",
+       "stop": "5 min"
       },
       {
        "to": "Ecola State Park",
        "miles": "10",
        "drive": "22 min",
-       "arrive": "12:40",
-       "stop": "20 min"
+       "arrive": "11:10",
+       "stop": "5 min"
       },
       {
        "to": "Cannon Beach",
        "miles": "3.7",
        "drive": "12 min",
-       "arrive": "1:12",
-       "stop": "45 min"
+       "arrive": "11:27",
+       "stop": "5 min"
       },
       {
        "to": "Hug Point",
        "miles": "4.7",
        "drive": "7 min",
-       "arrive": "2:04",
-       "stop": "15 min"
+       "arrive": "11:39",
+       "stop": "5 min"
       },
       {
        "to": "Neahkahnie viewpoint",
        "miles": "7",
        "drive": "10 min",
-       "arrive": "2:29",
-       "stop": "10 min"
+       "arrive": "11:54",
+       "stop": "5 min"
       },
       {
        "to": "Manzanita",
        "miles": "2.7",
        "drive": "4 min",
-       "arrive": "2:43",
-       "stop": "10 min"
+       "arrive": "12:03",
+       "stop": "5 min"
       },
       {
        "to": "Rockaway Beach",
        "miles": "12",
        "drive": "23 min",
-       "arrive": "3:16",
-       "stop": "10 min"
+       "arrive": "12:31",
+       "stop": "5 min"
       },
       {
        "to": "Tillamook Creamery",
        "miles": "13",
        "drive": "22 min",
-       "arrive": "3:48",
-       "stop": "40 min"
+       "arrive": "12:58",
+       "stop": "5 min"
       },
       {
        "to": "Pioneer Courthouse Square",
        "miles": "75",
        "drive": "1 hr 47 min",
-       "arrive": "6:15",
+       "arrive": "2:50",
        "stop": null
       }
      ],
@@ -1313,7 +1313,7 @@
       {
        "label": "Stop 1",
        "name": "Bradley Viewpoint",
-       "action": "10 minutes",
+       "action": "5 minutes",
        "story": [
         "You've been driving beside the Columbia for more than an hour, and here you can finally look down on it. The road climbs to the top of a ridge, and the river spreads out below, with Puget Island in the middle and Washington on the other side.",
         "The land was given for a park in the early 1920s, which makes this one of Oregon's oldest roadside parks. It has a view, picnic tables and restrooms, and by now at least one of those will be popular."
@@ -1332,7 +1332,7 @@
       {
        "label": "Stop 2",
        "name": "The Astoria Column",
-       "action": "25 minutes",
+       "action": "5 minutes",
        "story": [
         "Climb 164 steps inside a painted tower, and you can see everything you're about to do today: the river, the long green bridge, the ocean and the hills to the south. It's a map with wind.",
         "The pictures wrapped around the outside tell the story of this place, from the Clatsop and Chinook peoples to the arrival of the railroad. Buy a balsa wood plane at the shop and launch it from the top. Yours will go straight down. Somebody's child will send one to Washington."
@@ -1353,7 +1353,7 @@
       {
        "label": "Stop 3",
        "name": "Downtown Astoria and the Riverwalk",
-       "action": "40 minutes",
+       "action": "5 minutes",
        "story": [
         "Astoria is the oldest American town west of the Rockies, and it wears its age well. Victorian houses climb the hill, old canneries stand on stilts in the river, and fans of The Goonies walk around in small, happy groups.",
         "Get coffee, then walk along the river. If you have to choose one more thing, look at the Flavel House, a sea captain's mansion with a tower. The Maritime Museum is excellent, but it needs two hours, and you have a shipwreck waiting."
@@ -1377,7 +1377,7 @@
       {
        "label": "Stop 4",
        "name": "The wreck of the Peter Iredale",
-       "action": "15 minutes",
+       "action": "5 minutes",
        "story": [
         "In October 1906, a four-masted sailing ship missed the mouth of the Columbia in thick mist and ran onto this beach. Everybody walked away. The ship didn't, and its rusty ribs are still standing in the sand.",
         "This is also your first look at the open Pacific. Families have been taking the same photo here for more than a century, and the hats have changed more than the ship."
@@ -1399,7 +1399,7 @@
       {
        "label": "Stop 5",
        "name": "Seaside",
-       "action": "25 minutes",
+       "action": "5 minutes",
        "story": [
         "Seaside has been in the vacation business since the 1800s and has never felt the need to be subtle about it. Broadway runs straight to the sea past arcades, a carousel and saltwater taffy in colors that don't occur in nature.",
         "At the end is the Turnaround, where a statue of Lewis and Clark marks the end of their trail. It's a good place to do what they did: look at the ocean, eat something, and start thinking about the trip home."
@@ -1420,7 +1420,7 @@
       {
        "label": "Stop 6",
        "name": "Ecola State Park",
-       "action": "20 minutes",
+       "action": "5 minutes",
        "story": [
         "If you've ever seen one picture of the Oregon coast, it was probably taken from this lawn. The cliffs drop away, Haystack Rock stands in the distance, and the beach goes on until it turns into mist.",
         "Out to sea is a lump of rock with an old lighthouse on it. That's Terrible Tilly, and the keepers named her."
@@ -1442,7 +1442,7 @@
       {
        "label": "Stop 7",
        "name": "Cannon Beach and Haystack Rock",
-       "action": "45 minutes",
+       "action": "5 minutes",
        "story": [
         "Have lunch, then walk to the rock. It's 235 feet tall, about 17 million years old, and the only landmark on this drive that has never needed a coat of paint. At low tide you can walk right up and look into the pools around it. From about April to July, puffins nest on the top.",
         "The town behind it is small and tidy, with galleries, bookshops and a bakery with a line outside. Join the line. It knows something."
@@ -1464,7 +1464,7 @@
       {
        "label": "Stop 8",
        "name": "Hug Point",
-       "action": "15 minutes",
+       "action": "5 minutes",
        "story": [
         "Before the highway, the beach was the road, and this headland was the part everybody complained about. Drivers waited for low tide and hugged the rock. Finally a ledge was cut around it, and you can still see the marks of the wheels.",
         "At low tide there are sea caves and a small waterfall that lands on the sand. At high tide there's a nice view of the place where all that is."
@@ -1485,7 +1485,7 @@
       {
        "label": "Stop 9",
        "name": "The Neahkahnie viewpoint",
-       "action": "10 minutes",
+       "action": "5 minutes",
        "story": [
         "The mountain drops about 1,600 feet to the sea, and somebody decided to put a highway on it. The work took most of the 1930s, with miles of stone wall built to keep the road from joining the ocean. It opened in 1941.",
         "Pull over and lean on the wall. Straight below is the Pacific, and to the south are Manzanita, the Nehalem River and miles of empty beach. This may be the best thing you see all day, and it's a parking spot.",
@@ -1507,7 +1507,7 @@
       {
        "label": "Stop 10",
        "name": "Manzanita",
-       "action": "10 minutes",
+       "action": "5 minutes",
        "story": [
         "Manzanita has one main street, and it goes downhill to the beach and stops, which is all anybody asked of it. There are a few cafes and small shops, seven miles of sand, and the mountain you just drove around standing at the north end.",
         "There's said to be Spanish treasure buried on that mountain. Nobody has found it, so there's still a chance to pay for lunch."
@@ -1528,7 +1528,7 @@
       {
        "label": "Stop 11",
        "name": "Rockaway Beach",
-       "action": "10 minutes",
+       "action": "5 minutes",
        "story": [
         "After all those cliffs, here's a beach with none: seven miles of flat sand, with the town right behind it. Out in the surf stand the Twin Rocks, and one of them has a hole through the middle.",
         "If you time it well, an old train will come along the edge of the road, going slightly slower than you are."
@@ -1547,7 +1547,7 @@
       {
        "label": "Stop 12",
        "name": "The Tillamook Creamery",
-       "action": "40 minutes",
+       "action": "5 minutes",
        "story": [
         "You were promised cheese. This is where it comes from: a factory owned by local farm families, with windows over the floor so you can watch orange blocks the size of suitcases ride past on their way to being smaller.",
         "The tour is free, and you walk it at your own pace. After that come the samples, and after that comes the ice cream line, which is long, moves quickly and has never once been regretted."
@@ -1694,11 +1694,11 @@
    "less": [
     [
      "Leave out the shipwreck",
-     "This saves about 35 minutes. Drive straight from Astoria to Seaside."
+     "This saves about 25 minutes. Drive straight from Astoria to Seaside."
     ],
     [
      "Leave out Ecola",
-     "This saves about 40 minutes. Go straight from Seaside to Cannon Beach."
+     "This saves about 25 minutes. Go straight from Seaside to Cannon Beach."
     ],
     [
      "Turn it around",
