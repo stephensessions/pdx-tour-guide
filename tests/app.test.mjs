@@ -191,6 +191,9 @@ await test('Home shows all twelve buttons without scrolling, with walks and driv
     assert.ok(Math.abs(walks.y - drives.y) < 1 && walks.x < drives.x, `not side by side at ${w}`);
     assert.deepEqual((await page.locator('.block > span').allTextContents()).map((t) => t.split(' Pick')[0].trim()), ['Walking Tours', 'Scenic Drives', 'Trip Type', 'Top 99 Portland Restaurants', 'Portland map', 'Neighborhood guides', "Don't-miss places", 'PDX Airport Guide', 'Portland tips and tricks', 'Events happening this week', 'Fun Portland trivia', 'Transit info']);
     const boxes = await page.locator('.block').evaluateAll((els) => els.map((e) => ({ bottom: e.getBoundingClientRect().bottom, cut: e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 1 })));
+    const sizes = await page.locator('.blocks > a').evaluateAll((els) => els.map((e) => { const b = e.getBoundingClientRect(); return [b.width, b.height, e.scrollHeight - e.clientHeight]; }));
+    assert.equal(sizes.length, 12);
+    for (const [bw, bh, over] of sizes) assert.ok(Math.abs(bw - sizes[0][0]) < 1 && Math.abs(bh - sizes[0][1]) < 1 && over <= 0, `blocks differ at ${w}: ${JSON.stringify(sizes)}`);
     await shot(page, `home-${w}`);
     await context.close();
     assert.equal(boxes.length, 12);
