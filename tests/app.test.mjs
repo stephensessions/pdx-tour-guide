@@ -183,13 +183,13 @@ await test('all twelve walks open with their map and line', async () => {
   await context.close();
 });
 
-await test('Home shows all twelve buttons without scrolling, with walks and drives side by side on top', async () => {
+await test('Home shows all twelve buttons without scrolling, in the order Stephen chose, all the same size', async () => {
   for (const [w, h] of [[390, 844], [375, 667], [360, 640], [320, 568]]) {
     const { context, page } = await phone({ viewport: { width: w, height: h } });
     await page.goto(SITE);
     const [walks, drives] = [await page.getByRole('link', { name: 'Walking Tours' }).boundingBox(), await page.getByRole('link', { name: 'Scenic Drives' }).boundingBox()];
     assert.ok(Math.abs(walks.y - drives.y) < 1 && walks.x < drives.x, `not side by side at ${w}`);
-    assert.deepEqual((await page.locator('.block > span').allTextContents()).map((t) => t.split(' Pick')[0].trim()), ['Walking Tours', 'Scenic Drives', 'Trip Type', 'Top 99 Portland Restaurants', 'Portland map', 'Neighborhood guides', "Don't-miss places", 'PDX Airport Guide', 'Portland tips and tricks', 'Events happening this week', 'Fun Portland trivia', 'Transit info']);
+    assert.deepEqual((await page.locator('.block > span').allTextContents()).map((t) => t.split(' Pick')[0].trim()), ['Portland map', 'Top 99 Portland Restaurants', 'Walking Tours', 'Scenic Drives', 'Neighborhood guides', 'PDX Airport Guide', "Don't-miss places", 'Portland tips and tricks', 'Events happening this week', 'Transit info', 'Fun Portland trivia', 'Trip Type']);
     const boxes = await page.locator('.block').evaluateAll((els) => els.map((e) => ({ bottom: e.getBoundingClientRect().bottom, cut: e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 1 })));
     const sizes = await page.locator('.blocks > a').evaluateAll((els) => els.map((e) => { const b = e.getBoundingClientRect(); return [b.width, b.height, e.scrollHeight - e.clientHeight]; }));
     assert.equal(sizes.length, 12);
