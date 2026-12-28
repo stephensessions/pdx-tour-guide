@@ -154,6 +154,7 @@ export function startAreaMap() {
     buttons.forEach((b) => (b.el.hidden = busy || (b.kind === 'city') !== near));
     portland.hidden = busy || near;
     back.hidden = !busy;
+    if (chooser) chooser.hidden = !busy && !near; // layers are for Portland, and zoomed out the button would cover an area
     wide.hidden = busy;
     if (!busy) prompt.textContent = near ? box.dataset.prompt! : 'Tap an area to zoom in.';
     wide.textContent = near ? 'See beyond Portland' : 'Back to Portland';

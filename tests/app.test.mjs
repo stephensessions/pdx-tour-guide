@@ -366,7 +366,7 @@ async function apart(page, name) {
 }
 const AREAS = ['North Portland', 'Northeast Portland', 'Southeast Portland', 'South Portland', 'Southwest Portland', 'Northwest Portland'];
 const REGIONS = ['Vancouver, Washington', 'Columbia River Gorge', 'Mt. Hood', 'Astoria', 'Oregon Coast', 'Wine country', 'Willamette Valley', 'Central Oregon', 'Southern Oregon', 'Eastern Oregon', 'Washington'];
-const overlaps = (page) => page.locator('.area:visible').evaluateAll((els) => {
+const overlaps = (page) => page.locator('.area:visible, #layers-open:visible').evaluateAll((els) => {
   const r = els.map((e) => [e.textContent, e.getBoundingClientRect()]), hits = [];
   for (let i = 0; i < r.length; i++) {
     if (r[i][1].left < 0 || r[i][1].right > innerWidth) hits.push(`${r[i][0]} is off the screen`);
