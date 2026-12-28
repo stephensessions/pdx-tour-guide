@@ -588,6 +588,11 @@ await test('moving the map into another part of the city switches to it and name
     await page.mouse.up(); await page.waitForTimeout(500);
     await page.getByRole('heading', { name: 'Southeast Portland' }).waitFor(); assert.ok(await page.locator('.spot, .crowd').count() > 0, 'no circles after the switch');
     await page.waitForTimeout(1800); assert.equal(await page.locator('#now-in').isVisible(), false);
+    // A hard flick past the city comes back to something worth seeing.
+    for (let n = 0; n < 5; n++) { await page.mouse.move(200, 430); await page.mouse.down(); await page.mouse.move(200, 180); await page.mouse.up(); await page.waitForTimeout(500); }
+    await page.waitForTimeout(500); await shot(page, `flick-${p}`);
+    const inView = await page.evaluate(() => { const m = document.getElementById('map').getBoundingClientRect(), c = document.getElementById('card').getBoundingClientRect(); return [...document.querySelectorAll('.spot, .crowd')].filter((e) => { const r = e.getBoundingClientRect(); return r.top > m.top && r.bottom < c.top && r.left > m.left && r.right < m.right; }).length; });
+    assert.ok(inView > 0, 'an empty map after a hard flick');
     await page.getByRole('button', { name: 'All areas' }).click(); await page.waitForTimeout(600); await page.getByRole('link', { name: 'North Portland', exact: true }).waitFor();
     await page.goBack(); await page.waitForTimeout(400); assert.equal(page.url(), `${SITE}/`);
     await context.close();

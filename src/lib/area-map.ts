@@ -3,7 +3,7 @@ import parts from '../data/portland-parts.json';
 import shapes from '../data/region-shapes.json';
 import { areas, CITY, REGION, type Area } from '../data/areas';
 import type { Bounds } from './offline';
-import { inside, type LngLat } from './geo';
+import { inside, toEdge, type LngLat } from './geo';
 import { createMap, Marker, NavigationControl, Popup } from './map';
 import type { Pin } from './pins';
 import { found } from './surprise';
@@ -201,11 +201,15 @@ export function startAreaMap() {
   const nowIn = get('now-in');
   let next = '', waiting: ReturnType<typeof setTimeout> | undefined, fading: ReturnType<typeof setTimeout> | undefined;
   const middle = () => { const { x, y } = map.project(map.getCenter()); const p = map.unproject([x, y - card.offsetHeight / 2]); return [p.lng, p.lat] as LngLat; };
-  const partHere = () => { const at = middle(); return parts.features.find((f) => inside(at, f.geometry.coordinates[0] as LngLat[]))?.properties.slug; };
+  /** The part under the middle of the map, or the nearest one when that is outside the city. */
+  const partHere = () => {
+    const at = middle(), far = parts.features.map((f) => { const ring = f.geometry.coordinates[0] as LngLat[]; return inside(at, ring) ? 0 : toEdge(at, ring); });
+    return parts.features[far.indexOf(Math.min(...far))].properties.slug;
+  };
   const drift = () => {
     waiting = undefined;
     const slug = partHere();
-    if (!slug || !picked || slug === picked.slug) return;
+    if (!picked || slug === picked.slug) return;
     const from = settled; // zooming out still lets go at the same point
     history.replaceState(history.state, '', `#${slug}`);
     pick('drift');
@@ -215,11 +219,21 @@ export function startAreaMap() {
     clearTimeout(fading);
     fading = setTimeout(() => nowIn.classList.remove('on'), 1600);
   };
+  // A hard flick can throw the map far past the city, where there is nothing to see. It eases back.
+  let byHand = false;
+  map.on('moveend', () => {
+    if (!byHand) return;
+    byHand = false;
+    if (picked?.kind !== 'city') return;
+    const [x, y] = middle(), [w, s, east, n] = CITY, to: LngLat = [Math.max(w, Math.min(east, x)), Math.max(s, Math.min(n, y))];
+    if (to[0] !== x || to[1] !== y) setTimeout(() => map.easeTo({ center: to, offset: [0, -card.offsetHeight / 2], animate: !calm }, { here: true }), 0);
+  });
   map.on('move', (e) => {
     // Only when a person moves the map, or asks where they are. Not while it flies to something they tapped.
+    if (e.originalEvent) byHand = true;
     if (picked?.kind !== 'city' || !(e.originalEvent || (e as { here?: boolean }).here)) return;
     const slug = partHere();
-    if (!slug || slug === picked.slug) { clearTimeout(waiting); waiting = undefined; next = ''; }
+    if (slug === picked.slug) { clearTimeout(waiting); waiting = undefined; next = ''; }
     else if (slug !== next || !waiting) { clearTimeout(waiting); next = slug; waiting = setTimeout(drift, 120); } // a moment's wait, so clipping a corner does not flicker
   });
   let stayPut = false;

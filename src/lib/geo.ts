@@ -11,6 +11,18 @@ export function friendly(m: number): string {
   return `${(m / 1609.34).toFixed(1)} miles`;
 }
 
+/** How far a point is from the edge of a closed ring, in degrees of latitude. Only good for comparing. */
+export function toEdge([x, y]: LngLat, ring: LngLat[]): number {
+  const k = Math.cos((y * Math.PI) / 180);
+  let best = Infinity;
+  for (let i = 1; i < ring.length; i++) {
+    const [ax, ay] = [(ring[i - 1][0] - x) * k, ring[i - 1][1] - y], [bx, by] = [(ring[i][0] - x) * k, ring[i][1] - y];
+    const dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+    best = Math.min(best, Math.hypot(ax + t * dx, ay + t * dy));
+  }
+  return best;
+}
+
 /** Is a point inside a closed ring? */
 export function inside([x, y]: LngLat, ring: LngLat[]): boolean {
   let hit = false;
