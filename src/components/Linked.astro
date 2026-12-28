@@ -1,0 +1,6 @@
+---
+// Turns a web address in the copy into a link with a short name.
+interface Props { text: string }
+const parts = Astro.props.text.split(/(https?:\/\/[^\s,]+[^\s,.])/);
+---
+{parts.map((p) => (/^https?:/.test(p) ? <a href={p}>{new URL(p).hostname.replace(/^www\./, '')}</a> : p))}

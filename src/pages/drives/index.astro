@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import { drives, intro, note } from '../../data/drives';
+---
+<Base title="Scenic Drives from Portland, Oregon | PDX Tour Guide" description="Three free self-guided drives from Portland, Oregon: the whole city in under two hours, the Gorge and Mount Hood, and the Oregon Coast in a day.">
+  <h1>Scenic Drives</h1>
+  <p class="lead">{intro}</p>
+  <ul class="list">
+    {drives.map((d) => (
+      <li><a class="row" href={`/drives/${d.slug}/`}><strong>{d.title}</strong>{d.summary}{d.versions.map((v) => <><br /><span class="quiet">{v.name ? `${v.name}: ${v.distance.toLowerCase()}, ${v.total!.toLowerCase()}.` : `${v.distance}. ${v.time.split(':')[0]}, with stops.`}</span></>)}</a></li>
+    ))}
+  </ul>
+  <p class="tip">{note}</p>
+</Base>

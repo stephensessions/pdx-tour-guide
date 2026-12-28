@@ -1,0 +1,1710 @@
+{
+ "intro": "Portland is a walking city, but its best views are up hills, and some of those hills are rude. These drives do the climbing for you. One stays in town and takes under two hours. One goes past waterfalls and around a volcano, and brings you home for dinner. One goes to the ocean, and you can choose how much of it you want.",
+ "note": "Times are without traffic. Set your directions before you start moving, and let a passenger read the stories. Check the road before you go.",
+ "drives": [
+  {
+   "title": "The perfect drive to see everything in Portland",
+   "slug": "perfect-portland-drive",
+   "summary": "Hilltops, mansions, roses, three busy streets, a volcano and three bridges, in under two hours.",
+   "start": "Pioneer Courthouse Square",
+   "end": "Pioneer Courthouse Square",
+   "out": "Council Crest, Pittock Mansion and Mount Tabor. See everything else from the car.",
+   "rest": "Pioneer Courthouse Square before you start, and Mount Tabor Park. Check on the day, because some may be closed.",
+   "goodFor": "A first day, a last day, visiting parents, and anyone whose feet have had enough",
+   "clock": null,
+   "intro": [
+    "This is Portland in one loop: up into the West Hills, down through the roses, across the river and up the side of a volcano. Yes, the city has a volcano. It's quiet, and there's parking.",
+    "You get out three times and do the rest at the speed of somebody looking for an address. Nearly everything here is free."
+   ],
+   "before": [
+    [
+     "Parking",
+     "You need it only three times. Council Crest and Mount Tabor are free. At Pittock Mansion, the main lot is paid."
+    ],
+    [
+     "What to bring",
+     "A passenger who'll take the photos, a full phone battery and a jacket for the hilltops."
+    ],
+    [
+     "Timing",
+     "Mid-morning on a clear day is best, and Sunday is the calmest. Weekday rush hours, usually 7 to 9 a.m. and 3 to 6 p.m., can push it past two hours."
+    ],
+    [
+     "Mount Tabor on Wednesdays",
+     "The park is usually closed to cars all day. Go straight from stop 9 to stop 11, and save about 15 minutes."
+    ],
+    [
+     "After dark",
+     "Council Crest closes to cars from 9 p.m. to 5 a.m., and Mount Tabor from 10 p.m. to 5 a.m."
+    ],
+    [
+     "Homes",
+     "People live on many of these streets. Stay on public roads, don't block driveways, and keep the music down."
+    ],
+    [
+     "Price",
+     "Free, apart from gas and parking."
+    ],
+    [
+     "Road conditions",
+     "https://www.tripcheck.com"
+    ]
+   ],
+   "versions": [
+    {
+     "key": "",
+     "name": null,
+     "distance": "About 26 miles",
+     "time": "About 1 hour 50 minutes: 86 minutes of driving and 25 minutes out of the car",
+     "times": [
+      {
+       "to": "Council Crest",
+       "miles": "3.5",
+       "drive": "11 min",
+       "arrive": null,
+       "stop": "8 min"
+      },
+      {
+       "to": "Vista Bridge",
+       "miles": "2.2",
+       "drive": "8 min",
+       "arrive": null,
+       "stop": "Drive past"
+      },
+      {
+       "to": "Rose garden",
+       "miles": "0.8",
+       "drive": "3 min",
+       "arrive": null,
+       "stop": "Drive past"
+      },
+      {
+       "to": "Pittock Mansion",
+       "miles": "1.9",
+       "drive": "7 min",
+       "arrive": null,
+       "stop": "10 min"
+      },
+      {
+       "to": "NW 23rd Avenue, south end",
+       "miles": "1.9",
+       "drive": "6 min",
+       "arrive": null,
+       "stop": "Drive past"
+      },
+      {
+       "to": "NW 23rd, north end",
+       "miles": "0.7",
+       "drive": "3 min",
+       "arrive": null,
+       "stop": "Drive past"
+      },
+      {
+       "to": "North Mississippi Avenue, over the Fremont Bridge",
+       "miles": "3.4",
+       "drive": "8 min",
+       "arrive": null,
+       "stop": "Drive past"
+      },
+      {
+       "to": "Alameda Ridge",
+       "miles": "2.2",
+       "drive": "8 min",
+       "arrive": null,
+       "stop": "Drive past"
+      },
+      {
+       "to": "Coe Circle",
+       "miles": "2.2",
+       "drive": "8 min",
+       "arrive": null,
+       "stop": "Drive past"
+      },
+      {
+       "to": "Mount Tabor",
+       "miles": "2.1",
+       "drive": "7 min",
+       "arrive": null,
+       "stop": "7 min"
+      },
+      {
+       "to": "Hawthorne Boulevard",
+       "miles": "1.5",
+       "drive": "6 min",
+       "arrive": null,
+       "stop": "Drive past"
+      },
+      {
+       "to": "Ladd's Addition",
+       "miles": "1.3",
+       "drive": "5 min",
+       "arrive": null,
+       "stop": "Drive past"
+      },
+      {
+       "to": "Pioneer Courthouse Square, over the Hawthorne Bridge",
+       "miles": "2.0",
+       "drive": "7 min",
+       "arrive": null,
+       "stop": null
+      }
+     ],
+     "stops": [
+      {
+       "label": "Start",
+       "name": "Pioneer Courthouse Square",
+       "action": null,
+       "story": [
+        "This is the middle of town, and people call it Portland's living room. Take a last look at flat ground. You won't see much of it for the next half hour."
+       ],
+       "look": null,
+       "next": "Go south on SW Broadway and turn right on Taylor Street. Take I-405 south, then the US 26 exit, and turn right on SW Broadway Drive. It winds up through the trees. Turn left on SW Greenway Avenue, then right on SW Council Crest Drive.",
+       "see": null,
+       "know": null,
+       "where": "SW Broadway and Yamhill Street",
+       "at": [
+        -122.67933,
+        45.51899
+       ],
+       "links": [
+        "pioneer-courthouse-square"
+       ]
+      },
+      {
+       "label": "Stop 1",
+       "name": "Council Crest",
+       "action": "Get out, 8 minutes",
+       "story": [
+        "This is one of the highest places in the city, and a good place to begin, because you can see nearly everywhere you're about to go. On a clear day there are five volcanoes on the skyline. A sixth is hiding inside the city, covered in trees. You'll be parking on it in about an hour.",
+        "A streetcar used to climb all the way up here from downtown, bringing people to an amusement park. The rides closed in 1929. The view stayed on."
+       ],
+       "look": "Mount Hood to the east and Mount St. Helens to the north. Hood is the pointed one. St. Helens is the one with the flat top.",
+       "next": "Go back down Council Crest Drive and turn left on Greenway Avenue. Turn right on SW Patton Road, then left almost at once on SW Vista Avenue.",
+       "see": null,
+       "know": null,
+       "where": "1120 SW Council Crest Drive",
+       "at": [
+        -122.7081,
+        45.4987
+       ],
+       "links": [
+        "council-crest"
+       ]
+      },
+      {
+       "label": "Stop 2",
+       "name": "Vista Avenue and the Vista Bridge",
+       "action": "Drive slowly",
+       "story": [
+        "Vista Avenue runs downhill for more than a mile through Portland Heights, past some of the grandest old houses in the city. A cable car began hauling people up this street in 1889, and the big houses followed it.",
+        "At the bottom you cross the Vista Bridge, which opened in 1926, about 120 feet above the road to the zoo. The neighbors wanted something prettier than an ordinary bridge, so they paid half the cost. That's one way to win an argument with the city."
+       ],
+       "look": "Downtown and Mount Hood to the right as you cross.",
+       "next": "After the bridge, turn left on SW Park Place, into Washington Park. Follow Lewis and Clark Circle, then Sacajawea Boulevard, to Rose Garden Way.",
+       "see": null,
+       "know": null,
+       "where": "SW Vista Avenue, from Patton Road to Park Place",
+       "at": [
+        -122.697844,
+        45.519097
+       ],
+       "links": []
+      },
+      {
+       "label": "Stop 3",
+       "name": "Washington Park and the rose garden",
+       "action": "Drive slowly",
+       "story": [
+        "The road climbs under tall trees and comes out beside more than 10,000 rose bushes. They're at their best in June. In winter they're mostly sticks with labels, but the city is still laid out behind them.",
+        "The Japanese Garden is just up the hill. It deserves far more than a car window, so save it for another day."
+       ],
+       "look": "Downtown between the trees, beyond the roses.",
+       "next": "Go on to SW Kingston Avenue and turn right. Turn left on SW Tichner Drive, left on W Burnside Road, right on NW Barnes Road, then right on NW Pittock Avenue and Pittock Drive.",
+       "see": null,
+       "know": null,
+       "where": "850 SW Rose Garden Way",
+       "at": [
+        -122.7054,
+        45.5191
+       ],
+       "links": [
+        "international-rose-test-garden"
+       ]
+      },
+      {
+       "label": "Stop 4",
+       "name": "Pittock Mansion",
+       "action": "Get out, 10 minutes",
+       "story": [
+        "A newspaper owner finished this stone house in 1914, about 1,000 feet above everybody who read his paper. Walk around to the lawn behind it. Downtown, the river, the bridges and Mount Hood line up as if they'd been told to.",
+        "The grounds are free. The inside takes about an hour, so come back for that."
+       ],
+       "look": "The Fremont Bridge, the big arch to the left. You'll drive over it soon.",
+       "next": "Go back down to W Burnside and turn left. Drive downhill for about a mile. Turn left on NW 23rd Place, then follow the signs for NW 23rd Avenue.",
+       "see": null,
+       "know": null,
+       "where": "3229 NW Pittock Drive",
+       "at": [
+        -122.71639,
+        45.525
+       ],
+       "links": [
+        "pittock-mansion"
+       ]
+      },
+      {
+       "label": "Stop 5",
+       "name": "Northwest 23rd Avenue",
+       "action": "Drive slowly, and you won't have a choice",
+       "story": [
+        "This is the first of the people streets. There are Victorian houses with shops in the front rooms, full sidewalk tables, and at least one dog waiting outside for somebody to finish choosing a candle.",
+        "The street is narrow and people cross at every corner. Let them. They're most of what you came to see."
+       ],
+       "look": "Old houses that now sell clothes, soap and ice cream.",
+       "next": "Stay on 23rd to the north end and follow the signs for I-405 and US 30. Keep to the lanes for I-5 north, and go up over the Fremont Bridge.",
+       "see": null,
+       "know": null,
+       "where": "NW 23rd Avenue, from Everett Street to Thurman Street",
+       "at": [
+        -122.6986,
+        45.5252
+       ],
+       "links": []
+      },
+      {
+       "label": "Stop 6",
+       "name": "The Fremont Bridge",
+       "action": "Drive over it",
+       "story": [
+        "This is the big one, a steel arch that opened in 1973 and carries the freeway high over the river. Walkers can't cross it, so a car is the way to do it. You'll be on the lower deck, and the view comes between the beams. You have less than a minute. Use it."
+       ],
+       "look": "Downtown and the lower bridges on your right. Passengers only.",
+       "next": "Follow I-5 north for a short way and take the first exit, for Alberta Street. Turn left on N Maryland Avenue, left on N Skidmore Street, then right on N Mississippi Avenue.",
+       "see": null,
+       "know": null,
+       "where": "I-405 over the Willamette River",
+       "at": [
+        -122.682503,
+        45.537708
+       ],
+       "links": [
+        "fremont-bridge"
+       ]
+      },
+      {
+       "label": "Stop 7",
+       "name": "North Mississippi Avenue",
+       "action": "Drive slowly",
+       "story": [
+        "Mississippi is only a few blocks long and does a full day's work in them. There's a music hall in a former church, a store for used building parts, a shop for light bulbs and a line for something to eat. On a warm evening most of the neighborhood is out on the sidewalk.",
+        "This is part of Albina, once a separate city and later the heart of Portland's Black community. The neighborhood guide tells more of its story."
+       ],
+       "look": "Mississippi Studios, and the tree sculpture at the ReBuilding Center.",
+       "next": "Turn left on N Fremont Street and drive east for about a mile and a half. Turn left on NE 21st Avenue, then right on NE Alameda Street.",
+       "see": null,
+       "know": null,
+       "where": "N Mississippi Avenue, from Skidmore Street to Fremont Street",
+       "at": [
+        -122.67585,
+        45.55145
+       ],
+       "links": []
+      },
+      {
+       "label": "Stop 8",
+       "name": "The Alameda Ridge",
+       "action": "Drive slowly",
+       "story": [
+        "This street of handsome old houses sits on top of a gravel bar, the kind you'd find in a river. The river was the trouble. Between 15,000 and 13,000 years ago, giant floods came down from Montana, over and over, and dropped a ridge of gravel here about six miles long.",
+        "Then came 1909, and people who sell houses. They noticed that the gravel had an excellent view. Alameda Street still curves along the edge, with tidy gardens on one side and the city down below on the other."
+       ],
+       "look": "Gaps between the houses, where downtown and the West Hills appear.",
+       "next": "Follow Alameda Street to NE 33rd Avenue and turn right. After about a mile, turn left on NE Peerless Place, then right on Royal Court and left on NE Glisan Street.",
+       "see": null,
+       "know": null,
+       "where": "NE Alameda Street, from 21st Avenue to 33rd Avenue",
+       "at": [
+        -122.6375,
+        45.5503
+       ],
+       "links": []
+      },
+      {
+       "label": "Stop 9",
+       "name": "Laurelhurst and Coe Circle",
+       "action": "Drive around it",
+       "story": [
+        "Laurelhurst was laid out in 1909 on an old farm, with curving streets and big trees. In the middle is a traffic circle, and in the middle of that is a golden Joan of Arc on a horse.",
+        "She's a copy of a statue in Paris. Dr. Henry Waldo Coe gave her to the city, and she was dedicated on Memorial Day in 1925. She honors the American soldiers who fought in France in World War I."
+       ],
+       "look": "The flag in her right hand.",
+       "next": "Leave the circle going south on NE César E. Chávez Boulevard. Turn left on E Burnside Street, right on 60th Avenue, and left on SE Salmon Street into Mount Tabor Park. On Wednesdays, stay on César E. Chávez Boulevard instead and turn right on SE Hawthorne Boulevard.",
+       "see": null,
+       "know": null,
+       "where": "NE César E. Chávez Boulevard and Glisan Street",
+       "at": [
+        -122.623,
+        45.52643
+       ],
+       "links": []
+      },
+      {
+       "label": "Stop 10",
+       "name": "Mount Tabor",
+       "action": "Get out, 7 minutes",
+       "story": [
+        "Here's the volcano. It has been quiet for more than 300,000 years, so you can leave the engine off. The city bought the hill for a park in 1909 and found out what it was a few years later.",
+        "Park near the bottom and walk to the edge of the open reservoirs. They were built to hold drinking water, and they do a second job as mirrors. The downtown towers stand behind them, with the West Hills beyond. An hour ago, you were up there looking at this."
+       ],
+       "look": "The little gatehouses beside the water, which look like very small castles.",
+       "next": "Go back out on Salmon Street and turn left on SE 60th Avenue. Turn right on Madison Street, left on 55th Avenue, and right on SE Hawthorne Boulevard.",
+       "see": null,
+       "know": null,
+       "where": "SE 60th Avenue and Salmon Street",
+       "at": [
+        -122.5985,
+        45.513
+       ],
+       "links": [
+        "mount-tabor-park"
+       ]
+      },
+      {
+       "label": "Stop 11",
+       "name": "Hawthorne Boulevard",
+       "action": "Drive slowly",
+       "story": [
+        "This is the third people street, and the one with the most used clothing. Hawthorne has bookshops, record shops, vintage shops, and a movie palace from 1927, the Bagdad, with its name in lights over 37th Avenue.",
+        "Behind you, in the mirror, is the hill you just left. Few shopping streets end in a volcano."
+       ],
+       "look": "The Bagdad Theater sign.",
+       "next": "Drive west to SE 25th Avenue and turn left. Turn right on Market Street, left on 20th Avenue, then right on Locust Avenue and into Ladd's Addition.",
+       "see": null,
+       "know": null,
+       "where": "SE Hawthorne Boulevard, from 50th Avenue to 25th Avenue",
+       "at": [
+        -122.626,
+        45.512
+       ],
+       "links": []
+      },
+      {
+       "label": "Stop 12",
+       "name": "Ladd's Addition",
+       "action": "Drive slowly, and don't trust your sense of direction",
+       "story": [
+        "The rest of Portland is a grid. In 1891, William Ladd turned his farm into a neighborhood with diagonal streets that meet at a circle, like the spokes of a wheel. Drivers have been passing the same house twice ever since.",
+        "It's one of the prettiest places in the city to be lost. The trees meet over the road, the houses have deep porches, and there are four small rose gardens."
+       ],
+       "look": "Ladd Circle, in the middle. Drive around it at least once.",
+       "next": "Leave the circle on SE Ladd Avenue going northwest. Turn right on 12th Avenue, then left on SE Madison Street, which takes you onto the Hawthorne Bridge.",
+       "see": null,
+       "know": null,
+       "where": "SE Ladd Avenue and Ladd Circle",
+       "at": [
+        -122.649413,
+        45.508539
+       ],
+       "links": [
+        "ladds-addition"
+       ]
+      },
+      {
+       "label": "Finish",
+       "name": "The Hawthorne Bridge",
+       "action": null,
+       "story": [
+        "You come home over a bridge from 1910, with downtown straight ahead and probably more bikes than cars. The metal deck hums under the tires. That's normal, and it's the closest thing this drive has to applause."
+       ],
+       "look": "Waterfront Park along the river, on the far side.",
+       "next": "Follow SW Main Street to 4th Avenue and turn right. Turn left on Morrison Street, back to the Square.",
+       "see": null,
+       "know": null,
+       "where": "Hawthorne Bridge",
+       "at": [
+        -122.6711,
+        45.5133
+       ],
+       "links": [
+        "hawthorne-bridge"
+       ]
+      }
+     ]
+    }
+   ],
+   "choose": null,
+   "more": [
+    {
+     "add": "Alberta Street. Murals, galleries and one more street full of people.",
+     "time": "About 5 minutes",
+     "note": "Between Mississippi and Alameda. Drive east on NE Alberta from 14th to 28th, then turn right on 28th.",
+     "only": null,
+     "links": []
+    },
+    {
+     "add": "Rocky Butte. A stone lookout with mountains, the river and planes landing at PDX.",
+     "time": "About 35 minutes, with a stop",
+     "note": "Between Alameda and Coe Circle. The top loop is usually closed to cars from May through October.",
+     "only": null,
+     "links": []
+    },
+    {
+     "add": "Peacock Lane, in December. Four blocks of houses covered in lights.",
+     "time": "Depends on the line",
+     "note": "Close to stop 9. Park several blocks away and walk. The first nights are often for walkers only.",
+     "only": null,
+     "links": []
+    }
+   ],
+   "less": [
+    [
+     "About 75 minutes",
+     "Stop 1 to stop 5, then go down W Burnside to downtown. That's the hills, the houses and the best views."
+    ],
+    [
+     "Skip one stop",
+     "Leaving out Mount Tabor saves about 15 minutes."
+    ]
+   ]
+  },
+  {
+   "title": "The Gorge and Mount Hood loop",
+   "slug": "gorge-mount-hood-loop-drive",
+   "summary": "Portland to the waterfalls, Hood River and Timberline Lodge, and home again in about six hours.",
+   "start": "Pioneer Courthouse Square",
+   "end": "Pioneer Courthouse Square",
+   "out": null,
+   "rest": "Multnomah Falls, Hood River and Timberline Lodge. Check on the day, because some may be closed.",
+   "goodFor": "Anyone with one free day who'd like most of Oregon in it",
+   "clock": "The clock times are an example, for a quiet day with an 8 a.m. start.",
+   "intro": [
+    "In one day you can stand beside Oregon's tallest waterfall, buy lunch in a town full of kiteboarders, and stand at the edge of the snow on a volcano. Then you're back in Portland in time to be tired in a restaurant.",
+    "The road goes east through the Columbia River Gorge, south through orchards, and up to a lodge at 6,000 feet. Six hours is enough if you treat most stops like a good joke: get there, enjoy it, and leave before it's explained."
+   ],
+   "before": [
+    [
+     "Parking",
+     "Vista House and Latourell Falls need a state park day permit, about $10 for Oregon cars and $12 for others. One permit covers both on the same day. Multnomah Falls has a small paid lot on the old highway, up to about $20. Downtown Hood River has meters."
+    ],
+    [
+     "Permits in summer",
+     "The free lot at Multnomah Falls on I-84, Exit 31, usually needs a timed permit from late May to early September. This route uses the old highway, which doesn't need one. Check https://www.fs.usda.gov/r06/columbiarivergorge/recreation/multnomah-falls"
+    ],
+    [
+     "What to bring",
+     "A full tank, water, snacks, a rain jacket for the waterfalls, a warm coat for the mountain, and a saved map. Phone signal comes and goes."
+    ],
+    [
+     "Timing",
+     "A clear weekday from May to October is best. Leave by 8 a.m., and you'll reach the falls before the parking fills. On summer weekends, allow seven or eight hours."
+    ],
+    [
+     "In winter",
+     "Carry chains, and buy a Sno-Park permit for the mountain. Highway 35 and the road to Timberline can be icy or closed. If the report looks bad, do the Gorge half and come home on I-84."
+    ],
+    [
+     "Daylight",
+     "In December and January, there are only about nine hours of it. Leave early and do the mountain before dark."
+    ],
+    [
+     "Price",
+     "Free to drive. Allow about $10 to $35 for parking."
+    ],
+    [
+     "Road conditions",
+     "Check https://www.tripcheck.com on the morning you go. Rockslides, fires and snow can close these roads."
+    ]
+   ],
+   "versions": [
+    {
+     "key": "",
+     "name": null,
+     "distance": "About 178 miles",
+     "time": "About 6 hours: 4 hours 30 minutes of driving and 90 minutes of stops",
+     "times": [
+      {
+       "to": "Portland Women's Forum",
+       "miles": "24",
+       "drive": "37 min",
+       "arrive": "8:37",
+       "stop": "5 min"
+      },
+      {
+       "to": "Vista House",
+       "miles": "1.8",
+       "drive": "5 min",
+       "arrive": "8:47",
+       "stop": "10 min"
+      },
+      {
+       "to": "Latourell Falls",
+       "miles": "2.5",
+       "drive": "4 min",
+       "arrive": "9:01",
+       "stop": "7 min"
+      },
+      {
+       "to": "Multnomah Falls",
+       "miles": "5.9",
+       "drive": "12 min",
+       "arrive": "9:20",
+       "stop": "15 min"
+      },
+      {
+       "to": "Horsetail Falls",
+       "miles": "2.6",
+       "drive": "5 min",
+       "arrive": "9:40",
+       "stop": "3 min"
+      },
+      {
+       "to": "Hood River",
+       "miles": "30",
+       "drive": "37 min",
+       "arrive": "10:20",
+       "stop": "25 min"
+      },
+      {
+       "to": "Panorama Point",
+       "miles": "2.6",
+       "drive": "5 min",
+       "arrive": "10:50",
+       "stop": "5 min"
+      },
+      {
+       "to": "Timberline Lodge",
+       "miles": "45",
+       "drive": "70 min",
+       "arrive": "12:05",
+       "stop": "20 min"
+      },
+      {
+       "to": "Pioneer Courthouse Square",
+       "miles": "63",
+       "drive": "97 min",
+       "arrive": "2:02",
+       "stop": null
+      }
+     ],
+     "stops": [
+      {
+       "label": "Start",
+       "name": "Portland",
+       "action": null,
+       "story": [],
+       "look": null,
+       "next": "Cross the Morrison Bridge and take I-84 east for about 20 miles. Leave at Exit 22, for Corbett. Climb Corbett Hill Road, then turn left on the Historic Columbia River Highway.",
+       "see": null,
+       "know": null,
+       "where": "SW Broadway and Yamhill Street",
+       "at": [
+        -122.67933,
+        45.51899
+       ],
+       "links": [
+        "pioneer-courthouse-square"
+       ]
+      },
+      {
+       "label": "Stop 1",
+       "name": "Portland Women's Forum",
+       "action": "5 minutes",
+       "story": [
+        "This is the view on the postcards: the Columbia River, the cliffs, and Vista House standing on its rock like a chess piece. You're about to drive to it, so you can wave to yourself in advance.",
+        "The park is a gift. Portland women's groups worked to protect the Gorge, bought this land and handed it to the state in 1963."
+       ],
+       "look": "Vista House, on the point to the east.",
+       "next": "Turn left out of the lot and follow the old highway. Bear left at the fork for Vista House.",
+       "see": null,
+       "know": null,
+       "where": "39210 Historic Columbia River Highway, Corbett",
+       "at": [
+        -122.26576,
+        45.5372
+       ],
+       "links": [
+        "portland-womens-forum"
+       ]
+      },
+      {
+       "label": "Stop 2",
+       "name": "Vista House",
+       "action": "10 minutes",
+       "story": [
+        "It's a rest stop with marble floors and stained glass, built for the first drivers on the first great scenic road in the country. Rest stops have not kept this up.",
+        "Walk all the way around the outside. The river is hundreds of feet below, and the wind is often a stop of its own. Hold the car door with both hands."
+       ],
+       "look": "The road you came in on, and the river running west toward Portland.",
+       "next": "Keep going east. The road loops down the hill through the woods in long, gentle curves.",
+       "see": null,
+       "know": null,
+       "where": "40700 Historic Columbia River Highway, Corbett",
+       "at": [
+        -122.24426,
+        45.5396
+       ],
+       "links": [
+        "vista-house"
+       ]
+      },
+      {
+       "label": "Stop 3",
+       "name": "Latourell Falls",
+       "action": "7 minutes",
+       "story": [
+        "The first waterfall is 249 feet high and drops in one straight line, past a wall splashed with bright yellow-green lichen. The best view is from close to the parking lot. The spray is from slightly closer than that."
+       ],
+       "look": "The lichen, which looks as if somebody spilled paint.",
+       "next": "Turn right on the old highway. Drive slowly for the next six miles, because the falls come quickly.",
+       "see": "Shepperd's Dell and Wahkeena Falls.",
+       "know": null,
+       "where": "Historic Columbia River Highway, milepost 27.5",
+       "at": [
+        -122.21686,
+        45.5371
+       ],
+       "links": [
+        "latourell-falls"
+       ]
+      },
+      {
+       "label": "Stop 4",
+       "name": "Multnomah Falls",
+       "action": "15 minutes",
+       "story": [
+        "At 620 feet, this is the tallest waterfall in Oregon, and it's a very short walk from the road. Fifteen minutes gets you to the plaza at the bottom and one good photo. The bridge is a short, steep walk farther. Add 15 minutes if you can't resist it, and few people can.",
+        "If the small lot is full, don't wait in the road. Drive on, enjoy it from the window, and give the time to the next stop."
+       ],
+       "look": "The bridge halfway up, and how small the people on it are.",
+       "next": "Keep going east on the old highway.",
+       "see": "Oneonta Gorge, a narrow green crack in the cliff.",
+       "know": null,
+       "where": "53000 Historic Columbia River Highway",
+       "at": [
+        -122.11536,
+        45.57595
+       ],
+       "links": [
+        "multnomah-falls"
+       ]
+      },
+      {
+       "label": "Stop 5",
+       "name": "Horsetail Falls",
+       "action": "3 minutes",
+       "story": [
+        "This one is 176 feet high and lands almost beside your parking space. After a morning of stairs and viewpoints, it's good of a waterfall to come to you."
+       ],
+       "look": "The shape. Whoever named it had an easy day.",
+       "next": "Follow the old highway to I-84 and go east for about 28 miles. Leave at Exit 63, in Hood River, and drive up 2nd Street to Oak Street.",
+       "see": "Bonneville Dam and the Bridge of the Gods, both on the left.",
+       "know": null,
+       "where": "Historic Columbia River Highway, milepost 33.5",
+       "at": [
+        -122.0687,
+        45.5896
+       ],
+       "links": [
+        "horsetail-falls"
+       ]
+      },
+      {
+       "label": "Stop 6",
+       "name": "Hood River",
+       "action": "25 minutes",
+       "story": [
+        "Everything changes here. The wet green forest turns into dry gold hills in about 20 miles, and the wind picks up. In summer the river is covered in bright kites, with people attached to some of them.",
+        "Buy lunch to go and fill the tank. It's a long way to the next gas station with this much choice. If you'd like to sit down for a meal, add 45 minutes and be happy about it."
+       ],
+       "look": "Kites and sails on the river, and Mount Adams across it on a clear day.",
+       "next": "Take State Street east to Highway 35 and turn south. After a short way, turn left on Eastside Road and follow the sign to Panorama Point.",
+       "see": null,
+       "know": null,
+       "where": "Oak Street and 2nd Street, Hood River",
+       "at": [
+        -121.515,
+        45.709
+       ],
+       "links": [
+        "hood-river"
+       ]
+      },
+      {
+       "label": "Stop 7",
+       "name": "Panorama Point",
+       "action": "5 minutes",
+       "story": [
+        "This small county park sits on a hill with the whole Hood River Valley below it. There are miles of pear and apple orchards, and Mount Hood stands at the far end, 11,000 feet high and not trying to blend in.",
+        "In April the valley is white with blossom. In fall there's fruit for sale beside the road."
+       ],
+       "look": "Your next stop. Timberline Lodge is on the other side of that mountain.",
+       "next": "Go on along Eastside Road, turn right on Whiskey Creek Drive, then left on Highway 35. Stay on it for 36 miles, up through the orchards and into the forest.",
+       "see": "Fruit stands, the East Fork of the Hood River, Bennett Pass at about 4,600 feet, and the wide gray valley of White River.",
+       "know": null,
+       "where": "Eastside Road, south of Hood River",
+       "at": [
+        -121.4998,
+        45.6873
+       ],
+       "links": []
+      },
+      {
+       "label": "Stop 8",
+       "name": "Timberline Lodge",
+       "action": "20 minutes",
+       "story": [
+        "Ninety minutes ago you were down by the river. Now you're at 6,000 feet, with the top of the volcano right above the parking lot. It may be snowing. It has done that in months when it shouldn't.",
+        "Go inside. The lodge was built by hand in the 1930s to give people work, and their carving, metalwork and weaving are everywhere. Stand by the huge stone fireplace and look up. Then go out the back door and look up again."
+       ],
+       "look": "The carved animals on the staircase posts.",
+       "next": "Drive back down to Highway 26 and turn right, toward Portland. It's downhill through the forest for most of an hour. In Gresham, follow the signs for I-84 west.",
+       "see": "Government Camp, the Villages at Mt. Hood, and the town of Sandy. In Sandy, check the mirror for one last look at the mountain.",
+       "know": null,
+       "where": "27500 E Timberline Road",
+       "at": [
+        -121.7113,
+        45.3311
+       ],
+       "links": [
+        "timberline-lodge"
+       ]
+      },
+      {
+       "label": "Finish",
+       "name": "Portland",
+       "action": null,
+       "story": [
+        "You've seen a wet green forest, dry gold hills and the side of a volcano, and you still have the evening. The people at the next table spent the day looking for parking."
+       ],
+       "look": null,
+       "next": null,
+       "see": null,
+       "know": null,
+       "where": "SW Broadway and Yamhill Street",
+       "at": [
+        -122.67933,
+        45.51899
+       ],
+       "links": []
+      }
+     ]
+    }
+   ],
+   "choose": null,
+   "more": [
+    {
+     "add": "The bridge at Multnomah Falls",
+     "time": "About 15 minutes",
+     "note": null,
+     "only": null,
+     "links": [
+      "multnomah-falls"
+     ]
+    },
+    {
+     "add": "Cascade Locks, for ice cream and the Bridge of the Gods",
+     "time": "About 15 minutes",
+     "note": null,
+     "only": null,
+     "links": [
+      "cascade-locks",
+      "bridge-of-the-gods"
+     ]
+    },
+    {
+     "add": "Starvation Creek Falls, right beside I-84 going east",
+     "time": "About 10 minutes",
+     "note": null,
+     "only": null,
+     "links": [
+      "starvation-creek"
+     ]
+    },
+    {
+     "add": "White River, for snow or a photo of the mountain",
+     "time": "About 10 minutes",
+     "note": null,
+     "only": null,
+     "links": [
+      "white-river-snow-park"
+     ]
+    },
+    {
+     "add": "Trillium Lake, with Mount Hood upside down in the water. Usually closed to cars in winter.",
+     "time": "About 30 minutes",
+     "note": null,
+     "only": null,
+     "links": [
+      "trillium-lake"
+     ]
+    },
+    {
+     "add": "Jonsrud Viewpoint in Sandy, for the last big view",
+     "time": "About 10 minutes",
+     "note": null,
+     "only": null,
+     "links": [
+      "jonsrud-viewpoint"
+     ]
+    }
+   ],
+   "less": [
+    [
+     "Running late at Hood River?",
+     "Skip Panorama Point. You'll see orchards and the mountain from Highway 35 anyway."
+    ],
+    [
+     "Bad weather on the mountain?",
+     "Turn around at Hood River and take I-84 home. That makes it about four hours."
+    ]
+   ]
+  },
+  {
+   "title": "The single-day Oregon Coast route",
+   "slug": "oregon-coast-day-drive",
+   "summary": "A shipwreck, a 164-step tower, Haystack Rock and, if you're still going, a great deal of cheese.",
+   "start": "Pioneer Courthouse Square",
+   "end": "Pioneer Courthouse Square",
+   "out": null,
+   "rest": "Bradley Viewpoint, Seaside, Cannon Beach, Camp 18 and the Tillamook Creamery. Check on the day, because some may be closed.",
+   "goodFor": "Anyone who has one day and would like an ocean in it",
+   "clock": "The clock times are an example, for a quiet day with a 7 a.m. start.",
+   "intro": [
+    "The Oregon coast is about 90 minutes from Portland, if you go straight there. This drive doesn't. It follows the Columbia River to the place where it meets the Pacific, then turns left and stays beside the ocean for as long as you can stand it.",
+    "There are two versions. The short one turns for home at Cannon Beach, and takes about nine hours. The long one goes on to Tillamook, where there's cheese, and takes about eleven. You don't have to decide until lunch."
+   ],
+   "before": [
+    [
+     "Parking",
+     "Mostly free. The Astoria Column needs a yearly permit, about $10 a car. Fort Stevens and Ecola need a state park day permit, about $10 for Oregon cars and $12 for others, and one permit covers both on the same day."
+    ],
+    [
+     "What to bring",
+     "A windproof jacket in every month of the year, shoes that can get wet, snacks, a cooler for the cheese, and a saved map. There are long stretches with no phone signal."
+    ],
+    [
+     "Timing",
+     "A weekday from May to September is best. Leave by 7 a.m. for the long route. By 8 or 9 a.m. is fine for the short one. On summer weekends, add an hour or two."
+    ],
+    [
+     "Tides",
+     "Look up low tide for the day at https://tidesandcurrents.noaa.gov. Haystack Rock's pools and Hug Point need it."
+    ],
+    [
+     "Ocean safety",
+     "Never turn your back on the sea. Sneaker waves can rush up the beach without warning. Stay off drift logs near the water, and don't get cut off by the tide."
+    ],
+    [
+     "In winter",
+     "Highways 6 and 26 cross the Coast Range and can have snow, ice, fallen trees and slides. Carry chains."
+    ],
+    [
+     "Price",
+     "Free to drive. Allow about $20 to $25 for parking, and more for lunch."
+    ],
+    [
+     "Road conditions",
+     "Check https://www.tripcheck.com on the morning you go, above all for Highways 6 and 101."
+    ]
+   ],
+   "versions": [
+    {
+     "key": "short",
+     "name": "Short",
+     "distance": "About 217 miles",
+     "time": "About 9 hours: about 5 hours 50 minutes of driving and about 3 hours 15 minutes of stops",
+     "total": "About 9 hours",
+     "home": "Highway 26",
+     "times": [
+      {
+       "to": "Bradley Viewpoint",
+       "miles": "74",
+       "drive": "1 hr 55 min",
+       "arrive": "8:55",
+       "stop": "10 min"
+      },
+      {
+       "to": "Astoria Column",
+       "miles": "23",
+       "drive": "36 min",
+       "arrive": "9:41",
+       "stop": "25 min"
+      },
+      {
+       "to": "Downtown Astoria",
+       "miles": "1.5",
+       "drive": "4 min",
+       "arrive": "10:10",
+       "stop": "40 min"
+      },
+      {
+       "to": "Peter Iredale shipwreck",
+       "miles": "11",
+       "drive": "21 min",
+       "arrive": "11:11",
+       "stop": "15 min"
+      },
+      {
+       "to": "Seaside",
+       "miles": "16",
+       "drive": "27 min",
+       "arrive": "11:53",
+       "stop": "25 min"
+      },
+      {
+       "to": "Ecola State Park",
+       "miles": "10",
+       "drive": "22 min",
+       "arrive": "12:40",
+       "stop": "20 min"
+      },
+      {
+       "to": "Cannon Beach",
+       "miles": "3.7",
+       "drive": "12 min",
+       "arrive": "1:12",
+       "stop": "45 min"
+      },
+      {
+       "to": "Camp 18",
+       "miles": "22",
+       "drive": "32 min",
+       "arrive": "2:29",
+       "stop": "15 min"
+      },
+      {
+       "to": "Pioneer Courthouse Square",
+       "miles": "57",
+       "drive": "78 min",
+       "arrive": "4:02",
+       "stop": null
+      }
+     ],
+     "stops": [
+      {
+       "label": "Start",
+       "name": "Portland",
+       "action": null,
+       "story": [],
+       "look": null,
+       "next": "Take I-405 north, then US 30 west, and stay on it for about 74 miles. It follows the Columbia toward the sea. If your map sends you over a bridge into Washington, that's a little faster, and you'll miss the towns on the river.",
+       "see": "The St. Johns Bridge, Sauvie Island's farms, and the river towns of Scappoose, St. Helens, Rainier and Clatskanie.",
+       "know": null,
+       "where": "SW Broadway and Yamhill Street",
+       "at": [
+        -122.67933,
+        45.51899
+       ],
+       "links": [
+        "pioneer-courthouse-square"
+       ]
+      },
+      {
+       "label": "Stop 1",
+       "name": "Bradley Viewpoint",
+       "action": "10 minutes",
+       "story": [
+        "You've been driving beside the Columbia for more than an hour, and here you can finally look down on it. The road climbs to the top of a ridge, and the river spreads out below, with Puget Island in the middle and Washington on the other side.",
+        "The land was given for a park in the early 1920s, which makes this one of Oregon's oldest roadside parks. It has a view, picnic tables and restrooms, and by now at least one of those will be popular."
+       ],
+       "look": "Big ships, which look like toys from up here.",
+       "next": "Keep going west on US 30 into Astoria. Follow the signs uphill to the Astoria Column.",
+       "see": null,
+       "know": null,
+       "where": "US 30, about 22 miles east of Astoria",
+       "at": [
+        -123.4368,
+        46.17094
+       ],
+       "links": []
+      },
+      {
+       "label": "Stop 2",
+       "name": "The Astoria Column",
+       "action": "25 minutes",
+       "story": [
+        "Climb 164 steps inside a painted tower, and you can see everything you're about to do today: the river, the long green bridge, the ocean and the hills to the south. It's a map with wind.",
+        "The pictures wrapped around the outside tell the story of this place, from the Clatsop and Chinook peoples to the arrival of the railroad. Buy a balsa wood plane at the shop and launch it from the top. Yours will go straight down. Somebody's child will send one to Washington."
+       ],
+       "look": "The river bar, where the water changes color as the Columbia meets the Pacific.",
+       "next": "Drive back down the hill to the river and park near 11th Street.",
+       "see": null,
+       "know": null,
+       "where": "1 Coxcomb Drive, Astoria",
+       "at": [
+        -123.8175,
+        46.1813
+       ],
+       "links": [
+        "astoria-column"
+       ]
+      },
+      {
+       "label": "Stop 3",
+       "name": "Downtown Astoria and the Riverwalk",
+       "action": "40 minutes",
+       "story": [
+        "Astoria is the oldest American town west of the Rockies, and it wears its age well. Victorian houses climb the hill, old canneries stand on stilts in the river, and fans of The Goonies walk around in small, happy groups.",
+        "Get coffee, then walk along the river. If you have to choose one more thing, look at the Flavel House, a sea captain's mansion with a tower. The Maritime Museum is excellent, but it needs two hours, and you have a shipwreck waiting."
+       ],
+       "look": "Giant cargo ships at anchor, and the bridge that runs four miles to Washington.",
+       "next": "Take US 101 south across Youngs Bay, then follow the signs to Fort Stevens State Park and the Peter Iredale.",
+       "see": null,
+       "know": null,
+       "where": "11th Street and Commercial Street, Astoria",
+       "at": [
+        -123.8315,
+        46.1885
+       ],
+       "links": [
+        "astoria-riverwalk",
+        "flavel-house",
+        "columbia-river-maritime-museum",
+        "astoria-megler-bridge"
+       ]
+      },
+      {
+       "label": "Stop 4",
+       "name": "The wreck of the Peter Iredale",
+       "action": "15 minutes",
+       "story": [
+        "In October 1906, a four-masted sailing ship missed the mouth of the Columbia in thick mist and ran onto this beach. Everybody walked away. The ship didn't, and its rusty ribs are still standing in the sand.",
+        "This is also your first look at the open Pacific. Families have been taking the same photo here for more than a century, and the hats have changed more than the ship."
+       ],
+       "look": "The bow, pointing up. At low tide you can walk all the way around.",
+       "next": "Go back out to US 101 and turn south, to Seaside. Turn right on Broadway and drive toward the ocean.",
+       "see": null,
+       "know": null,
+       "where": "Peter Iredale Road, Fort Stevens State Park, Hammond",
+       "at": [
+        -123.981003,
+        46.178361
+       ],
+       "links": [
+        "peter-iredale",
+        "fort-stevens"
+       ]
+      },
+      {
+       "label": "Stop 5",
+       "name": "Seaside",
+       "action": "25 minutes",
+       "story": [
+        "Seaside has been in the vacation business since the 1800s and has never felt the need to be subtle about it. Broadway runs straight to the sea past arcades, a carousel and saltwater taffy in colors that don't occur in nature.",
+        "At the end is the Turnaround, where a statue of Lewis and Clark marks the end of their trail. It's a good place to do what they did: look at the ocean, eat something, and start thinking about the trip home."
+       ],
+       "look": "Tillamook Head, the dark headland at the south end of the beach. You're about to go to the other side of it.",
+       "next": "Take US 101 south and leave at the first Cannon Beach exit. Follow the signs to Ecola State Park. The park road is narrow and winding, so motorhomes and trailers shouldn't use it.",
+       "see": null,
+       "know": null,
+       "where": "Broadway Street and the Turnaround, Seaside",
+       "at": [
+        -123.930402,
+        45.993195
+       ],
+       "links": [
+        "seaside-promenade"
+       ]
+      },
+      {
+       "label": "Stop 6",
+       "name": "Ecola State Park",
+       "action": "20 minutes",
+       "story": [
+        "If you've ever seen one picture of the Oregon coast, it was probably taken from this lawn. The cliffs drop away, Haystack Rock stands in the distance, and the beach goes on until it turns into mist.",
+        "Out to sea is a lump of rock with an old lighthouse on it. That's Terrible Tilly, and the keepers named her."
+       ],
+       "look": "Surfers below, if you drive on to Indian Beach.",
+       "next": "Drive back down the park road, through the north end of town, and go south on Hemlock Street.",
+       "see": null,
+       "know": "Slides sometimes close the park road. If it's shut, go straight to Cannon Beach.",
+       "where": "84318 Ecola State Park Road, Cannon Beach",
+       "at": [
+        -123.98,
+        45.918333
+       ],
+       "links": [
+        "ecola-state-park",
+        "tillamook-rock-light"
+       ]
+      },
+      {
+       "label": "Stop 7",
+       "name": "Cannon Beach and Haystack Rock",
+       "action": "45 minutes",
+       "story": [
+        "Have lunch, then walk to the rock. It's 235 feet tall, about 17 million years old, and the only landmark on this drive that has never needed a coat of paint. At low tide you can walk right up and look into the pools around it. From about April to July, puffins nest on the top.",
+        "The town behind it is small and tidy, with galleries, bookshops and a bakery with a line outside. Join the line. It knows something."
+       ],
+       "look": "Orange and purple starfish at low tide. Look, don't touch, and step only on sand or bare rock.",
+       "next": "Take US 101 north, then US 26 east.",
+       "see": null,
+       "know": null,
+       "where": "Hemlock Street and Gower Street, Cannon Beach",
+       "at": [
+        -123.9686,
+        45.8841
+       ],
+       "links": [
+        "haystack-rock",
+        "cannon-beach-town"
+       ]
+      },
+      {
+       "label": "Stop 8",
+       "name": "Camp 18",
+       "action": "15 minutes",
+       "story": [
+        "This is a log cabin that kept going. The restaurant is held up by a single log 85 feet long, and the yard is full of steam engines, giant saws and railroad cars that once hauled the forest down to the sea.",
+        "Stretch your legs among the machines, or go in for a cinnamon roll and share it with the rest of the car. There's also a quiet memorial here to loggers who died at work."
+       ],
+       "look": "The front doors, cut from one old fir tree.",
+       "next": "Keep going east on US 26, over the Coast Range and all the way to Portland.",
+       "see": "Deep green forest, then a tunnel, then farms and vineyards. The last hill ends in another tunnel, and Portland is waiting at the far end of it, all at once.",
+       "know": null,
+       "where": "42362 US 26, near milepost 18",
+       "at": [
+        -123.614889,
+        45.886598
+       ],
+       "links": [
+        "camp-18"
+       ]
+      },
+      {
+       "label": "Finish",
+       "name": "Portland",
+       "action": null,
+       "story": [
+        "You've followed a great river to its end, and you're home before dinner. There's sand in the car. It lives there now."
+       ],
+       "look": null,
+       "next": null,
+       "see": null,
+       "know": null,
+       "where": "SW Broadway and Yamhill Street",
+       "at": [
+        -122.67933,
+        45.51899
+       ],
+       "links": []
+      }
+     ]
+    },
+    {
+     "key": "long",
+     "name": "Long",
+     "distance": "About 252 miles",
+     "time": "About 11 hours 15 minutes: about 6 hours 50 minutes of driving and about 4 hours 25 minutes of stops",
+     "total": "About 11 hours 15 minutes",
+     "home": "Highway 6",
+     "times": [
+      {
+       "to": "Bradley Viewpoint",
+       "miles": "74",
+       "drive": "1 hr 55 min",
+       "arrive": "8:55",
+       "stop": "10 min"
+      },
+      {
+       "to": "Astoria Column",
+       "miles": "23",
+       "drive": "36 min",
+       "arrive": "9:41",
+       "stop": "25 min"
+      },
+      {
+       "to": "Downtown Astoria",
+       "miles": "1.5",
+       "drive": "4 min",
+       "arrive": "10:10",
+       "stop": "40 min"
+      },
+      {
+       "to": "Peter Iredale shipwreck",
+       "miles": "11",
+       "drive": "21 min",
+       "arrive": "11:11",
+       "stop": "15 min"
+      },
+      {
+       "to": "Seaside",
+       "miles": "16",
+       "drive": "27 min",
+       "arrive": "11:53",
+       "stop": "25 min"
+      },
+      {
+       "to": "Ecola State Park",
+       "miles": "10",
+       "drive": "22 min",
+       "arrive": "12:40",
+       "stop": "20 min"
+      },
+      {
+       "to": "Cannon Beach",
+       "miles": "3.7",
+       "drive": "12 min",
+       "arrive": "1:12",
+       "stop": "45 min"
+      },
+      {
+       "to": "Hug Point",
+       "miles": "4.7",
+       "drive": "7 min",
+       "arrive": "2:04",
+       "stop": "15 min"
+      },
+      {
+       "to": "Neahkahnie viewpoint",
+       "miles": "7",
+       "drive": "10 min",
+       "arrive": "2:29",
+       "stop": "10 min"
+      },
+      {
+       "to": "Manzanita",
+       "miles": "2.7",
+       "drive": "4 min",
+       "arrive": "2:43",
+       "stop": "10 min"
+      },
+      {
+       "to": "Rockaway Beach",
+       "miles": "12",
+       "drive": "23 min",
+       "arrive": "3:16",
+       "stop": "10 min"
+      },
+      {
+       "to": "Tillamook Creamery",
+       "miles": "13",
+       "drive": "22 min",
+       "arrive": "3:48",
+       "stop": "40 min"
+      },
+      {
+       "to": "Pioneer Courthouse Square",
+       "miles": "75",
+       "drive": "1 hr 47 min",
+       "arrive": "6:15",
+       "stop": null
+      }
+     ],
+     "stops": [
+      {
+       "label": "Start",
+       "name": "Portland",
+       "action": null,
+       "story": [],
+       "look": null,
+       "next": "Take I-405 north, then US 30 west, and stay on it for about 74 miles. It follows the Columbia toward the sea. If your map sends you over a bridge into Washington, that's a little faster, and you'll miss the towns on the river.",
+       "see": "The St. Johns Bridge, Sauvie Island's farms, and the river towns of Scappoose, St. Helens, Rainier and Clatskanie.",
+       "know": null,
+       "where": "SW Broadway and Yamhill Street",
+       "at": [
+        -122.67933,
+        45.51899
+       ],
+       "links": [
+        "pioneer-courthouse-square"
+       ]
+      },
+      {
+       "label": "Stop 1",
+       "name": "Bradley Viewpoint",
+       "action": "10 minutes",
+       "story": [
+        "You've been driving beside the Columbia for more than an hour, and here you can finally look down on it. The road climbs to the top of a ridge, and the river spreads out below, with Puget Island in the middle and Washington on the other side.",
+        "The land was given for a park in the early 1920s, which makes this one of Oregon's oldest roadside parks. It has a view, picnic tables and restrooms, and by now at least one of those will be popular."
+       ],
+       "look": "Big ships, which look like toys from up here.",
+       "next": "Keep going west on US 30 into Astoria. Follow the signs uphill to the Astoria Column.",
+       "see": null,
+       "know": null,
+       "where": "US 30, about 22 miles east of Astoria",
+       "at": [
+        -123.4368,
+        46.17094
+       ],
+       "links": []
+      },
+      {
+       "label": "Stop 2",
+       "name": "The Astoria Column",
+       "action": "25 minutes",
+       "story": [
+        "Climb 164 steps inside a painted tower, and you can see everything you're about to do today: the river, the long green bridge, the ocean and the hills to the south. It's a map with wind.",
+        "The pictures wrapped around the outside tell the story of this place, from the Clatsop and Chinook peoples to the arrival of the railroad. Buy a balsa wood plane at the shop and launch it from the top. Yours will go straight down. Somebody's child will send one to Washington."
+       ],
+       "look": "The river bar, where the water changes color as the Columbia meets the Pacific.",
+       "next": "Drive back down the hill to the river and park near 11th Street.",
+       "see": null,
+       "know": null,
+       "where": "1 Coxcomb Drive, Astoria",
+       "at": [
+        -123.8175,
+        46.1813
+       ],
+       "links": [
+        "astoria-column"
+       ]
+      },
+      {
+       "label": "Stop 3",
+       "name": "Downtown Astoria and the Riverwalk",
+       "action": "40 minutes",
+       "story": [
+        "Astoria is the oldest American town west of the Rockies, and it wears its age well. Victorian houses climb the hill, old canneries stand on stilts in the river, and fans of The Goonies walk around in small, happy groups.",
+        "Get coffee, then walk along the river. If you have to choose one more thing, look at the Flavel House, a sea captain's mansion with a tower. The Maritime Museum is excellent, but it needs two hours, and you have a shipwreck waiting."
+       ],
+       "look": "Giant cargo ships at anchor, and the bridge that runs four miles to Washington.",
+       "next": "Take US 101 south across Youngs Bay, then follow the signs to Fort Stevens State Park and the Peter Iredale.",
+       "see": null,
+       "know": null,
+       "where": "11th Street and Commercial Street, Astoria",
+       "at": [
+        -123.8315,
+        46.1885
+       ],
+       "links": [
+        "astoria-riverwalk",
+        "flavel-house",
+        "columbia-river-maritime-museum",
+        "astoria-megler-bridge"
+       ]
+      },
+      {
+       "label": "Stop 4",
+       "name": "The wreck of the Peter Iredale",
+       "action": "15 minutes",
+       "story": [
+        "In October 1906, a four-masted sailing ship missed the mouth of the Columbia in thick mist and ran onto this beach. Everybody walked away. The ship didn't, and its rusty ribs are still standing in the sand.",
+        "This is also your first look at the open Pacific. Families have been taking the same photo here for more than a century, and the hats have changed more than the ship."
+       ],
+       "look": "The bow, pointing up. At low tide you can walk all the way around.",
+       "next": "Go back out to US 101 and turn south, to Seaside. Turn right on Broadway and drive toward the ocean.",
+       "see": null,
+       "know": null,
+       "where": "Peter Iredale Road, Fort Stevens State Park, Hammond",
+       "at": [
+        -123.981003,
+        46.178361
+       ],
+       "links": [
+        "peter-iredale",
+        "fort-stevens"
+       ]
+      },
+      {
+       "label": "Stop 5",
+       "name": "Seaside",
+       "action": "25 minutes",
+       "story": [
+        "Seaside has been in the vacation business since the 1800s and has never felt the need to be subtle about it. Broadway runs straight to the sea past arcades, a carousel and saltwater taffy in colors that don't occur in nature.",
+        "At the end is the Turnaround, where a statue of Lewis and Clark marks the end of their trail. It's a good place to do what they did: look at the ocean, eat something, and start thinking about the trip home."
+       ],
+       "look": "Tillamook Head, the dark headland at the south end of the beach. You're about to go to the other side of it.",
+       "next": "Take US 101 south and leave at the first Cannon Beach exit. Follow the signs to Ecola State Park. The park road is narrow and winding, so motorhomes and trailers shouldn't use it.",
+       "see": null,
+       "know": null,
+       "where": "Broadway Street and the Turnaround, Seaside",
+       "at": [
+        -123.930402,
+        45.993195
+       ],
+       "links": [
+        "seaside-promenade"
+       ]
+      },
+      {
+       "label": "Stop 6",
+       "name": "Ecola State Park",
+       "action": "20 minutes",
+       "story": [
+        "If you've ever seen one picture of the Oregon coast, it was probably taken from this lawn. The cliffs drop away, Haystack Rock stands in the distance, and the beach goes on until it turns into mist.",
+        "Out to sea is a lump of rock with an old lighthouse on it. That's Terrible Tilly, and the keepers named her."
+       ],
+       "look": "Surfers below, if you drive on to Indian Beach.",
+       "next": "Drive back down the park road, through the north end of town, and go south on Hemlock Street.",
+       "see": null,
+       "know": "Slides sometimes close the park road. If it's shut, go straight to Cannon Beach.",
+       "where": "84318 Ecola State Park Road, Cannon Beach",
+       "at": [
+        -123.98,
+        45.918333
+       ],
+       "links": [
+        "ecola-state-park",
+        "tillamook-rock-light"
+       ]
+      },
+      {
+       "label": "Stop 7",
+       "name": "Cannon Beach and Haystack Rock",
+       "action": "45 minutes",
+       "story": [
+        "Have lunch, then walk to the rock. It's 235 feet tall, about 17 million years old, and the only landmark on this drive that has never needed a coat of paint. At low tide you can walk right up and look into the pools around it. From about April to July, puffins nest on the top.",
+        "The town behind it is small and tidy, with galleries, bookshops and a bakery with a line outside. Join the line. It knows something."
+       ],
+       "look": "Orange and purple starfish at low tide. Look, don't touch, and step only on sand or bare rock.",
+       "next": "Take US 101 south.",
+       "see": null,
+       "know": null,
+       "where": "Hemlock Street and Gower Street, Cannon Beach",
+       "at": [
+        -123.9686,
+        45.8841
+       ],
+       "links": [
+        "haystack-rock",
+        "cannon-beach-town"
+       ]
+      },
+      {
+       "label": "Stop 8",
+       "name": "Hug Point",
+       "action": "15 minutes",
+       "story": [
+        "Before the highway, the beach was the road, and this headland was the part everybody complained about. Drivers waited for low tide and hugged the rock. Finally a ledge was cut around it, and you can still see the marks of the wheels.",
+        "At low tide there are sea caves and a small waterfall that lands on the sand. At high tide there's a nice view of the place where all that is."
+       ],
+       "look": "The old roadbed in the rock, just north of the parking lot.",
+       "next": "Keep going south on US 101. You'll go through the Arch Cape Tunnel, which was once the longest highway tunnel in Oregon, and then into the big trees of Oswald West State Park.",
+       "see": null,
+       "know": "Go around the point only when the tide is going out, and come back in good time.",
+       "where": "US 101, about 5 miles south of Cannon Beach",
+       "at": [
+        -123.9611,
+        45.8253
+       ],
+       "links": [
+        "hug-point"
+       ]
+      },
+      {
+       "label": "Stop 9",
+       "name": "The Neahkahnie viewpoint",
+       "action": "10 minutes",
+       "story": [
+        "The mountain drops about 1,600 feet to the sea, and somebody decided to put a highway on it. The work took most of the 1930s, with miles of stone wall built to keep the road from joining the ocean. It opened in 1941.",
+        "Pull over and lean on the wall. Straight below is the Pacific, and to the south are Manzanita, the Nehalem River and miles of empty beach. This may be the best thing you see all day, and it's a parking spot.",
+        "The mountain has long been a special place to the Nehalem-Tillamook people."
+       ],
+       "look": "Whales. Gray whales pass by in winter and spring.",
+       "next": "Drive down the mountain on US 101 and turn right on Laneda Avenue, into Manzanita.",
+       "see": null,
+       "know": "Use the paved pullouts on the ocean side only when it's safe to turn, and stay behind the walls.",
+       "where": "US 101, about 2 miles north of Manzanita",
+       "at": [
+        -123.95701,
+        45.74309
+       ],
+       "links": [
+        "manzanita-neahkahnie"
+       ]
+      },
+      {
+       "label": "Stop 10",
+       "name": "Manzanita",
+       "action": "10 minutes",
+       "story": [
+        "Manzanita has one main street, and it goes downhill to the beach and stops, which is all anybody asked of it. There are a few cafes and small shops, seven miles of sand, and the mountain you just drove around standing at the north end.",
+        "There's said to be Spanish treasure buried on that mountain. Nobody has found it, so there's still a chance to pay for lunch."
+       ],
+       "look": "Dogs. Manzanita is mostly dogs, with some people to open the doors.",
+       "next": "Go back to US 101 and turn right. It winds through Nehalem and Wheeler and along the bay to Rockaway Beach.",
+       "see": "Nehalem Bay on your right, with fishing boats, herons and the old railroad beside the road.",
+       "know": null,
+       "where": "Laneda Avenue, Manzanita",
+       "at": [
+        -123.9345,
+        45.7185
+       ],
+       "links": [
+        "manzanita-neahkahnie"
+       ]
+      },
+      {
+       "label": "Stop 11",
+       "name": "Rockaway Beach",
+       "action": "10 minutes",
+       "story": [
+        "After all those cliffs, here's a beach with none: seven miles of flat sand, with the town right behind it. Out in the surf stand the Twin Rocks, and one of them has a hole through the middle.",
+        "If you time it well, an old train will come along the edge of the road, going slightly slower than you are."
+       ],
+       "look": "The Twin Rocks, a little way south of the town center.",
+       "next": "Follow US 101 south through Garibaldi and around Tillamook Bay. The Creamery is on the left, just before the town of Tillamook. You won't miss it. Everyone else will be turning in.",
+       "see": "Garibaldi, with a tall old mill chimney, a big white G on the hill and a harbor full of crab boats.",
+       "know": null,
+       "where": "US 101 and S 1st Avenue, Rockaway Beach",
+       "at": [
+        -123.943,
+        45.6135
+       ],
+       "links": []
+      },
+      {
+       "label": "Stop 12",
+       "name": "The Tillamook Creamery",
+       "action": "40 minutes",
+       "story": [
+        "You were promised cheese. This is where it comes from: a factory owned by local farm families, with windows over the floor so you can watch orange blocks the size of suitcases ride past on their way to being smaller.",
+        "The tour is free, and you walk it at your own pace. After that come the samples, and after that comes the ice cream line, which is long, moves quickly and has never once been regretted."
+       ],
+       "look": "The sign for squeaky cheese curds. Put them in the cooler, and see how far past town they get.",
+       "next": "Go south on US 101 into Tillamook. Turn left on 3rd Street, which becomes Highway 6.",
+       "see": null,
+       "know": "It usually closes at about 6 p.m., so don't leave it too late.",
+       "where": "4165 US 101 N, Tillamook",
+       "at": [
+        -123.841912,
+        45.480626
+       ],
+       "links": [
+        "tillamook-creamery"
+       ]
+      },
+      {
+       "label": "Stop 13",
+       "name": "Highway 6 and the Tillamook State Forest",
+       "action": "Drive through it",
+       "story": [
+        "Highway 6 follows the Wilson River up into the hills, through deep green forest for more than 30 miles. Almost none of it was here in 1951.",
+        "Between 1933 and 1951, four huge fires burned about 355,000 acres of these mountains. People called it the Tillamook Burn. Then Oregon voted to pay for a new forest. Crews and volunteers planted more than 72 million young trees by hand, and nearly a million of them were planted by young people who came out on buses. In 1973 it became the Tillamook State Forest.",
+        "You're driving through what they planted."
+       ],
+       "look": "The Wilson River beside the road, clear and green, with rapids and deep pools.",
+       "next": "Stay on Highway 6 until it joins US 26, then follow that east to Portland.",
+       "see": null,
+       "know": "The road has sharp curves and few places to pass. Use the slow-vehicle pullouts, and turn on your lights.",
+       "where": "Highway 6, from Tillamook to Banks",
+       "at": [
+        -123.5604,
+        45.5842
+       ],
+       "links": []
+      },
+      {
+       "label": "Finish",
+       "name": "Portland",
+       "action": null,
+       "story": [
+        "You've been to the end of a river, around a shipwreck and through a cheese factory, and you've driven 250 miles to finish exactly where you began. Nobody will ask about the miles. They'll ask if you brought any curds."
+       ],
+       "look": null,
+       "next": null,
+       "see": null,
+       "know": null,
+       "where": "SW Broadway and Yamhill Street",
+       "at": [
+        -122.67933,
+        45.51899
+       ],
+       "links": []
+      }
+     ]
+    }
+   ],
+   "choose": [
+    [
+     "it's fall or winter, and the light goes early",
+     "you want real time on the beach",
+     "you have small children, or a small bladder",
+     "it's after 2:30 p.m. and you're still in Cannon Beach"
+    ],
+    [
+     "it's between about April and September",
+     "you like the road as much as the stops",
+     "you left by 7 a.m. and somebody can share the driving",
+     "cheese was the reason you came"
+    ]
+   ],
+   "more": [
+    {
+     "add": "The sea lions in Astoria, for the noise",
+     "time": "About 20 minutes",
+     "note": null,
+     "only": null,
+     "links": [
+      "sea-lions-east-mooring-basin"
+     ]
+    },
+    {
+     "add": "Fort Clatsop, where Lewis and Clark spent a wet winter",
+     "time": "About 1 hour",
+     "note": null,
+     "only": null,
+     "links": [
+      "fort-clatsop"
+     ]
+    },
+    {
+     "add": "The Columbia River Maritime Museum",
+     "time": "About 2 hours",
+     "note": null,
+     "only": null,
+     "links": [
+      "columbia-river-maritime-museum"
+     ]
+    },
+    {
+     "add": "Short Sand Beach in Oswald West State Park, a forest walk to a cove full of surfers",
+     "time": "About 1 hour",
+     "note": null,
+     "only": "long",
+     "links": [
+      "oswald-west"
+     ]
+    },
+    {
+     "add": "The Big Cedar in Rockaway Beach. A boardwalk, a bit over a mile there and back, leads to a cedar 154 feet tall and nearly 50 feet around.",
+     "time": "About 45 minutes",
+     "note": null,
+     "only": "long",
+     "links": []
+    },
+    {
+     "add": "Cape Meares, with a very short lighthouse and a very odd tree",
+     "time": "About 1 hour 15 minutes",
+     "note": null,
+     "only": "long",
+     "links": [
+      "cape-meares",
+      "octopus-tree"
+     ]
+    },
+    {
+     "add": "Tillamook Air Museum, old planes in a giant wooden hangar. Usually closed on Mondays.",
+     "time": "About 1 hour 15 minutes",
+     "note": null,
+     "only": "long",
+     "links": [
+      "tillamook-air-museum"
+     ]
+    },
+    {
+     "add": "Tillamook Forest Center, with a lookout tower and a long footbridge over the river. Usually open March to November, Wednesday to Sunday, 10 a.m. to 4 p.m.",
+     "time": "About 35 minutes",
+     "note": null,
+     "only": "long",
+     "links": []
+    }
+   ],
+   "less": [
+    [
+     "Leave out the shipwreck",
+     "This saves about 35 minutes. Drive straight from Astoria to Seaside."
+    ],
+    [
+     "Leave out Ecola",
+     "This saves about 40 minutes. Go straight from Seaside to Cannon Beach."
+    ],
+    [
+     "Turn it around",
+     "If clear weather is coming in the morning, drive Highway 26 to Cannon Beach first and finish in Astoria."
+    ]
+   ]
+  }
+ ]
+}

@@ -205,7 +205,58 @@ for t in airport:
         t['text'] = [p.replace(*fix['swap']) for p in t['text']]
     t['sources'] = fix.get('sources', t['sources'])
 
-for name, data in dict(neighborhoods=hoods, areas=intros, trips=trips, walks=walks, trivia=trivia, tips=tips, airport=airport).items():
+# --- scenic drives, batches 39 and 40 ---
+gap = lambda t: re.sub(r' *\[(?:NEED[^\]]*|Estimate)\]', '', t).strip() if t else None
+plain = lambda t: re.sub(r'(?<!\*)\*([^*\n]+)\*(?!\*)', r'\1', gap(t)) if t else None
+def table(text):
+    """The first Markdown table in the text, as rows of cells."""
+    rows = [[plain(c.replace('**', '').strip()) for c in r.strip().strip('|').split('|')] for r in re.findall(r'^\|.*\|$', re.search(r'(?:^\|.*\|\n?)+', text, re.M)[0], re.M)]
+    return rows[2:]
+def times(text): return [dict(to=r[1], miles=r[2], drive=r[3], arrive=r[4] if len(r) == 6 else None, stop=None if r[-1] == 'End' else r[-1]) for r in table(text)]
+def bold_list(text): return [[plain(k), plain(v)] for k, v in re.findall(r'^- \*\*([^*\n]+?):?\*\* (.*)$', text, re.M)]
+def drive_stop(sec, choice=None):
+    head, body = sec.split('\n', 1)
+    label, title = re.match(r'(?:Short |Long )?(Start|Finish|finish|[Ss]top \d+): (.*)', head).groups()
+    story = re.split(r'\n- \*\*|\n\*\*This is where', body)[0].strip()
+    lead = re.match(r'\*\*(.+?)\.\*\* *', story)  # "Get out, 8 minutes." or "Drive slowly."
+    if lead: story = story[lead.end():]
+    nxt = field('Next', body) or (choice and re.sub(r' Go to Part \d\.', '', field(f'{choice} route', body) or '')) or None
+    links = re.findall(r'`([a-z0-9-]+)`', (field('Entry in the app', body) or '') + (field('Entries in the app', body) or ''))
+    assert '[NEED' not in story, title
+    return dict(label=label.capitalize(), name=plain(title.strip()), action=lead and lead[1], story=paras(story) if story else [], look=plain(field('Look for', body)), next=plain(nxt), see=plain(field('See from the car', body)), know=plain(field('Good to know', body)),
+                where=plain(field('Where', body)), at=json.loads(re.search(r'\*\*Coordinates:\*\* (\[.*?\])', body)[1]), links=links)
+def drive_head(text):
+    rest = field('Restrooms', text)
+    if rest and '[NEED' in rest: rest = gap(rest) + ' Check on the day, because some may be closed.'
+    return dict(slug=field('Slug', text).strip('`'), summary=plain(field('Summary', text)), start=field('Start', text), end=field('End', text), out=plain(field('Get out at', text)), rest=rest, goodFor=plain(field('Good for', text)),
+                clock=(re.search(r'^The clock times are .*$', text, re.M) or [None])[0],
+                intro=paras(re.search(r'\*\*Story intro\*\*\n\n```text\n(.*?)```', text, re.S)[1]), before=bold_list(re.search(r'\*\*Before you go\*\*\n\n(.*?)\n\n\*\*', text, re.S)[1]))
+sections = lambda text: re.split(r'^## ', text, flags=re.M)[1:]
+def extras(text):
+    more = table(re.split(r'^#+ If you have more time$', text, flags=re.M)[1])
+    less = bold_list(re.split(r'^#+ If you have less time$', text, flags=re.M)[1].split('\n# ')[0].replace('?**', '?:**'))
+    return dict(more=[dict(add=r[0], time=r[1], note=' '.join(c for c in r[2:] if '`' not in c and c not in ('None yet', 'Both', 'Long', 'Short')) or None, only='long' if 'Long' in r[2:] else None, links=re.findall(r'`([a-z0-9-]+)`', r[-1])) for r in more], less=less)
+drives = []
+b39, b40 = batch(39), batch(40)
+for d in re.split(r'^# Drive \d+\. ', re.split(r'^# Notes for the app builder', b39, flags=re.M)[0], flags=re.M)[1:]:
+    head = drive_head(d)
+    stops = [drive_stop(x) for x in sections(d) if re.match(r'Start|Finish|Stop', x)]
+    drives.append(dict(title=d.split('\n')[0].strip(), **head, versions=[dict(key='', name=None, distance=field('Distance', d), time=field('Time', d), times=times(d.split('**The time budget**')[1]), stops=stops)], choose=None, **extras(d)))
+top, *parts = re.split(r'^# Part \d\. ', re.split(r'^# If you have more time', b40, flags=re.M)[0], flags=re.M)
+glance = {re.match(r'Short|Long', r[0])[0]: r for r in table(top)}
+budget = lambda name: times(top.split(name)[1])
+shared, own = sections(parts[0]), dict(Short=sections(parts[1]), Long=sections(parts[2]))
+versions = []
+for v in ('Short', 'Long'):
+    r = glance[v]
+    versions.append(dict(key=v.lower(), name=v, distance=r[1], time=f'{r[4]}: {r[2][0].lower() + r[2][1:]} of driving and {r[3][0].lower() + r[3][1:]} of stops', total=r[4], home=r[5],
+                         times=budget('**The time budget: both routes, Portland to Cannon Beach**') + budget('**Then the short route**' if v == 'Short' else '**Or the long route**'), stops=[drive_stop(x, v) for x in shared + own[v]]))
+pick = re.search(r'\*\*Which one should you choose\?\*\*\n\n(.*?)\n\n', top, re.S)[1]
+drives.append(dict(title='The single-day Oregon Coast route', **drive_head(top), versions=versions, choose=[[r[i] for r in table(pick)] for i in (0, 1)], **extras(b40)))
+drives = dict(intro=paras(re.search(r'\*\*Section intro for the app\*\*\n\n```text\n(.*?)```', b39, re.S)[1])[0], note=re.search(r'\*\*Note to show at the top of every drive\*\*\n\n> (.*)', b39)[1], drives=drives)
+assert '[Estimate' not in str(drives) and [len(v['stops']) for d in drives['drives'] for v in d['versions']] == [14, 10, 10, 15]
+
+for name, data in dict(neighborhoods=hoods, areas=intros, trips=trips, walks=walks, trivia=trivia, tips=tips, airport=airport, drives=drives).items():
     text = json.dumps(data, ensure_ascii=False, indent=1)
     assert '[NEED' not in text, (name, re.findall(r'.{80}\[NEED.{40}', text))
     (OUT / f'{name}.json').write_text(text + '\n')

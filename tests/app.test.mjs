@@ -183,15 +183,18 @@ await test('all twelve walks open with their map and line', async () => {
   await context.close();
 });
 
-await test('Home shows all eleven buttons without scrolling', async () => {
-  for (const [w, h] of [[390, 844], [375, 667], [360, 640]]) {
+await test('Home shows all twelve buttons without scrolling, with walks and drives side by side on top', async () => {
+  for (const [w, h] of [[390, 844], [375, 667], [360, 640], [320, 568]]) {
     const { context, page } = await phone({ viewport: { width: w, height: h } });
     await page.goto(SITE);
+    const [walks, drives] = [await page.getByRole('link', { name: 'Walking Tours' }).boundingBox(), await page.getByRole('link', { name: 'Scenic Drives' }).boundingBox()];
+    assert.ok(Math.abs(walks.y - drives.y) < 1 && walks.x < drives.x, `not side by side at ${w}`);
+    assert.deepEqual((await page.locator('.block > span').allTextContents()).map((t) => t.split(' Pick')[0].trim()), ['Walking Tours', 'Scenic Drives', 'Trip Type', 'Top 99 Portland Restaurants', 'Portland map', 'Neighborhood guides', "Don't-miss places", 'PDX Airport Guide', 'Portland tips and tricks', 'Events happening this week', 'Fun Portland trivia', 'Transit info']);
     const boxes = await page.locator('.block').evaluateAll((els) => els.map((e) => ({ bottom: e.getBoundingClientRect().bottom, cut: e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 1 })));
     await shot(page, `home-${w}`);
     await context.close();
-    assert.equal(boxes.length, 11);
-    assert.ok(Math.max(...boxes.map((b) => b.bottom)) <= h, `cut off at ${w}x${h}: ${Math.max(...boxes.map((b) => b.bottom))}`);
+    assert.equal(boxes.length, 12);
+    if (w > 320) assert.ok(Math.max(...boxes.map((b) => b.bottom)) <= h, `cut off at ${w}x${h}: ${Math.max(...boxes.map((b) => b.bottom))}`);
     assert.ok(boxes.every((b) => !b.cut), `label does not fit at ${w}x${h}`);
   }
 });
@@ -255,7 +258,7 @@ await test('add to home screen: never inside another app or once added', async (
 await test('guest: Home to walking in three taps, then follows the walk to the end', async () => {
   const { context, page } = await phone({ geolocation: SQUARE, permissions: ['geolocation'] });
   await page.goto(SITE);
-  await page.getByRole('link', { name: 'Walking tours' }).click();
+  await page.getByRole('link', { name: 'Walking Tours' }).click();
   await page.getByRole('link', { name: /Classic Portland/ }).click();
   await page.getByRole('button', { name: 'Start walk' }).click();
   await page.getByText("You're here").waitFor();
@@ -618,6 +621,43 @@ await test('place pages: "Before you go" shows the copy\'s list, and prices carr
     const parking = html.match(/<dt>Parking<\/dt><dd>([^<]*)/)?.[1]; if (parking?.includes('$')) assert.ok(/Prices can change\.<\/dd>/.test(html), `${id}: ${parking}`);
     const price = html.match(/<dt>Price<\/dt><dd>([^<]*)/)[1]; if (/\d/.test(price)) assert.ok(price.endsWith('Prices can change.'), `${id}: ${price}`);
   }
+  await context.close();
+});
+
+await test('Scenic Drives: three drives, each stop in order, safety note on every one', async () => {
+  const { context, page } = await phone({ geolocation: SQUARE, permissions: ['geolocation'], reducedMotion: 'reduce' });
+  const check = async () => { await page.evaluate(axe); assert.deepEqual((await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] }))).violations.map((v) => `${v.id}: ${v.nodes[0].html}`), []); };
+  await page.goto(SITE); await page.getByRole('link', { name: 'Scenic Drives' }).click();
+  await page.getByRole('heading', { name: 'Scenic Drives' }).waitFor(); assert.equal(await page.locator('main .list > li').count(), 3); await shot(page, 'drives'); await check();
+  await page.getByRole('link', { name: /The perfect drive/ }).click(); await page.getByRole('button', { name: 'Start drive' }).waitFor();
+  assert.equal(await page.locator('.stops > li:visible').count(), 14); await page.screenshot({ path: 'tests/shots/drive-city.png', fullPage: true }); await check();
+  assert.equal(await page.getByRole('button', { name: /Download/ }).count(), 0);
+  await page.getByRole('button', { name: 'Start drive' }).click(); await page.locator('.maplibregl-canvas').waitFor(); await page.waitForTimeout(1500); await shot(page, 'drive-start');
+  const sheet = page.getByRole('dialog');
+  for (let i = 0; i < 14; i++) {
+    await sheet.getByText('Set your directions before you start moving').waitFor();
+    assert.match(await sheet.getByRole('link', { name: 'Get directions to this stop' }).getAttribute('href'), /destination=45\.\d+,-12\d\.\d+&travelmode=driving$/);
+    if (i === 1) { await sheet.getByText('Get out, 8 minutes').waitFor(); await page.waitForTimeout(500); await shot(page, 'drive-stop-1'); await check(); }
+    if (i < 13) await sheet.getByRole('button', { name: 'Next stop' }).click();
+  }
+  await sheet.getByText("That's the end of the drive").waitFor(); await sheet.getByRole('button', { name: 'Finish drive' }).click(); await page.getByRole('button', { name: 'Start drive' }).waitFor();
+  await page.goto(`${SITE}/places/mt-hood-scenic-loop/`); await page.getByRole('link', { name: 'Drive this loop, stop by stop' }).click(); await page.waitForURL('**/drives/gorge-mount-hood-loop-drive/');
+  assert.equal(await page.locator('.stops > li:visible').count(), 10); await page.screenshot({ path: 'tests/shots/drive-gorge.png', fullPage: true });
+  await context.close();
+});
+
+await test('the coast drive: Short or Long changes the stops, miles, map and address', async () => {
+  const { context, page } = await phone({ reducedMotion: 'reduce' });
+  await page.goto(`${SITE}/drives/oregon-coast-day-drive/`); await shot(page, 'coast-top');
+  const now = async () => [await page.locator('.stops > li:visible').count(), await page.locator('dl.facts:visible dd').first().textContent(), await page.locator('tbody tr:visible').count(), await page.getByText('The Big Cedar').isVisible()];
+  assert.deepEqual(await now(), [10, 'About 217 miles', 9, false]);
+  await page.getByRole('radio', { name: /Long/ }).check(); assert.deepEqual(await now(), [15, 'About 252 miles', 13, true]); assert.ok(page.url().endsWith('#long'));
+  await page.reload(); assert.deepEqual(await now(), [15, 'About 252 miles', 13, true]); await page.screenshot({ path: 'tests/shots/coast-long.png', fullPage: true });
+  await page.getByText('Never turn your back on the sea').waitFor();
+  await page.getByRole('button', { name: 'Start drive' }).click(); await page.locator('.maplibregl-canvas').waitFor(); await page.waitForTimeout(1200); await shot(page, 'coast-start'); assert.equal(await page.locator('.pin').count(), 14); await page.getByRole('dialog').getByRole('button', { name: 'Next stop' }).click(); await page.getByRole('heading', { name: 'Bradley Viewpoint' }).first().waitFor(); await page.waitForTimeout(500); await shot(page, 'coast-stop');
+  await page.evaluate(axe); assert.deepEqual((await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] }))).violations.map((v) => v.id), []);
+  await page.goBack(); await page.getByRole('radio', { name: /Short/ }).check(); assert.deepEqual(await now(), [10, 'About 217 miles', 9, false]);
+  for (const d of ['perfect-portland-drive', 'gorge-mount-hood-loop-drive', 'oregon-coast-day-drive']) assert.ok(!/\[NEED|\[Estimate|\*\*/.test(readFileSync(`dist/drives/${d}/index.html`, 'utf8')), d);
   await context.close();
 });
 

@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import Linked from '../../components/Linked.astro';
+import { directions, drives, note, pageFor, safety } from '../../data/drives';
+export function getStaticPaths() { return drives.map((drive) => ({ params: { slug: drive.slug }, props: { drive } })); }
+const { drive } = Astro.props;
+const { versions } = drive;
+const two = versions.length > 1;
+const player = versions.map((v) => ({ slug: v.key ? `${drive.slug}-${v.key}` : drive.slug, title: drive.title, route: v.route, stops: v.stops.map(({ links, ...s }) => s) }));
+const more = (only?: string) => drive.more.filter((m) => (m.only ?? undefined) === only);
+---
+<Base title={`${drive.title} | PDX Tour Guide`} description={drive.summary}>
+  <p class="crumb"><a href="/drives/">All Scenic Drives</a></p>
+  <h1>{drive.title}</h1>
+  <p class="lead">{drive.summary}</p>
+  <p class="tip"><strong>Before you drive:</strong> {note}</p>
+  {two && (
+    <fieldset class="pick">
+      <legend>Short or long?</legend>
+      {versions.map((v, i) => <label><input type="radio" name="version" value={v.key} checked={i === 0} /><span><strong>{v.name}</strong>{v.total}, {v.distance.toLowerCase()}</span></label>)}
+    </fieldset>
+  )}
+  <div id="drive-app" data-tour data-drives={JSON.stringify(player)} data-safety={safety}><button class="button start" disabled>Start drive</button></div>
+  {versions.map((v, i) => (
+    <dl class="facts" data-version={v.key} hidden={i > 0}>
+      <dt>Distance</dt><dd>{v.distance}</dd>
+      <dt>Time</dt><dd>{v.time}</dd>
+      <dt>Start</dt><dd>{drive.start}</dd>
+      <dt>End</dt><dd>{drive.end}{v.home && `, by ${v.home}`}</dd>
+      {drive.out && <><dt>Get out at</dt><dd>{drive.out}</dd></>}
+      {drive.rest && <><dt>Restrooms</dt><dd>{drive.rest}</dd></>}
+      {drive.goodFor && <><dt>Good for</dt><dd>{drive.goodFor}</dd></>}
+    </dl>
+  ))}
+  {drive.intro.map((t) => <p>{t}</p>)}
+  {drive.choose && <><h2>Which one should you choose?</h2>{drive.choose.map((why, i) => <><p><strong>Choose the {versions[i].name!.toLowerCase()} route if:</strong></p><ul class="why">{why.map((w) => <li>{w}</li>)}</ul></>)}</>}
+  <h2>Before you go</h2>
+  <dl class="facts tall">{drive.before.map(([k, t]) => <><dt>{k}</dt><dd><Linked text={['Price', 'Parking'].includes(k) && t.includes('$') ? `${t} Prices can change.` : t} /></dd></>)}</dl>
+  <p class="tip"><strong>Test route.</strong> Nobody has driven this route to check it yet. Follow the signs and closures you see on the road.</p>
+  {versions.map((v, i) => (
+    <div class="stack" data-version={v.key} hidden={i > 0}>
+      <h2>Stops{two && `: ${v.name!.toLowerCase()} route`}</h2>
+      <p class="quiet">{safety}</p>
+      <ol class="stops">
+        {v.stops.map((s) => (
+          <li>
+            <p class="step">{s.label}{s.action && <strong>{s.action}</strong>}</p>
+            <h3>{s.name}</h3>
+            {s.story.map((t) => <p>{t}</p>)}
+            {s.know && <p class="know"><strong>Good to know:</strong> {s.know}</p>}
+            {s.look && <p><strong>Look for:</strong> {s.look}</p>}
+            {s.next && <p><strong>Next:</strong> {s.next}</p>}
+            {s.see && <p><strong>See from the car:</strong> {s.see}</p>}
+            {s.where && <p class="quiet">{s.where}</p>}
+            <ul class="links"><li><a href={directions(s.at)}>Get directions<span class="sr"> to {s.name}</span></a></li>{s.more.map((m) => <li><a href={m.href}>{m.text}</a></li>)}</ul>
+          </li>
+        ))}
+      </ol>
+      <h2>Miles and minutes</h2>
+      <p class="quiet">Each line starts where the one above it ended. {drive.clock}</p>
+      <table>
+        <thead><tr><th scope="col">To</th><th scope="col">Miles</th><th scope="col">Drive</th>{v.times[0].arrive && <th scope="col">Arrive</th>}<th scope="col">Stop</th></tr></thead>
+        <tbody>{v.times.map((t) => <tr><th scope="row">{t.to}</th><td>{t.miles}</td><td>{t.drive}</td>{v.times[0].arrive && <td>{t.arrive}</td>}<td>{t.stop ?? 'End'}</td></tr>)}</tbody>
+      </table>
+      <h2>If you have more time</h2>
+      <ul class="extra">{[...more(), ...(v.key === 'long' ? more('long') : [])].map((m) => <li><p>{m.add}</p><p class="quiet">{m.time}.{m.note && ` ${m.note}`}</p>{m.links.length > 0 && <p>{m.links.flatMap(pageFor).map((l) => <a href={l.href}>{l.text}</a>)}</p>}</li>)}</ul>
+    </div>
+  ))}
+  <h2>If you have less time</h2>
+  <ul class="extra">{drive.less.map(([k, t]) => <li><p><strong>{k}{!/\?$/.test(k) && ':'}</strong> {t}</p></li>)}</ul>
+  <p class="quiet">Route lines: © OpenStreetMap contributors.</p>
+</Base>
+<script>
+  import { mount, unmount } from 'svelte';
+  import Walk from '../../components/Walk.svelte';
+  const el = document.getElementById('drive-app')!;
+  const drives = JSON.parse(el.dataset.drives!);
+  const radios = [...document.querySelectorAll<HTMLInputElement>('input[name=version]')];
+  let app: ReturnType<typeof mount> | undefined;
+  // The choice lives in the address, so a long drive can be shared and survives a reload.
+  function show(key: string) {
+    const i = Math.max(0, radios.findIndex((r) => r.value === key));
+    if (radios[i]) radios[i].checked = true;
+    if (radios.length) document.querySelectorAll<HTMLElement>('[data-version]').forEach((e) => (e.hidden = e.dataset.version !== radios[i].value));
+    if (app) unmount(app);
+    el.replaceChildren();
+    app = mount(Walk, { target: el, props: { walk: drives[i], safety: el.dataset.safety } });
+  }
+  radios.forEach((r) => r.addEventListener('change', () => { history.replaceState(history.state, '', `#${r.value}`); show(r.value); }));
+  show(location.hash.slice(1));
+</script>
+<style>
+  .start { width: 100%; }
+  .pick { border: 0; padding: 0; margin-inline: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; } .pick legend { padding: 0 0 0.5rem; font-weight: 800; }
+  .pick label { display: flex; gap: 0.625rem; align-items: flex-start; padding: 0.75rem; border: 2px solid var(--line); border-radius: 4px; background: var(--card); cursor: pointer; font-size: var(--small); line-height: 1.35; }
+  .pick label:has(:checked) { border-color: var(--bridge); } .pick label:has(:focus-visible) { outline: 3px solid var(--river); outline-offset: 2px; }
+  .pick input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--bridge); } .pick strong { display: block; font-size: var(--body); }
+  .stops { list-style: none; padding: 0; } .stops > li { padding-top: var(--s3); margin-top: var(--s3); border-top: 1px solid var(--line); }
+  .stops p { margin-top: 0.5rem; } .stops .step { margin: 0 0 0.25rem; font-weight: 800; color: var(--brick); font-size: var(--small); } .step strong { margin-left: 0.625rem; padding: 0.1rem 0.5rem; border-radius: 3px; background: var(--bridge); color: #fff; font-weight: 700; }
+  .know { border-left: 4px solid var(--sign); padding-left: 0.75rem; }
+  .tall { grid-template-columns: 1fr; gap: 0; } .tall dt:not(:first-child) { margin-top: 0.875rem; }
+  .why { padding-left: 1.1rem; } .extra { padding-left: 1.1rem; } .extra li { margin-top: 0.75rem; } .extra a { display: inline-block; padding: 0.4rem 0; margin-right: 1.25rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: var(--small); line-height: 1.3; } th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.5rem 0.5rem 0; border-bottom: 1px solid var(--line); } tbody th { font-weight: 600; }
+</style>

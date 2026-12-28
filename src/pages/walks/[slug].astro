@@ -7,7 +7,7 @@ const { walk } = Astro.props;
 <Base title={`${/walk|crawl/i.test(walk.title) ? walk.title : `${walk.title} walk`} | PDX Tour Guide`} description={`A free ${walk.distance} self-guided walk in Portland with ${walk.stops.length} stops: ${walk.summary}`}>
   <h1>{walk.title}</h1>
   <p class="lead">{walk.summary}</p>
-  <div id="walk-app" data-walk={JSON.stringify(walk)}><button class="button start" disabled>Start walk</button></div>
+  <div id="walk-app" data-tour data-walk={JSON.stringify(walk)}><button class="button start" disabled>Start walk</button></div>
   <dl class="facts">
     <dt>Distance</dt><dd>{walk.distance}</dd>
     <dt>Time</dt><dd>{walk.time}</dd>

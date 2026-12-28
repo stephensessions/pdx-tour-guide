@@ -47,5 +47,6 @@ const facts = [
   <CheckFirst name={p.name} where={area?.kind === 'region' ? `${p.area} ${['washington', 'vancouver'].includes(area.slug) ? 'Washington' : 'Oregon'}` : 'Portland Oregon'} at={p.at} official={p.official} more={beforeYouGo({ ...p, id: place.id, slug, body: `${place.body} ${Object.values(v).join(' ')}` })} />
   {near.length > 0 && <><h2>Nearby</h2><ul class="links">{near.map((n) => <li><a href={`/places/${n.id}/`}>{n.name}</a></li>)}</ul></>}
   {area && <p><a href={`/places/in/${area.slug}/`}>More places in {named ? area.full : 'this area'}</a></p>}
+  {place.id === 'mt-hood-scenic-loop' && <p><a href="/drives/gorge-mount-hood-loop-drive/">Drive this loop, stop by stop</a></p>}
   {p.eat && <p><a href="/restaurants/">Top 99 Portland Restaurants</a></p>}
 </Base>
