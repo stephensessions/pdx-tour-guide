@@ -6,7 +6,7 @@ at: [-122.708, 45.51872]
 area: Washington Park
 entry: Ticket needed
 setting: Outdoors
-tip: Book a timed ticket before you go. The garden is closed on Tuesdays.
+tip: Book a timed ticket before you go. The garden usually closes on Tuesdays.
 official: {label: The garden's website, url: 'https://japanesegarden.org/'}
 time_needed: 90 minutes to 2 hours
 best_time: Any season

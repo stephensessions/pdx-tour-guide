@@ -6,10 +6,10 @@ at: [-122.6834, 45.5162]
 area: Downtown
 entry: Ticket needed
 setting: Indoors
-tip: Visitors 17 and under get in free. So does everyone on the first Thursday of the month.
+tip: Visitors 17 and under get in free. Everyone usually does on the first Thursday of the month.
 official: {label: The museum's website, url: 'https://portlandartmuseum.org/'}
 time_needed: 2 to 3 hours
-best_time: A rainy day. Closed on Mondays.
+best_time: A rainy day. Usually closed on Mondays.
 getting_there: The Portland Streetcar stops at Art Museum. MAX light rail is about four blocks away.
 access: All galleries and restrooms are wheelchair accessible. Wheelchairs can be reserved.
 dogs: Service animals only

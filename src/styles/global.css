@@ -49,8 +49,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .stack > .facts { margin-top: var(--s2); }
 .links { padding-left: 1.1rem; } .links a { display: inline-block; padding: 0.5rem 0; }
 .tip { background: var(--sign); padding: 0.875rem 1rem; border-radius: 4px; }
-.sources { font-size: var(--small); color: var(--soft); border-top: 1px solid var(--line); padding-top: var(--s2); overflow-wrap: anywhere; }
-.sources ul { padding-left: 1.1rem; }
 
 .bar { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .bar a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.1rem; min-height: var(--bar); font-size: var(--small); font-weight: 600; color: var(--soft); text-decoration: none; }

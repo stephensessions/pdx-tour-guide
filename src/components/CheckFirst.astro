@@ -1,0 +1,10 @@
+---
+// The way to a place, and the note that details change. Without an official link, people get a web search.
+import type { Link } from '../data/live-links';
+interface Props { name: string; where: string; at?: number[]; official?: Link; more?: Link[] }
+const { name, where, at, official, more = [] } = Astro.props;
+const search = `https://www.google.com/search?q=${encodeURIComponent(`${name} ${where}`)}`;
+---
+<p>Times and details change. {official ? <>Check the official page before you go: <a href={official.url}>{official.label}</a>.</> : <>Check before you go: <a href={search}>search the web for {name}</a>.</>}</p>
+{more.length > 0 && <ul class="links">{more.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>}
+{at && <p><a class="button" href={`https://www.google.com/maps/dir/?api=1&destination=${at[1]},${at[0]}`}>Get directions</a></p>}

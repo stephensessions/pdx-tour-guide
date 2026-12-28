@@ -11,7 +11,7 @@ tip: Look up low tide and arrive an hour or more before it. Never turn your back
 official: {label: Cannon Beach visitor page, url: 'https://cannonbeach.org/things-to-do/beaches-and-parks/haystack-rock'}
 time_needed: 1 to 2 hours
 best_time: Low tide. June and July are best for puffins.
-getting_there: About 80 miles from Portland. The NorthWest POINT bus runs twice a day. Park at the Midtown public lot on Gower Street, a block from the beach.
+getting_there: About 80 miles from Portland. The NorthWest POINT bus also comes here. Park at the Midtown public lot on Gower Street, a block from the beach.
 access: Soft sand. A shop near the Midtown beach ramp rents beach wheelchairs.
 dogs: On a leash near the rock. Elsewhere on the beach, on a leash or under voice control.
 good_for: [children, wildlife, free things]

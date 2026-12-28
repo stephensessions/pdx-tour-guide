@@ -8,6 +8,8 @@ const checked = z.iso.date().optional();
 const line = z.string().refine((s) => !s.includes('[NEED'), 'has an unfilled gap').optional();
 const lines = z.array(z.string()).optional();
 
+const eat = { kind: z.string(), cuisine: z.string(), food: z.string(), opened: line, era: z.enum(['classic', 'established', 'newer']).optional() };
+
 const places = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/places' }),
   schema: z.object({
@@ -25,7 +27,16 @@ const places = defineCollection({
     when: line, // usual time of year, for yearly events
     time_needed: line, best_time: line, getting_there: line, access: line, dogs: line, look_for: line,
     good_for: lines, nearby: lines,
+    eat: z.object(eat).optional(), // also one of the Top 99 restaurants
     sources, checked,
   }).refine((p) => !p.sources === !p.checked, 'sources and checked go together'),
 });
-export const collections = { places };
+const restaurants = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/restaurants' }),
+  schema: z.object({
+    name: z.string(), summary: z.string().max(170), at: z.tuple([z.number(), z.number()]).optional(), area: z.string(), part: z.string(),
+    ...eat, food: z.string().optional(), surprise: z.boolean().optional(),
+    tip: line, official: z.object({ label: z.string(), url: z.url() }).optional(), sources, checked,
+  }),
+});
+export const collections = { places, restaurants };

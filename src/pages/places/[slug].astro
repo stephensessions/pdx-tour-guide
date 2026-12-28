@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Sources from '../../components/Sources.astro';
+import CheckFirst from '../../components/CheckFirst.astro';
+import { beforeYouGo } from '../../data/live-links';
 import { areas } from '../../data/areas';
 import { allPlaces } from '../../lib/places';
 import { getCollection, render } from 'astro:content';
@@ -19,7 +20,7 @@ const area = areas.find((a) => a.slug === slug);
 // "Wine country" and "the Gorge" read oddly after "in".
 const named = area && (area.kind === 'city' || ['vancouver', 'astoria', 'central-oregon', 'southern-oregon', 'eastern-oregon', 'washington'].includes(area.slug));
 const facts = [
-  ['Area', p.area], ['Usual time', p.when], ['Entry', p.entry === 'Varies' ? 'Cost varies' : p.entry], ['Setting', p.setting === 'Both' ? 'Indoors and outdoors' : p.setting],
+  ['Area', p.area], ['Kind', p.eat?.kind], ['Food', p.eat?.cuisine], ['Opened', p.eat?.opened], ['Usual time', p.when], ['Entry', p.entry === 'Varies' ? 'Cost varies' : p.entry], ['Setting', p.setting === 'Both' ? 'Indoors and outdoors' : p.setting],
   ['Time needed', p.time_needed], ['Best time', p.best_time], ['Good for', p.good_for && p.good_for.join(', ').replace(/^./, (c) => c.toUpperCase())],
 ].filter(([, v]) => v);
 const visit = [['Getting there', p.getting_there], ['Access', p.access], ['Dogs', p.dogs]].filter(([, v]) => v);
@@ -33,9 +34,8 @@ const visit = [['Getting there', p.getting_there], ['Access', p.access], ['Dogs'
   {p.tip && <p class="tip"><strong>Tip:</strong> {p.tip}</p>}
   <h2>Plan your visit</h2>
   <dl class="facts">{[...facts, ...visit].map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
-  {p.official ? <p>For today's hours and prices, see <a href={p.official.url}>{p.official.label}</a>.</p> : <p>Hours, prices and seasons change, so check before you go.</p>}
-  {p.at && <p><a class="button" href={`https://www.google.com/maps/dir/?api=1&destination=${p.at[1]},${p.at[0]}`}>Get directions</a></p>}
+  <CheckFirst name={p.name} where={area?.kind === 'region' ? `${p.area} ${['washington', 'vancouver'].includes(area.slug) ? 'Washington' : 'Oregon'}` : 'Portland Oregon'} at={p.at} official={p.official} more={beforeYouGo({ ...p, id: place.id, slug, body: place.body })} />
   {near.length > 0 && <><h2>Nearby</h2><ul class="links">{near.map((n) => <li><a href={`/places/${n.id}/`}>{n.name}</a></li>)}</ul></>}
   {area && <p><a href={`/places/in/${area.slug}/`}>More places in {named ? area.full : 'this area'}</a></p>}
-  {p.sources && p.checked && <Sources sources={p.sources} checked={p.checked} />}
+  {p.eat && <p><a href="/restaurants/">Top 99 Portland Restaurants</a></p>}
 </Base>

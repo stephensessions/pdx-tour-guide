@@ -5,6 +5,7 @@ import { areas, CITY, REGION, type Area } from '../data/areas';
 import type { Bounds } from './offline';
 import { createMap, Marker, NavigationControl, Popup } from './map';
 import type { Pin } from './pins';
+import { found } from './surprise';
 
 const PORTLAND = '#2f9e4f';
 const CLOSE = 8.7; // closer than this, the city shows as six parts. Further out, it is one shape among the other areas.
@@ -18,6 +19,9 @@ export function startAreaMap() {
   const section = box.dataset.section!;
   const pins: Pin[] = JSON.parse(box.dataset.pins!);
   const counts: Record<string, number> = JSON.parse(box.dataset.counts!);
+  const eats: Record<string, number> = JSON.parse(box.dataset.eats!);
+  const hundred = section === 'map' && found();
+  if (hundred) pins.push(hundred);
   const href = (a: Area) => `${location.pathname}#${a.slug}`;
   const say = (t: string) => { msg.textContent = t; msg.hidden = !t; };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -175,7 +179,8 @@ export function startAreaMap() {
       const about = Object.assign(document.createElement('a'), { href: `/neighborhoods/${picked.slug}/`, textContent: picked.kind === 'city' ? 'Neighborhoods' : 'About this area' });
       if (section === 'places') { places.className = 'button'; places.textContent = n === 1 ? 'See 1 place' : `See ${n} places`; }
       if (section === 'neighborhoods') { about.className = 'button'; if (picked.kind === 'city') about.textContent = 'Read the neighborhood guide'; }
-      card.replaceChildren(h, p, ...(section === 'map' ? [places, about] : section === 'places' ? [places] : [about]));
+      const eat = eats[picked.slug] ? [Object.assign(document.createElement('a'), { href: `/restaurants/?part=${picked.slug}`, textContent: eats[picked.slug] === 1 ? '1 place to eat' : `${eats[picked.slug]} places to eat` })] : [];
+      card.replaceChildren(h, p, ...(section === 'map' ? [places, ...eat, about] : section === 'places' ? [places] : [about]));
       h.focus();
     }
     box.style.setProperty('--lift', `${card.hidden ? 0 : card.offsetHeight}px`); // keeps the map credit above the card

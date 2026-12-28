@@ -8,6 +8,7 @@ part: south
 entry: Free to browse
 setting: Indoors
 tip: Ask for a table in the trolley, or one with a river view.
+eat: {kind: Restaurant, cuisine: Italian American, food: 'French, Italian and European', opened: '1969', era: classic}
 ---
 No spaghetti has ever been made on a factory scale here, unless you count Saturday night.
 

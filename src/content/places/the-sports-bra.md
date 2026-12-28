@@ -16,6 +16,7 @@ look_for: The framed jerseys on the walls.
 nearby: []
 sources: ['https://www.cbsnews.com/news/the-sports-bra-in-portland-exclusively-womens-sports', 'https://www.travelportland.com/culture/the-sports-bra/', 'https://en.wikipedia.org/wiki/The_Sports_Bra', 'https://www.pdxmonthly.com/eat-and-drink/2022/04/sports-bra-women-sports-bar-opens-portland']
 checked: '2026-12-23'
+eat: {kind: Sports bar, cuisine: 'Burgers, wings and Vietnamese-style ribs', food: Bars and pub food, opened: '2022', era: newer}
 ---
 In 2018, Jenny Nguyen and her friends watched one of the great endings in women's college basketball. They saw it in a crowded sports bar, with the sound off.
 

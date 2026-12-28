@@ -7,7 +7,7 @@ area: South of Bend
 region: central-oregon
 entry: Ticket needed
 setting: Indoors
-tip: It's 42 degrees in there. It was closed for the 2026 season, so check with the Forest Service for the reopening date.
+tip: It's 42 degrees in there. It closes in winter and sometimes for longer, so check with the Forest Service first.
 sources: ['https://en.wikipedia.org/wiki/Lava_River_Cave']
 checked: '2026-12-24'
 ---

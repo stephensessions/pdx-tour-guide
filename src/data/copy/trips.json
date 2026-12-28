@@ -7,7 +7,7 @@
   "pace": "Steady, with time to sit down",
   "car": "Not needed, apart from a ride up to Pittock Mansion if you'd like one",
   "best_time": "Any season. Roses bloom from late May.",
-  "day_notes": "Don't do day 2 on a Tuesday, when the Japanese garden is closed.",
+  "day_notes": "Don't do day 2 on a Tuesday, when the Japanese garden is usually closed.",
   "days": [
    {
     "title": "Downtown and the river",
@@ -49,7 +49,7 @@
   "pace": "One big thing a day",
   "car": "Not needed",
   "best_time": "Summer for the fountain, winter for ZooLights",
-  "day_notes": "OMSI is usually closed on Mondays outside summer. The tram doesn't run on Sundays.",
+  "day_notes": "OMSI is usually closed on Mondays outside summer. The tram usually doesn't run on Sundays.",
   "days": [
    {
     "title": "The zoo",
@@ -88,7 +88,7 @@
   "pace": "Steady",
   "car": "Not needed",
   "best_time": "Any season",
-  "day_notes": "Don't do day 2 on a Tuesday, when the Japanese garden is closed.",
+  "day_notes": "Don't do day 2 on a Tuesday, when the Japanese garden is usually closed.",
   "days": [
    {
     "title": "Downtown and the Pearl",
@@ -116,8 +116,8 @@
   "checked": "2026-12-23",
   "text": [
    "**Day 1.** Ride the MAX Red Line from the airport to Pioneer Courthouse Square. You've arrived, and nobody had to find parking. Walk or take the streetcar to the Pearl District, and end at Powell's.",
-   "**Day 2.** Bus 63 runs about once an hour from Pioneer Courthouse Square to the rose garden and the Japanese garden. Or take MAX to Washington Park and change to the free park shuttle. It also stops at Hoyt Arboretum, a park full of trees from around the world.",
-   "**Day 3.** Take MAX to Gateway Transit Center and board the Columbia Gorge Express. It goes to Multnomah Falls every day. In summer 2026, drivers needed a timed permit to park there. Bus riders didn't. Check the time of the last bus back before you leave."
+   "**Day 2.** Bus 63 runs from Pioneer Courthouse Square to the rose garden and the Japanese garden. Or take MAX to Washington Park and change to the free park shuttle. It also stops at Hoyt Arboretum, a park full of trees from around the world.",
+   "**Day 3.** Take MAX to Gateway Transit Center and board the Columbia Gorge Express. It goes to Multnomah Falls. In summer, drivers may need a timed permit to park there. Bus riders don't. Check the time of the last bus back before you leave."
   ]
  },
  {
@@ -152,7 +152,7 @@
   "text": [
    "**Day 1.** Browse at Powell's, where looking is free and leaving empty-handed is the hard part. Walk to the river. On a Saturday in season, the market will be there too. In the afternoon, take a bus to St. Johns and stand under the arches at Cathedral Park.",
    "**Day 2.** Start at the rose garden, which is free all year. Walk or take the free park shuttle to Hoyt Arboretum and ask for a trail map. Then head to Pittock Mansion. The house needs a ticket, but the grounds and the view don't.",
-   "**More ways to save.** The Portland Art Museum is free for everyone on the first Thursday of the month, and always free for visitors 17 and under. The lower gardens at The Grotto are free. On transit, tap the same card or phone all day, and you'll never pay more than the price of a day pass."
+   "**More ways to save.** The Portland Art Museum is usually free for everyone on the first Thursday of the month, and always free for visitors 17 and under. The lower gardens at The Grotto are free. On transit, tap the same card or phone all day, and you'll never pay more than the price of a day pass."
   ]
  },
  {
@@ -163,7 +163,7 @@
   "pace": "Slow and dry",
   "car": "Not needed",
   "best_time": "Whenever it's raining",
-  "day_notes": "The art museum is closed on Mondays, and OMSI usually is too.",
+  "day_notes": "The art museum and OMSI are usually closed on Mondays.",
   "days": [
    {
     "title": "Art, then books",
@@ -229,7 +229,7 @@
   "checked": "2026-12-23",
   "text": [
    "**Day 1.** Take the downtown walking tour, then get lost in Powell's. It's good practice for the forest.",
-   "**Day 2.** Drive east to Vista House for the view down the Columbia River Gorge. Go on to Multnomah Falls. In summer 2026, parking off I-84 there took a timed permit, so check before your trip.",
+   "**Day 2.** Drive east to Vista House for the view down the Columbia River Gorge. Go on to Multnomah Falls. In summer, parking off I-84 there may take a timed permit, so check before your trip.",
    "**Day 3.** Drive about 60 miles to Timberline Lodge, high on Mount Hood. You can look around without staying the night. Check the road conditions first, and carry chains in winter.",
    "**Day 4.** Stay in town and walk in Forest Park, starting at Lower Macleay. Look for the stone castle that was built as a public restroom. End the day at Cathedral Park, under the St. Johns Bridge.",
    "**Without a car:** buses go to Multnomah Falls and to Timberline Lodge. The Mount Hood trip has two changes, so allow most of a day."

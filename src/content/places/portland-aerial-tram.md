@@ -6,7 +6,7 @@ at: [-122.67113, 45.49927]
 area: South Waterfront
 entry: Ticket needed
 setting: Both
-tip: It doesn't run on Sundays or major holidays, and Hop transit cards don't work here. Buy a ticket online or at the station.
+tip: It usually doesn't run on Sundays or major holidays, and Hop transit cards don't work here. Buy a ticket online or at the station.
 official: {label: The tram's website, url: 'https://www.gobytram.com/'}
 time_needed: 30 minutes to 1 hour
 best_time: The middle of a clear weekday, or Saturday. Rush hour is crowded.

@@ -10,7 +10,7 @@ tip: Parking is paid and hard to find on sunny days. Take MAX to Washington Park
 official: {label: Portland Parks page, url: 'https://www.portland.gov/parks/washington-park-international-rose-test-garden'}
 time_needed: About 1 hour
 best_time: Late May to October, depending on the weather
-getting_there: MAX Red or Blue Line to Washington Park, then the free park shuttle (check its hours). Or bus 63 from Pioneer Courthouse Square, about once an hour.
+getting_there: MAX Red or Blue Line to Washington Park, then the free park shuttle (check its hours). Or bus 63 from Pioneer Courthouse Square.
 access: An accessible route runs from the parking lot along the main promenade to the top of the amphitheater. Accessible parking is on SW Rose Garden Way and SW Kingston Avenue.
 dogs: Allowed on a leash
 good_for: [free things, views, picnics]
@@ -27,4 +27,4 @@ There are now more than 10,000 bushes of about 650 kinds, and around 700,000 peo
 
 The numbered roses grow in the test beds. Elsewhere, find the Miniature Rose Garden, and the Shakespeare Garden, given by a local Shakespeare society in 1943. Along the Queens Walk, bronze plaques honor every Rose Festival queen since 1907. Concerts are sometimes held in the outdoor theater.
 
-From May to August, the garden stays closed until mid-morning every other Wednesday.
+On some mornings in the warmer months, the garden opens later than usual.

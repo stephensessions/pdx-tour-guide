@@ -84,7 +84,7 @@
    "The Gorge is 80 miles long and up to 4,000 feet deep, with Oregon on one side and Washington on the other. The Nez Perce, Umatilla, Warm Springs and Yakama tribes have treaty rights to fish the Columbia River, and their members still fish for salmon.",
    "Start at Vista House for the long view. Then see Multnomah Falls."
   ],
-  "trip": "Crown Point is about 25 miles from downtown Portland. The Columbia Gorge Express bus runs daily to Multnomah Falls.",
+  "trip": "Crown Point is about 25 miles from downtown Portland. The Columbia Gorge Express bus runs to Multnomah Falls.",
   "sources": [
    "https://www.fs.usda.gov/r06/columbiarivergorge/about-area",
    "https://critfc.org/member-tribes-overview/",
@@ -177,7 +177,8 @@
    "https://osfashland.org/en/company/our-history/ashland-festival.aspx",
    "https://www.osfashland.org/news-multimedia/news-announcements/2027-season-announcement",
    "https://en.wikipedia.org/wiki/Crater_Lake",
-   "https://en.wikipedia.org/wiki/Oregon_Caves_National_Monument_and_Preserve"
+   "https://en.wikipedia.org/wiki/Oregon_Caves_National_Monument_and_Preserve",
+   "https://en.wikipedia.org/wiki/Ashland,_Oregon"
   ]
  },
  "eastern-oregon": {
@@ -206,7 +207,10 @@
   "sources": [
    "https://en.wikipedia.org/wiki/Mount_Rainier_National_Park",
    "https://en.wikipedia.org/wiki/Seattle",
-   "https://en.wikipedia.org/wiki/Olympic_National_Park"
+   "https://en.wikipedia.org/wiki/Olympic_National_Park",
+   "https://en.wikipedia.org/wiki/Space_Needle",
+   "https://en.wikipedia.org/wiki/Pike_Place_Market",
+   "https://en.wikipedia.org/wiki/Museum_of_Flight"
   ]
  }
 }

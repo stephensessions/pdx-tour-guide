@@ -8,6 +8,7 @@ part: northeast
 entry: Free to browse
 setting: Indoors
 tip: The line moves faster than it looks.
+eat: {kind: Ice cream shop, cuisine: Ice cream, food: Bakeries and sweets, opened: '2011', era: established}
 ---
 At some point, someone here put turkey in ice cream, and people lined up for it.
 

@@ -8,6 +8,7 @@ part: southwest
 entry: Varies
 setting: Indoors
 tip: Book for dinner. The bar is easier, and it has the same kitchen.
+eat: {kind: Restaurant, cuisine: Northwest seafood, food: 'Steak, seafood and barbecue', opened: '1892', era: classic}
 ---
 Crawfish look like lobsters that never got the chance. Here, they've had their name on the building for a century.
 

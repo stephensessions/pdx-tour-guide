@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Sources from './Sources.astro';
 import type { Guide } from '../data/guides';
 interface Props { guide: Guide; description: string }
 const { guide, description } = Astro.props;
@@ -14,8 +13,8 @@ const { guide, description } = Astro.props;
       <h2>{s.heading}</h2>
       {s.text.map((t) => <p>{t}</p>)}
       {s.link && <p><a href={s.link.url}>{s.link.label}</a></p>}
+      {s.links && <ul class="links">{s.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>}
     </section>
   ))}
-  <Sources sources={guide.sources} checked={guide.checked} />
 </Base>
 <style>section { margin-top: var(--s3); }</style>

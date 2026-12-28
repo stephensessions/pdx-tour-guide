@@ -10,7 +10,7 @@ tip: Stand directly under the bridge and look along the row of arches. That view
 official: {label: Portland Parks page, url: 'https://www.portland.gov/parks/cathedral-park'}
 time_needed: 30 minutes to 1 hour
 best_time: Any season
-getting_there: Buses 4, 44 and 75 go to downtown St. Johns, a walk from the park. Routes changed in August 2026, so check TriMet first.
+getting_there: Buses 4, 44 and 75 go to downtown St. Johns, a walk from the park. Check TriMet for current routes.
 access: The city lists paved paths and an accessible restroom.
 dogs: There is an off-leash area. Use a leash elsewhere.
 good_for: [free things, photographs, dogs]

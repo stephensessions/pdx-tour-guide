@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import CheckFirst from '../../components/CheckFirst.astro';
+import { areas } from '../../data/areas';
+import { areaOf } from '../../lib/areas';
+import type { LngLat } from '../../lib/geo';
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() { return (await getCollection('restaurants')).map((r) => ({ params: { slug: r.id }, props: { r } })); }
+const { r } = Astro.props;
+const { data: p } = r;
+const { Content } = await render(r);
+const slug = p.at ? areaOf(p.name, p.at as LngLat, undefined, p.part) : p.part;
+const area = areas.find((a) => a.slug === slug)!;
+const facts = [['Area', p.area], ['Kind', p.kind], ['Food', p.cuisine], ['Opened', p.opened?.replace(/^(\d+s)$/, 'In the $1')]].filter(([, v]) => v);
+const pin = p.surprise && JSON.stringify({ name: p.name, text: p.summary, at: p.at, href: `/restaurants/${r.id}/`, kind: 'restaurant', area: slug });
+---
+<Base title={p.surprise ? 'Number 100 | PDX Tour Guide' : `${p.name} | PDX Tour Guide`} description={p.surprise ? 'There was one more.' : p.summary}>
+  <p class="crumb"><a href="/restaurants/">Top 99 Portland Restaurants</a></p>
+  <h1>{p.surprise && 'Number 100: '}{p.name}</h1>
+  <p class="lead">{p.summary}</p>
+  <Content />
+  {p.tip && <p class="tip"><strong>Tip:</strong> {p.tip}</p>}
+  <h2>Plan your visit</h2>
+  <dl class="facts">{facts.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
+  <CheckFirst name={p.name} where="Portland Oregon" at={p.at} official={p.official} />
+  <p><a href={`/restaurants/?part=${slug}`}>More places to eat in {area.full}</a></p>
+  {pin && <div id="found" data-pin={pin} hidden></div>}
+</Base>
+<script>
+  import { remember } from '../../lib/surprise';
+  const el = document.getElementById('found');
+  if (el) remember(el.dataset.pin!);
+</script>

@@ -7,6 +7,7 @@ area: Downtown
 part: southwest
 entry: Free to browse
 setting: Indoors
+eat: {kind: Bar, cuisine: Drinks and bar food, food: Bars and pub food, opened: '1902', era: classic}
 ---
 Look up. There are about a dozen motorcycles over your head, and they've been checked.
 

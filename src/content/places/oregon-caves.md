@@ -7,7 +7,7 @@ area: Cave Junction
 region: southern-oregon
 entry: Ticket needed
 setting: Both
-tip: It's 44 degrees inside, with low ceilings and more than 500 steps. Tours usually run from spring to fall. The hotel has been closed for repairs.
+tip: It's 44 degrees inside, with low ceilings and more than 500 steps. Tours usually run from spring to fall. Check whether the hotel is open.
 sources: ['https://en.wikipedia.org/wiki/Oregon_Caves_National_Monument_and_Preserve']
 checked: '2026-12-24'
 ---

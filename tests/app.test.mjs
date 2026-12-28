@@ -143,6 +143,34 @@ await test('all places list: filters hide empty areas', async () => {
   await context.close();
 });
 
+await test('Top 99 restaurants: filters, nearest first, and the surprise', async () => {
+  const { context, page } = await phone({ geolocation: SQUARE, permissions: ['geolocation'] });
+  await page.goto(SITE); await page.getByRole('link', { name: 'Top 99 Portland Restaurants' }).click();
+  const rows = page.locator('#eats > li:visible'); const n = () => rows.count();
+  assert.equal(await n(), 99); await shot(page, 'restaurants');
+  assert.ok(!/Rimsky|\bEater\b/.test(await page.locator('main').innerText()), 'the surprise is given away, or Eater is named');
+  await page.getByLabel('Part of the city').selectOption('northeast'); const ne = await n(); assert.ok(ne > 10 && ne < 99);
+  await page.getByLabel('Food').selectOption('Pizza'); const pizza = await n(); assert.ok(pizza > 0 && pizza < ne);
+  assert.equal(await page.locator('#count').innerText(), pizza === 1 ? '1 place' : `${pizza} places`);
+  await page.getByLabel('Part of the city').selectOption(''); await page.getByLabel('Food').selectOption('');
+  await page.getByRole('button', { name: 'Nearest first' }).click(); await page.getByText('99 places').waitFor();
+  const miles = (await page.locator('#eats .far').allInnerTexts()).map((t) => (/Right here/.test(t) ? 0 : parseFloat(t))).filter((x) => !Number.isNaN(x));
+  assert.ok(miles.length > 90 && miles.every((m, k) => !k || m >= miles[k - 1]), 'not nearest first');
+  await page.goto(`${SITE}/map/#southeast`); await page.getByRole('link', { name: /places to eat/ }).waitFor();
+  assert.equal(await page.locator('[aria-label*="Rimsky"]').count(), 0, 'the map gives the surprise away');
+  await page.getByRole('link', { name: /places to eat/ }).click(); await page.waitForURL('**/restaurants/?part=southeast');
+  assert.ok(await n() < 99);
+  for (const b of ['Give me a clue', 'Another clue', 'One more']) await page.getByRole('button', { name: b }).click();
+  await page.getByText('Keep an eye on your table.').waitFor(); await page.locator('#surprise').screenshot({ path: 'tests/shots/surprise.png' });
+  await page.getByRole('button', { name: 'All right, show me' }).click();
+  await page.getByRole('heading', { name: 'Number 100: Rimsky-Korsakoffee House' }).waitFor();
+  await page.getByRole('link', { name: 'Read its story' }).click(); await page.waitForURL('**/restaurants/number-100/'); await shot(page, 'number-100');
+  await page.goto(`${SITE}/restaurants/`); await page.getByText('You found number 100.').waitFor();
+  await page.goto(`${SITE}/map/#southeast`); await page.locator('[aria-label*="Rimsky"]').first().waitFor();
+  await page.goto(`${SITE}/restaurants/higgins/`); await page.screenshot({ path: 'tests/shots/restaurant.png', fullPage: true });
+  await context.close();
+});
+
 await test('all twelve walks open with their map and line', async () => {
   const slugs = pages.filter((p) => /^\/walks\/./.test(p)); assert.equal(slugs.length, 12);
   const { context, page } = await phone({ geolocation: SQUARE, permissions: ['geolocation'], reducedMotion: 'reduce' });
@@ -155,14 +183,14 @@ await test('all twelve walks open with their map and line', async () => {
   await context.close();
 });
 
-await test('Home shows all ten buttons without scrolling', async () => {
+await test('Home shows all eleven buttons without scrolling', async () => {
   for (const [w, h] of [[390, 844], [375, 667], [360, 640]]) {
     const { context, page } = await phone({ viewport: { width: w, height: h } });
     await page.goto(SITE);
     const boxes = await page.locator('.block').evaluateAll((els) => els.map((e) => ({ bottom: e.getBoundingClientRect().bottom, cut: e.scrollHeight > e.clientHeight + 2 || e.scrollWidth > e.clientWidth + 1 })));
     await shot(page, `home-${w}`);
     await context.close();
-    assert.equal(boxes.length, 10);
+    assert.equal(boxes.length, 11);
     assert.ok(Math.max(...boxes.map((b) => b.bottom)) <= h, `cut off at ${w}x${h}: ${Math.max(...boxes.map((b) => b.bottom))}`);
     assert.ok(boxes.every((b) => !b.cut), `label does not fit at ${w}x${h}`);
   }

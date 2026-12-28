@@ -1,10 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Sources from '../../components/Sources.astro';
 import { walks } from '../../data/walks';
 export function getStaticPaths() { return walks.map((walk) => ({ params: { slug: walk.slug }, props: { walk } })); }
 const { walk } = Astro.props;
-const sources = [...new Set(walk.stops.flatMap((s) => s.sources))];
 ---
 <Base title={`${/walk|crawl/i.test(walk.title) ? walk.title : `${walk.title} walk`} | PDX Tour Guide`} description={`A free ${walk.distance} self-guided walk in Portland with ${walk.stops.length} stops: ${walk.summary}`}>
   <h1>{walk.title}</h1>
@@ -26,7 +24,6 @@ const sources = [...new Set(walk.stops.flatMap((s) => s.sources))];
   <ol class="stops">
     {walk.stops.map((s) => <li><h3>{s.name}</h3>{s.story.map((t) => <p>{t}</p>)}{s.look && <p><strong>Look for:</strong> {s.look}</p>}{s.where && <p class="quiet">{s.where}</p>}</li>)}
   </ol>
-  <Sources sources={sources} checked={walk.checked} />
 </Base>
 <script>
   import { mount } from 'svelte';

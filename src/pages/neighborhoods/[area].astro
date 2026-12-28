@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import NeighborhoodList from '../../components/NeighborhoodList.astro';
 import PlaceRows from '../../components/PlaceRows.astro';
-import Sources from '../../components/Sources.astro';
 import { areas, checked } from '../../data/areas';
 import { neighborhoods } from '../../data/neighborhoods';
 import { areaOf } from '../../lib/areas';
@@ -20,5 +19,4 @@ const places = (await allPlaces()).filter((p) => p.slug === area.slug);
   <NeighborhoodList items={items} />
   <h2>Places to see</h2>
   <PlaceRows places={places} />
-  <Sources sources={[...new Set([...area.sources, ...items.flatMap((n) => n.sources)])]} checked={checked} />
 </Base>

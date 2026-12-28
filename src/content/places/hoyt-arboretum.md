@@ -11,7 +11,7 @@ official: {label: Hoyt Arboretum's website, url: 'https://www.hoytarboretum.org/
 time_needed: 1 to 2 hours
 best_time: Any season
 getting_there: MAX Red or Blue Line to Washington Park, then the free park shuttle (check its hours) or an uphill walk.
-access: The visitor center can suggest paved, accessible trails. The Bristlecone Pine Trail is closed until fall 2027 while it is made more accessible.
+access: The visitor center can suggest paved, accessible trails. Ask which ones are open.
 dogs: Welcome on a leash
 good_for: [free things, a quiet walk, without a car]
 look_for: The dawn redwood on Bray Lane, marked with a small sign.

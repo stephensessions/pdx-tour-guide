@@ -6,11 +6,11 @@ at: [-122.5964, 45.5111]
 area: Mount Tabor
 entry: Free
 setting: Outdoors
-tip: The park roads close to cars all day on Wednesdays, which makes it a lovely day to walk.
+tip: The park roads usually close to cars on Wednesdays, which makes it a lovely day to walk.
 official: {label: Portland Parks page, url: 'https://www.portland.gov/parks/mt-tabor-park'}
 time_needed: 1 to 2 hours
 best_time: A clear evening, for the view west over the city
-getting_there: By car, enter from SE Salmon Street. Roads are closed to cars on Wednesdays and overnight.
+getting_there: By car, enter from SE Salmon Street. Roads are usually closed to cars on Wednesdays and overnight.
 access: Paved paths lead to the summit. There's an accessible restroom at the top, accessible picnic tables and one van-accessible parking space. The path to the play area has a moderate slope.
 dogs: On a leash, with a separate off-leash area
 good_for: [views, children, a picnic]

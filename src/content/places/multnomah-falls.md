@@ -7,11 +7,11 @@ area: Columbia River Gorge
 region: gorge
 entry: Free
 setting: Outdoors
-tip: In summer 2026, parking off I-84 took a timed permit. Check before you drive. A bus from Portland avoids that.
+tip: In summer, you may need a timed permit to park off I-84. Check before you drive. A bus from Portland avoids that.
 official: {label: Forest Service page, url: 'https://www.fs.usda.gov/r06/columbiarivergorge/recreation/multnomah-falls'}
 time_needed: 30 minutes for the view, 2 hours to hike to the top
 best_time: Winter and spring, when the most water comes down. Go early in the day.
-getting_there: The Columbia Gorge Express bus runs daily from Gateway Transit Center in Portland. By car, use I-84 Exit 31. Don't enter if the barriers are down, because the lot is full.
+getting_there: The Columbia Gorge Express bus runs from Gateway Transit Center in Portland. By car, use I-84 Exit 31. Don't enter if the barriers are down, because the lot is full.
 access: The lower viewing plaza and lodge are wheelchair accessible, and an elevator serves the restaurant. The trail is steep.
 dogs: Allowed on a leash
 good_for: [views, children, without a car]

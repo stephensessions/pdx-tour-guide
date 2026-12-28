@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import RestaurantRow from '../../components/RestaurantRow.astro';
+import { areas } from '../../data/areas';
+import { allPlaces } from '../../lib/places';
+import { ERAS, SURPRISE, restaurants } from '../../lib/restaurants';
+const list = await restaurants();
+const parts = areas.filter((a) => list.some((r) => r.slug === a.slug));
+const foods = [...new Set(list.map((r) => r.food))].sort();
+const places = await allPlaces();
+const carts = ['hawthorne-asylum-food-carts', 'portland-mercado', 'cart-blocks'].map((id) => { const p = places.find((x) => x.id === id); if (!p) throw new Error(`No place called ${id}.`); return p; });
+---
+<Base title="Top 99 Portland Restaurants | PDX Tour Guide" description="99 places to eat and drink in Portland, Oregon, old and new: food carts, diners, bakeries, noodles, pizza and more. Filter by part of the city and type of food.">
+  <h1>Top 99 Portland Restaurants</h1>
+  <p class="lead">Here are 99 places to eat and drink in Portland, old and new, in no particular order. Restaurants change, so check the official page before you go. Yes, 99. We know what comes next.</p>
+  <form id="filters" autocomplete="off">
+    <label>Part of the city <select name="part"><option value="">Anywhere</option>{parts.map((a) => <option value={a.slug}>{a.full}</option>)}</select></label>
+    <label>Food <select name="food"><option value="">Anything</option>{foods.map((f) => <option>{f}</option>)}</select></label>
+    <label>Old or new <select name="era"><option value="">Both</option>{Object.entries(ERAS).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+  </form>
+  <p class="tools"><span id="count" role="status">99 places</span> <button id="near" type="button" hidden>Nearest first</button></p>
+  <ul class="list" id="eats">{list.map((r) => <RestaurantRow r={r} />)}</ul>
+  <section id="surprise" aria-label="One more" data-page={`/restaurants/${SURPRISE}/`}>
+    <h2 tabindex="-1">That was 99.</h2>
+    <p>There's one more. It asked us not to make a fuss.</p>
+    <p class="act"><a class="button" href={`/restaurants/${SURPRISE}/`}>Show me</a></p>
+  </section>
+  <h2>Food carts, all together</h2>
+  <ul class="list">{carts.map((p) => <li><a class="row" href={`/places/${p.id}/`}><strong>{p.name}</strong>{p.summary}<br /><span class="quiet">{p.area}.</span></a></li>)}</ul>
+</Base>
+<script>
+  import { startRestaurants } from '../../lib/restaurant-list';
+  startRestaurants();
+</script>
+<style>
+  form { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.625rem; margin-top: var(--s3); }
+  label { font-weight: 700; font-size: var(--small); display: grid; gap: 0.2rem; }
+  select { width: 100%; min-height: 2.75rem; padding: 0 0.5rem; font: inherit; font-weight: 500; color: var(--ink); background: var(--card); border: 1px solid var(--soft); border-radius: 4px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 2.75rem; }
+  .tools button { min-height: 2.75rem; padding: 0.25rem 0.875rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--bridge); font-weight: 700; font-size: var(--small); }
+  #surprise { margin: var(--s4) 0; padding: 1.25rem 1rem; background: var(--bridge); color: #fff; border-radius: 4px; }
+  #surprise h2 { color: #fff; margin: 0; } #surprise h2:focus { outline: none; }
+  #surprise :global(.act) { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; margin-top: 1rem; }
+  #surprise :global(.act .button) { background: var(--sign); color: var(--ink); border: 0; }
+  #surprise :global(.act .plain) { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; color: #fff; text-decoration: underline; text-underline-offset: 0.15em; font-size: var(--small); }
+  #surprise :global(:focus-visible) { outline-color: var(--sign); }
+</style>

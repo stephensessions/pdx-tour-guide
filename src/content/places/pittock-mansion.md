@@ -9,7 +9,7 @@ setting: Both
 tip: The grounds and viewpoint are free. You only need a ticket to go inside the house.
 official: {label: Pittock Mansion's website, url: 'https://pittockmansion.org/'}
 time_needed: About 1 hour for the house, 30 minutes for the view
-best_time: A clear day. The house closes for part of January.
+best_time: A clear day. The house usually closes for a while in winter.
 getting_there: Bus 20 stops on West Burnside, about half a mile downhill. The main lot is paid, and gravel pullouts on Pittock Drive are free.
 access: Partly accessible. The 1914 elevator is run by staff and fits manual wheelchairs only. Strollers must be left with staff.
 dogs: On a leash in the grounds. Service animals only inside.

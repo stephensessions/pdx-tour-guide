@@ -3,6 +3,7 @@
 import type { Pin } from '../lib/pins';
 import { areas } from '../data/areas';
 import { allPlaces } from '../lib/places';
+import { restaurants } from '../lib/restaurants';
 interface Props {
   title: string; prompt: string;
   /** Where an area's list page is. The area's slug is added to the end. */
@@ -14,6 +15,8 @@ interface Props {
 const { title, prompt, to, section, list, pins } = Astro.props;
 const counts: Record<string, number> = {};
 for (const p of await allPlaces()) if (p.slug) counts[p.slug] = (counts[p.slug] ?? 0) + 1;
+const eats: Record<string, number> = {};
+if (section === 'map') for (const r of await restaurants()) eats[r.slug] = (eats[r.slug] ?? 0) + 1;
 ---
 <link rel="preload" as="fetch" href="https://tiles.openfreemap.org/planet" crossorigin />
 <div class="chooser">
@@ -22,7 +25,7 @@ for (const p of await allPlaces()) if (p.slug) counts[p.slug] = (counts[p.slug] 
     <p id="prompt">{prompt}</p>
   </header>
   <div class="frame">
-    <div id="map" data-to={to} data-section={section} data-pins={JSON.stringify(pins)} data-counts={JSON.stringify(counts)} data-prompt={prompt}>
+    <div id="map" data-to={to} data-section={section} data-pins={JSON.stringify(pins)} data-counts={JSON.stringify(counts)} data-eats={JSON.stringify(eats)} data-prompt={prompt}>
       <!-- Works before the map loads, without scripts, and where maps cannot be drawn. -->
       <nav id="no-map" aria-label="Areas">
         <p id="no-map-note">The map is loading. You can also pick an area here.</p>

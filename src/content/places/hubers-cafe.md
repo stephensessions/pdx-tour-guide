@@ -15,6 +15,7 @@ look_for: The stained-glass skylight, once the coffee has stopped burning.
 nearby: []
 sources: ['https://www.oregonencyclopedia.org/articles/hubers/']
 checked: '2026-12-23'
+eat: {kind: Restaurant and bar, cuisine: Roast turkey and Spanish coffee, food: American and Northwest, opened: '1879', era: classic}
 ---
 In 1894 the river flooded downtown Portland, and Huber's went on serving food from a rowboat.
 

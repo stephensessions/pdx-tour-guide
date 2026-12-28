@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import NeighborhoodList from '../../components/NeighborhoodList.astro';
-import Sources from '../../components/Sources.astro';
 import { neighborhoods, checked } from '../../data/neighborhoods';
 import { areas } from '../../data/areas';
 ---
@@ -11,5 +10,4 @@ import { areas } from '../../data/areas';
   <NeighborhoodList items={neighborhoods} />
   <h2>Beyond Portland</h2>
   <ul class="list">{areas.filter((a) => a.kind === 'region').map((a) => <li><a class="row" href={`/neighborhoods/${a.slug}/`}><strong>{a.full}</strong>{a.trip}</a></li>)}</ul>
-  <Sources sources={[...new Set(neighborhoods.flatMap((n) => n.sources))]} checked={checked} />
 </Base>

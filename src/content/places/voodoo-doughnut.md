@@ -8,6 +8,7 @@ part: southwest
 entry: Free to browse
 setting: Indoors
 tip: The line is shortest early in the morning.
+eat: {kind: Doughnut shop, cuisine: Doughnuts, food: Bakeries and sweets, opened: '2003', era: established}
 ---
 You can get married here. It's a doughnut shop, and it's legal.
 
