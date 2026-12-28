@@ -14,4 +14,5 @@ if (!places.length) throw new Error(`${area.full} has no places, so its page wou
   {area.trip && <p class="lead">{area.trip}</p>}
   <PlaceRows places={places} />
   <p><a href={`/neighborhoods/${area.slug}/`}>{area.kind === 'city' ? `Neighborhoods in ${area.full}` : `About ${area.full === 'Wine country' ? 'wine country' : area.full}`}</a></p>
+  <p class="quiet"><a href="/photo-credits/">Photo credits</a></p>
 </Base>

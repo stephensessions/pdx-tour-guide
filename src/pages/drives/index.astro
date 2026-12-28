@@ -1,4 +1,6 @@
 ---
+import { draw, northUp } from '../../lib/route-art';
+import Thumb from '../../components/Thumb.astro';
 import Base from '../../layouts/Base.astro';
 import { drives, intro, note } from '../../data/drives';
 ---
@@ -7,7 +9,7 @@ import { drives, intro, note } from '../../data/drives';
   <p class="lead">{intro}</p>
   <ul class="list">
     {drives.map((d) => (
-      <li><a class="row" href={`/drives/${d.slug}/`}><strong>{d.title}</strong>{d.summary}{d.versions.map((v) => <><br /><span class="quiet">{v.name ? `${v.name}: ${v.distance.toLowerCase()}, ${v.total!.toLowerCase()}.` : `${v.distance}. ${v.time.split(':')[0]}, with stops.`}</span></>)}</a></li>
+      <li><a class="row pic" href={`/drives/${d.slug}/`}><Thumb icon="drive" tone="river" art={draw(d.versions.at(-1)!.route, [], northUp, 80)} /><span class="words"><strong>{d.title}</strong>{d.summary}{d.versions.map((v) => <><br /><span class="quiet">{v.name ? `${v.name}: ${v.distance.toLowerCase()}, ${v.total!.toLowerCase()}.` : `${v.distance}. ${v.time.split(':')[0]}, with stops.`}</span></>)}</span></a></li>
     ))}
   </ul>
   <p class="tip">{note}</p>

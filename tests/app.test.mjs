@@ -33,6 +33,8 @@ const tile = (z, x, y) => {
 };
 let mapRequests = 0, airplane = false;
 async function fakeMap(context) {
+  // Photos come from Wikimedia. Here each one is a plain drawing.
+  await context.route(/^https:\/\/(thumb|upload)\.wikimedia\.org\//, (route) => (airplane ? route.abort('internetdisconnected') : route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="330" height="220"><rect width="330" height="220" fill="#8fb7cc"/><path d="M0 220 110 70l70 90 50-50 100 110z" fill="#3c6e57"/></svg>' })));
   await context.route('https://tiles.openfreemap.org/**', (route) => {
     if (airplane) return route.abort('internetdisconnected');
     mapRequests++;
@@ -674,6 +676,30 @@ await test('drive times: driving, plus 5 minutes at each timed stop and nothing 
     assert.ok(Math.abs(mins(v.time.split(':')[0]) - sum) <= 5, `${d.slug} ${v.key}: says ${v.time}, adds up to ${sum}`);
     const end = v.times.at(-1).arrive; if (end) { const [h, m] = end.split(':').map(Number); const start = d.versions.length > 1 ? 7 : 8; assert.equal(((h + 12) * 60 + m) - start * 60, sum, `${d.slug} ${v.key} ends at ${end}`); }
   }
+});
+
+await test('lists show a picture beside every item, an icon when a photo cannot load, and credit every photo', async () => {
+  const { context, page } = await phone();
+  for (const [p, n, photosAtLeast] of [['/walks/', 12, 0], ['/drives/', 3, 0], ['/trips/', 6, 6], ['/neighborhoods/', 29, 27], ['/restaurants/', 102, 75], ['/places/in/southwest/', 10, 8], ['/events/', 10, 5], ['/places/all/', 500, 440]]) {
+    await page.goto(SITE + p);
+    const got = await page.evaluate(() => ({ rows: document.querySelectorAll('.list .row').length, thumbs: document.querySelectorAll('.list .row > .thumb').length, photos: document.querySelectorAll('.thumb img').length, sizes: [...new Set([...document.querySelectorAll('.list .thumb')].filter((e) => e.offsetWidth).map((e) => `${e.offsetWidth}x${e.offsetHeight}`))], loose: [...document.querySelectorAll('.thumb img')].filter((i) => i.alt !== '' || i.loading !== 'lazy').length }));
+    assert.ok(got.rows >= n && got.thumbs === got.rows && got.photos >= photosAtLeast && got.sizes.length === 1 && !got.loose, `${p}: ${JSON.stringify(got)}`);
+    await page.waitForTimeout(400); await shot(page, `list${p.replace(/\//g, '-')}`);
+  }
+  await page.setViewportSize({ width: 1000, height: 800 }); await page.goto(`${SITE}/restaurants/`); await page.waitForTimeout(400); await shot(page, 'list-wide');
+  await context.close();
+  const off = await phone({ serviceWorkers: 'block' });
+  await off.context.route(/wikimedia\.org/, (r) => r.fulfill({ status: 404, body: '' }));
+  const before = problems.length;
+  await off.page.goto(`${SITE}/restaurants/`); await off.page.waitForTimeout(600); assert.ok(await off.page.locator('.thumb img[hidden]').count() > 3, 'a broken photo still shows'); assert.equal(await off.page.locator('#eats .thumb').first().locator('img').isVisible(), false); await shot(off.page, 'list-no-photos'); await off.context.close();
+  problems.splice(before);
+  const photos = JSON.parse(readFileSync('src/data/photos.json', 'utf8')), credits = readFileSync('dist/photo-credits/index.html', 'utf8');
+  assert.equal((credits.match(/commons\.wikimedia\.org\/wiki\/File:/g) ?? []).length, Object.keys(photos).length);
+  for (const [k, p] of Object.entries(photos)) {
+    assert.ok(!/portlandia|number-100/.test(k), k);
+    assert.ok(/^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\//.test(p.src) && p.license && (!p.license.startsWith('CC BY') || (p.by && p.terms)), `${k} has no proper credit`);
+  }
+  assert.doesNotMatch(credits, /Rimsky|number-100/);
 });
 
 await test('review fixes: pop-ups close, the walk can be started from its circle, Back needs one press', async () => {

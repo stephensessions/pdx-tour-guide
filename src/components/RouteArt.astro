@@ -1,0 +1,9 @@
+---
+import type { Art } from '../lib/route-art';
+interface Props { art: Art; class?: string; fit?: string; ground?: string }
+const { art, fit = 'xMidYMid meet', ground = '#17483a', class: name } = Astro.props;
+---
+<svg class={name} viewBox={art.box} preserveAspectRatio={fit} aria-hidden="true">
+  <polyline points={art.line} fill="none" stroke="#f4bd3a" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  {art.dots.map(([x, y]) => <circle cx={x} cy={y} r="2.800" fill={ground} stroke="#f4bd3a" stroke-width="1.600" />)}
+</svg>

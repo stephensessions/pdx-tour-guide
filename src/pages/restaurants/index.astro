@@ -1,4 +1,5 @@
 ---
+import Thumb from '../../components/Thumb.astro';
 import Base from '../../layouts/Base.astro';
 import RestaurantRow from '../../components/RestaurantRow.astro';
 import { areas } from '../../data/areas';
@@ -26,7 +27,8 @@ const carts = ['hawthorne-asylum-food-carts', 'portland-mercado', 'cart-blocks']
     <p class="act"><a class="button" href={`/restaurants/${SURPRISE}/`}>Show me</a></p>
   </section>
   <h2>Food carts, all together</h2>
-  <ul class="list">{carts.map((p) => <li><a class="row" href={`/places/${p.id}/`}><strong>{p.name}</strong>{p.summary}<br /><span class="quiet">{p.area}.</span></a></li>)}</ul>
+  <ul class="list">{carts.map((p) => <li><a class="row pic" href={`/places/${p.id}/`}><Thumb of={`places/${p.id}`} icon="eat" /><span class="words"><strong>{p.name}</strong>{p.summary}<br /><span class="quiet">{p.area}.</span></span></a></li>)}</ul>
+  <p class="quiet"><a href="/photo-credits/">Photo credits</a></p>
 </Base>
 <script>
   import { startRestaurants } from '../../lib/restaurant-list';

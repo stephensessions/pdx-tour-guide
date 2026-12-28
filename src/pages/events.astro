@@ -1,4 +1,5 @@
 ---
+import Thumb from '../components/Thumb.astro';
 import Base from '../layouts/Base.astro';
 import { events } from '../data/events';
 import { eventsLive } from '../data/live-links';
@@ -18,19 +19,20 @@ const day = (d: string, year = false) => new Date(`${d}T12:00:00Z`).toLocaleDate
   <ul class="list" id="later">
     {shown.map((e) => (
       <li data-start={e.dates!.start} data-end={e.dates!.end}>
-        <a class="row" href={e.url}><strong>{e.name}</strong>
+        <a class="row pic" href={e.url}><Thumb of={e.photo} icon="events" /><span class="words"><strong>{e.name}</strong>
           {day(e.dates!.start, true)}{e.dates!.end !== e.dates!.start && ` to ${day(e.dates!.end)}`}{e.dates!.note && `, ${e.dates!.note}`}<br />
-          {e.about} <span class="quiet">{e.where}.{e.free && ' Free.'}</span></a>
+          {e.about} <span class="quiet">{e.where}.{e.free && ' Free.'}</span></span></a>
       </li>
     ))}
   </ul>
   <h2>Every year</h2>
   <p>These come back each year. We give the usual time, so check the dates before you plan around one.</p>
-  <ul class="list">{yearly.map((p) => <li><a class="row" href={`/places/${p.id}/`}><strong>{p.name}</strong>{p.when}<br /><span class="quiet">{p.area}.</span></a></li>)}</ul>
+  <ul class="list">{yearly.map((p) => <li><a class="row pic" href={`/places/${p.id}/`}><Thumb of={`places/${p.id}`} icon="events" /><span class="words"><strong>{p.name}</strong>{p.when}<br /><span class="quiet">{p.area}.</span></span></a></li>)}</ul>
   <h2>Games, shows and everything else</h2>
   <p>Times and details change. These pages are kept up to date by the people who run them.</p>
   <ul class="links">{eventsLive.map((l) => <li><a href={l.url}>{l.label}</a></li>)}</ul>
   <p class="quiet">Dates above last checked {day(updated, true)}. Plans change, so look at the event's own page before you go.</p>
+  <p class="quiet"><a href="/photo-credits/">Photo credits</a></p>
 </Base>
 <script>
   // Sort events by today's date in Portland, wherever the visitor is.

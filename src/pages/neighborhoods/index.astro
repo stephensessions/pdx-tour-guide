@@ -1,4 +1,5 @@
 ---
+import Thumb from '../../components/Thumb.astro';
 // A plain list, never a map (Stephen, 2026-12-27). Portland first, then everywhere else, nearest first.
 import Base from '../../layouts/Base.astro';
 import { areas, OUTWARD } from '../../data/areas';
@@ -14,12 +15,13 @@ const beyond = OUTWARD.map((slug) => areas.find((a) => a.slug === slug)!);
   {parts.map((a) => (
     <section>
       <h3><a href={`/neighborhoods/${a.slug}/`}>{a.full}</a></h3>
-      <ul class="list">{neighborhoods.filter((n) => areaOf(n.name, n.at) === a.slug).map((n) => <li><a class="row" href={`/neighborhoods/${a.slug}/#${anchor(n.name)}`}><strong>{n.name}</strong>{n.sentence}</a></li>)}</ul>
+      <ul class="list">{neighborhoods.filter((n) => areaOf(n.name, n.at) === a.slug).map((n) => <li><a class="row pic" href={`/neighborhoods/${a.slug}/#${anchor(n.name)}`}><Thumb of={`neighborhoods/${n.name}`} icon="hood" /><span class="words"><strong>{n.name}</strong>{n.sentence}</span></a></li>)}</ul>
     </section>
   ))}
   <h2>Beyond Portland</h2>
   <p>Nearest first.</p>
-  <ul class="list" id="beyond">{beyond.map((a) => <li><a class="row" href={`/neighborhoods/${a.slug}/`}><strong>{a.full}</strong>{a.trip}</a></li>)}</ul>
+  <ul class="list" id="beyond">{beyond.map((a) => <li><a class="row pic" href={`/neighborhoods/${a.slug}/`}><Thumb of={`areas/${a.slug}`} icon="map" /><span class="words"><strong>{a.full}</strong>{a.trip}</span></a></li>)}</ul>
+  <p class="quiet"><a href="/photo-credits/">Photo credits</a></p>
 </Base>
 <style>
   h2 { margin-top: var(--s4); } section { margin-top: var(--s3, 1.25rem); }

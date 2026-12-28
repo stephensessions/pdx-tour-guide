@@ -17,6 +17,7 @@ const groups = [...areas.map((a) => ({ id: a.slug, title: a.full, places: places
   </fieldset>
   <nav aria-label="Jump to an area"><ul class="jump">{groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}</ul></nav>
   {groups.map((g) => <section id={g.id}><h2>{g.title}</h2><PlaceRows places={g.places} /></section>)}
+  <p class="quiet"><a href="/photo-credits/">Photo credits</a></p>
 </Base>
 <script>
   const groups = document.querySelectorAll<HTMLElement>('#main section');

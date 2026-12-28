@@ -1,4 +1,6 @@
 ---
+import { draw, northUp } from '../../lib/route-art';
+import Thumb from '../../components/Thumb.astro';
 import Base from '../../layouts/Base.astro';
 import { walks } from '../../data/walks';
 ---
@@ -7,7 +9,7 @@ import { walks } from '../../data/walks';
   <p class="lead">Pick a walk and go at your own pace. Each stop has a story.</p>
   <ul class="list">
     {walks.map((w) => (
-      <li><a class="row" href={`/walks/${w.slug}/`}><strong>{w.title}</strong>{w.summary}<br /><span class="quiet">{w.distance}, {w.stops.length} stops. {w.time}.</span></a></li>
+      <li><a class="row pic" href={`/walks/${w.slug}/`}><Thumb icon="walk" tone="bridge" art={draw(w.route, w.stops.map((s) => s.at), northUp, 80)} /><span class="words"><strong>{w.title}</strong>{w.summary}<br /><span class="quiet">{w.distance}, {w.stops.length} stops. {w.time}.</span></span></a></li>
     ))}
   </ul>
 </Base>

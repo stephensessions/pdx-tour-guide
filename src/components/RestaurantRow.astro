@@ -1,8 +1,9 @@
 ---
+import Thumb from './Thumb.astro';
 import type { restaurants } from '../lib/restaurants';
 type R = Awaited<ReturnType<typeof restaurants>>[number];
 const { r } = Astro.props as { r: R };
 ---
 <li data-part={r.slug} data-food={r.food} data-era={r.era} data-at={r.at?.join()}>
-  <a class="row" href={r.href}><strong>{r.name}</strong>{r.summary}<br /><span class="quiet">{r.area}. {r.cuisine}.{r.opened && ` Since ${r.opened.replace(/^(\d+s)$/, 'the $1')}.`}<span class="far"></span></span></a>
+  <a class="row pic" href={r.href}><Thumb of={r.href.slice(1, -1)} icon="eat" /><span class="words"><strong>{r.name}</strong>{r.summary}<br /><span class="quiet">{r.area}. {r.cuisine}.{r.opened && ` Since ${r.opened.replace(/^(\d+s)$/, 'the $1')}.`}<span class="far"></span></span></span></a>
 </li>

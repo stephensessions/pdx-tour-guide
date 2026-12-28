@@ -1,0 +1,20 @@
+---
+// The picture beside an item in a list. The icon sits underneath, so it shows if there's no photo or no signal.
+import Icon from './Icon.astro';
+import RouteArt from './RouteArt.astro';
+import { photo } from '../lib/photos';
+import type { Art } from '../lib/route-art';
+interface Props { of?: string; icon: string; art?: Art; tone?: 'park' | 'bridge' | 'river' }
+const { of, icon, art, tone = 'park' } = Astro.props;
+const p = of ? photo(of) : undefined;
+---
+<span class:list={['thumb', tone]}>
+  {art ? <RouteArt art={art} ground={tone === 'river' ? '#1d5472' : '#17483a'} /> : <Icon name={icon} size={36} />}
+  {p && <img src={p.src} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" />}
+</span>
+<script>
+  // A photo that can't load steps aside for the icon underneath.
+  const drop = (img: HTMLImageElement) => { if (img.closest('.thumb')) img.hidden = true; };
+  document.addEventListener('error', (e) => { if (e.target instanceof HTMLImageElement) drop(e.target); }, true);
+  document.querySelectorAll<HTMLImageElement>('.thumb img').forEach((img) => { if (img.complete && !img.naturalWidth && img.currentSrc) drop(img); });
+</script>
