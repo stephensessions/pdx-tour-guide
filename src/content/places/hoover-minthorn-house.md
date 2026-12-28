@@ -8,7 +8,8 @@ region: wine-country
 entry: Ticket needed
 setting: Indoors
 tip: It's open on certain days only, so check ahead.
+visit: {parking: Free street parking., timing: 'Usually open on certain afternoons, 1 to 4 p.m.', address: '115 S River St, Newberg', price: 'About $7.50 for adults, $5 for seniors and students', phone: 503-538-6629}
 ---
-Herbert Hoover arrived in Newberg at 11 and was introduced to pears. He'd never had one. He ate as many as he could, and learned about pears.
+The Hoover-Minthorn House is a small museum in Newberg, in the 1881 house where President Herbert Hoover lived as a boy. Hoover arrived here at 11 and was introduced to pears. He'd never had one. He ate as many as he could, and learned about pears.
 
-Hoover's parents had died, and he was sent across the country to live with his uncle, Dr. Henry Minthorn. He was here from 1885 to 1889. He went to the Quaker school, did a great many chores and later became the 31st president. The white house was built in 1881, and it's now a small museum with his bedroom furniture and a pear tree or two in the garden.
+Hoover's parents had died, and he was sent across the country to live with his uncle, Dr. Henry Minthorn. He was here from 1885 to 1889. He went to the Quaker school, did a great many chores and later became the 31st president. The museum has his bedroom furniture, and a pear tree or two in the garden.

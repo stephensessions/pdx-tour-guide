@@ -18,8 +18,9 @@ look_for: The names of settler families, carved into stone panels inside.
 nearby: [multnomah-falls]
 sources: ['https://stateparks.oregon.gov/park_150.php', 'https://sos.oregon.gov/archives/exhibits/columbia-river-highway/Pages/history-vista-house.aspx', 'https://vistahouse.com/accessibility/']
 checked: '2026-12-23'
+visit: {parking: 'At the building, with a day-use permit you can buy there.', bring: A windproof jacket., timing: The viewpoint is open every day in daylight. The building opens daily in the warmer months and on some days in winter., address: '40700 Historic Columbia River Highway, Corbett', price: Free to go in. Parking is $10 a day for Oregon cars and $12 for others., phone: 503-344-1368}
 ---
-When the wind here reaches 50 miles an hour, Vista House closes. Hold on to your hat, your map and your car door.
+Vista House is a round stone building from 1918 on a cliff high above the Columbia River, with the most famous view in the Gorge. When the wind here reaches 50 miles an hour, Vista House closes. Hold on to your hat, your map and your car door.
 
 The building is a rest stop, though it doesn't look like one. It has eight sides, marble floors and stained glass windows. Architect Edgar Lazarus designed it for people driving the new Columbia River Highway.
 

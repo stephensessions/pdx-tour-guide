@@ -18,8 +18,9 @@ look_for: The time capsule at the Battleship Oregon Memorial. It's due to be ope
 nearby: [pioneer-courthouse-square, lan-su-chinese-garden]
 sources: ['https://www.portland.gov/parks/governor-tom-mccall-waterfront-park', 'https://www.cnu.org/what-we-do/build-great-places/harbor-drive-removal', 'https://en.wikipedia.org/wiki/Tom_McCall_Waterfront_Park']
 checked: '2026-12-23'
+visit: {parking: Downtown garages and street meters. The Old Town/Chinatown MAX stop is close to the north end., bring: 'A picnic, and a change of clothes for children who meet the fountain.', timing: 'Open every day, from early morning to midnight. Cherry blossoms are usually out in late March, and the fountain runs in summer.', address: 'SW Naito Parkway, from the Steel Bridge to south of the Hawthorne Bridge, Portland', price: Free}
 ---
-For decades, the best view in Portland belonged to people in traffic. A six-lane highway ran along the river here until 1974, when the city took it out and gave the view to people with sandwiches.
+Tom McCall Waterfront Park is a long strip of grass and paved path beside the river, right next to downtown. For decades, the best view in Portland belonged to people in traffic. A six-lane highway ran along the river here until 1974, when the city took it out and gave the view to people with sandwiches.
 
 Downtown had been cut off from its river twice. First came a seawall, built to hold back winter floods. Then came the highway, called Harbor Drive. In 1968 Governor Tom McCall set up a group to study turning the road into a park. It opened in 1978 and was named after him in 1984.
 

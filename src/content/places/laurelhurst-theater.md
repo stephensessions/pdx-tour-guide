@@ -8,7 +8,8 @@ part: northeast
 entry: Ticket needed
 setting: Indoors
 tip: Come after dark to see the sign lit.
+visit: {parking: Free street parking nearby., timing: 'Evenings, and some afternoons.', address: '2735 E Burnside St, Portland', price: A little less than most movie theaters, phone: 503-232-5511}
 ---
-The neon rose outside has been advertising films since your grandparents were going to them.
+The Laurelhurst is a 1923 movie theater on East Burnside, with a huge neon sign, pizza and beer. The neon rose outside has been advertising films since your grandparents were going to them.
 
-The Laurelhurst opened in 1923, with one screen. It now has several, along with pizza, beer and small tables beside the seats. It shows new films and brings back old ones, so you may get a choice between this year's hero and one from 1986. Tickets have always been a good deal, and the sign is one of the finest pieces of neon in the city.
+It opened with one screen. It now has several, with small tables beside the seats. It shows new films and brings back old ones, so you may get a choice between this year's hero and one from 1986. Tickets have always been a good deal, and the sign is one of the finest pieces of neon in the city.

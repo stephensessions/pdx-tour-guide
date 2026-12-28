@@ -18,12 +18,13 @@ look_for: The stone column carved like a stack of books, at the 11th and Couch e
 nearby: [lan-su-chinese-garden, pioneer-courthouse-square]
 sources: ['https://www.powells.com/locations/powells-city-of-books', 'https://www.travelportland.com/attractions/powells/', 'https://mwg.aaa.com/via/places-visit/powells-bookstore-portland-oregon', 'https://www.powells.com/post/book-news/a-tribute-to-fup-store-cat', 'https://www.travelportland.com/plan/accessible-portland/', 'https://en.wikipedia.org/wiki/Powell%27s_Books']
 checked: '2026-12-23'
+visit: {parking: 'There''s no store lot. Use street meters or a paid garage nearby, or come by streetcar or MAX.', bring: 'An empty bag, and a limit you''ve agreed on with somebody.', timing: Usually open every day from 10 a.m. until evening. Allow at least an hour., address: '1005 W Burnside St, Portland', price: Free to look around, phone: 503-228-4651}
 ---
-There is a cat's grave in the Rare Book Room. People also come here for the books.
+Powell's City of Books is a bookstore that fills a whole city block, with more than a million new and used books. There is also a cat's grave in the Rare Book Room. People mostly come for the books. It's so big that they give you a map.
 
 Walter Powell started the business in 1971. He got the idea from his son Michael, who had opened a bookstore in Chicago the year before. Michael came home to join him in 1979 and bought the business in 1982. His daughter Emily owns it now.
 
-The store fills a whole city block, with about an acre and a half of floor. More than a million books are sorted into nine rooms, named by color, and over 3,500 sections. New and used copies share the same shelves. Powell's calls itself the largest independent new and used bookstore in the world. It was also selling books online in 1994, before Amazon.
+The store has about an acre and a half of floor. The books are sorted into nine rooms, named by color, and over 3,500 sections. New and used copies share the same shelves. Powell's calls itself the largest independent new and used bookstore in the world. It was also selling books online in 1994, before Amazon.
 
 The building was once a car dealership, and one ceiling beam still reads "Used Car Dept."
 

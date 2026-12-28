@@ -8,7 +8,8 @@ part: southwest
 entry: Ticket needed
 setting: Indoors
 tip: Photograph the sign at dusk, when the lights come on.
+visit: {parking: Paid garages nearby. The streetcar and MAX stop within a few blocks., timing: Show nights. The symphony season runs from about September to June., address: '1037 SW Broadway, Portland', price: Depends on the show and the seat, phone: 503-248-4335}
 ---
-The sign out front is 65 feet tall and says PORTLAND, in case you were worried you'd got off at the wrong stop.
+The Arlene Schnitzer Concert Hall is a grand 1928 theater downtown, home of the Oregon Symphony, with 2,776 seats. The sign out front is 65 feet tall and says PORTLAND, in case you were worried you'd got off at the wrong stop.
 
-The theater opened in 1928 for films and variety acts, with crystal lamps, velvet and a painted ceiling. Everyone calls it "the Schnitz." It was later known as the Paramount, and in the 1980s it was restored and renamed for Arlene Schnitzer, who loved the arts and helped pay for the work. It has 2,776 seats. The Oregon Symphony plays here, along with touring bands and well-known speakers.
+It opened for films and variety acts, with crystal lamps, velvet and a painted ceiling. Everyone calls it "the Schnitz." It was later known as the Paramount, and in the 1980s it was restored and renamed for Arlene Schnitzer, who loved the arts and helped pay for the work. Touring bands and well-known speakers appear here too.

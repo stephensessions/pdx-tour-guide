@@ -8,7 +8,8 @@ region: gorge
 entry: Ticket needed
 setting: Outdoors
 tip: On spring weekends you need a permit or a shuttle ticket. Watch for poison oak, ticks and rattlesnakes.
+visit: {parking: 'At the trailhead, with a Northwest Forest Pass. Spring weekends also need a permit.', bring: 'Boots, poles, plenty of water and a layer for the top.', timing: Flowers are best in May. Allow half a day., address: 'State Route 14, milepost 53, east of Stevenson, Washington', price: About $5 a car without a Northwest Forest Pass. Spring weekend permits cost a few dollars more.}
 ---
-The dog is long gone, and so is your breath by the first bench.
+Dog Mountain is a steep, famous hike on the Washington side of the Gorge, known for its yellow wildflowers in May. The dog is long gone, and so is your breath by the first bench.
 
-Dog Mountain is one of the best-known hikes in the Gorge, and one of the steepest. It climbs about 2,800 feet in three miles or so. In May the upper slopes turn yellow with balsamroot, and it seems that everybody in two states has heard. From the top you look straight down on the river. The rest of the year it's quieter, but it's no flatter.
+The trail climbs about 2,800 feet in three miles or so. In May the upper slopes turn yellow with balsamroot, and it seems that everybody in two states has heard. From the top you look straight down on the river. The rest of the year it's quieter, but it's no flatter.

@@ -10,7 +10,8 @@ setting: Outdoors
 tip: Winter is the best season. Stay in the car on the loop when the signs say so.
 sources: ['https://en.wikipedia.org/wiki/Ridgefield_National_Wildlife_Refuge']
 checked: '2026-12-24'
+visit: {parking: Small lots at both entrances., bring: Binoculars and a full tank of patience., timing: Open every day in daylight. Winter has the most birds., address: '28908 NW Main Ave, Ridgefield, Washington', price: About $3 a car, phone: 360-887-4106}
 ---
-At this refuge, your car is a bird blind. For once, sitting in traffic is the correct thing to do.
+Ridgefield National Wildlife Refuge is about 5,200 acres of wetlands beside the Columbia, with a slow loop road for watching birds from your car. At this refuge, your car is a bird blind. For once, sitting in traffic is the correct thing to do.
 
-The refuge covers about 5,200 acres beside the Columbia River and was set up in 1965. It gives a winter home to geese, swans, cranes and thousands of ducks. A slow road of about four miles loops through the marsh, and the birds don't mind cars. Look for herons, bald eagles and otters. Walking trails lead through oak woods in another part of the refuge.
+The refuge was set up in 1965. It gives a winter home to geese, swans, cranes and thousands of ducks. The road runs for about four miles through the marsh, and the birds don't mind cars. Look for herons, bald eagles and otters. Walking trails lead through oak woods in another part of the refuge.

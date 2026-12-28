@@ -65,7 +65,7 @@ export function startAreaMap() {
     trouble = true;
     say(navigator.onLine ? 'Part of the map did not load. The buttons still work.' : 'No signal, so the map may be blank. The buttons still work.');
   });
-  const show = (b: Bounds, animate = true) => map.fitBounds(corners(b), { padding: { top: 64, bottom: card.hidden ? 34 : card.offsetHeight + 34, left: 14, right: 14 }, animate: animate && !calm });
+  const show = (b: Bounds, animate = true) => map.fitBounds(corners(b), { padding: { top: 64, bottom: card.hidden ? 34 : card.offsetHeight + 34, left: 22, right: 22 }, animate: animate && !calm });
 
   // Area buttons. Real links, so they work with a keyboard and a screen reader.
   const link = (text: string, label: string, url: string, at: [number, number], anchor: Area['anchor'], kind: string) => {

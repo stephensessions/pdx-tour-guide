@@ -16,10 +16,11 @@ look_for: The floor. Stand still for a moment while other people dance.
 nearby: []
 sources: ['https://crystalballroompdx.com/1902-cbr-ballroom-history']
 checked: '2026-12-23'
+visit: {parking: Street meters and paid lots. The streetcar and MAX stop nearby., bring: 'ID, and shoes you can dance in.', timing: Shows on many nights all year., address: '1332 W Burnside St, Portland', price: Depends on the show, phone: 503-225-0047}
 ---
-If you feel the floor move here, you haven't had too much to drink. It's supposed to do that.
+The Crystal Ballroom is a 1914 dance hall downtown, now a concert hall for about 1,500 people. If you feel the floor move, you haven't had too much to drink. It's supposed to do that.
 
-The Crystal Ballroom opened in 1914 with a dance floor that rests on rockers and ball bearings. When a crowd dances, the whole thing gives and springs back.
+The dance floor rests on rockers and ball bearings. When a crowd dances, the whole thing gives and springs back.
 
 Dancing was a serious matter in those days. Portland had rules about which dances were decent, and the first owner, Montrose Ringler, was arrested more than once for breaking them. The pub downstairs is named after him, which seems fair.
 

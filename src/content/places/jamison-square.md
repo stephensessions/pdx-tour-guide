@@ -8,7 +8,8 @@ part: northwest
 entry: Free
 setting: Outdoors
 tip: In summer, bring towels and a change of clothes.
+visit: {parking: Street meters. The streetcar stops at the square., bring: A towel and dry clothes for children., timing: Open every day. The fountain usually runs in the warmer months., address: '810 NW 11th Ave, Portland', price: Free}
 ---
-Every few minutes the sea comes in, and forty small children scream with joy. Then it goes out again.
+Jamison Square is a small city park in the Pearl District, with a fountain that fills and empties like a tide pool. Every few minutes the sea comes in, and forty small children scream with joy. Then it goes out again.
 
-Jamison Square opened in 2002 in the middle of the Pearl District. Water spills down a wall of rough stone, fills a shallow pool, then drains away and starts over. It was meant as a quiet piece of design. On the first hot day, families discovered it, and it has been a beach ever since. It's named for William Jamison, an art dealer who helped bring galleries to the neighborhood.
+The square opened in 2002. Water spills down a wall of rough stone, fills a shallow pool, then drains away and starts over. It was meant as a quiet piece of design. On the first hot day, families discovered it, and it has been a beach ever since. It's named for William Jamison, an art dealer who helped bring galleries to the neighborhood.

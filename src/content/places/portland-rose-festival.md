@@ -17,8 +17,9 @@ look_for: The dragon boats. Teams practice on the river for weeks beforehand.
 nearby: []
 sources: ['https://oregonencyclopedia.org/articles/portland_rose_festival/', 'https://en.wikipedia.org/wiki/Portland_Rose_Festival', 'https://www.opb.org/article/2026/06/06/portland-oregon-rose-festival-parade-events/']
 checked: '2026-12-23'
+visit: {parking: Hard downtown on parade days. Take MAX., bring: 'A folding chair, a rain jacket and sunscreen. You may need all three.', timing: Late May to mid-June every year. The big parade is usually on a Saturday in June., address: 'Tom McCall Waterfront Park and the streets of downtown and the east side, Portland', price: Watching the parade from the street is free. The riverside fair and seats have a charge., phone: 503-227-2681}
 ---
-Most good parties don't begin with a speech by the mayor. This one did. In 1905, Mayor Harry Lane told a crowd that Portland ought to have a festival of roses. Two years later it did.
+The Rose Festival is Portland's biggest yearly party, with parades, rides by the river, Navy ships and dragon boat races. Most good parties don't begin with a speech by the mayor. This one did. In 1905, Mayor Harry Lane told a crowd that Portland ought to have a festival of roses. Two years later it did.
 
 That first year, 1907, there was a parade lit by electric lights, which were still a wonder. About 2,000 children marched in a parade of their own. In the early days the festival even had a king.
 

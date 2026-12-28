@@ -8,7 +8,8 @@ part: north
 entry: Free
 setting: Outdoors
 tip: This is a residential street. Take your trash home and keep the noise down.
+visit: {parking: Free street parking on a quiet residential street. Please don't block driveways., bring: 'A blanket, a jacket and a bag for your trash.', timing: Open every day. Come 30 minutes before sunset., address: '2206 N Skidmore Terrace, Portland', price: Free}
 ---
-On a warm evening, a crowd gathers here to watch the sun go down. It has never once been cancelled.
+Mocks Crest is a small patch of grass on a cliff in North Portland, and one of the city's favorite places to watch the sunset. On a warm evening a crowd gathers for it. The show has never once been cancelled.
 
-Most people call this place Skidmore Bluffs, though its proper name is Mocks Crest. It's a small, plain park at the end of a quiet street, on the edge of a cliff. The view takes in the river, the train yard and the forested hills to the west. There's nothing to do but sit, and people are very good at it.
+Most people call the place Skidmore Bluffs. It's a plain little park at the end of a quiet street, and the view takes in the river, the train yard and the forested hills to the west. There's nothing to do but sit, and people are very good at it.

@@ -18,8 +18,9 @@ look_for: The original 1914 elevator, still working.
 nearby: [forest-park, hoyt-arboretum]
 sources: ['https://pittockmansion.org/history/', 'https://www.portland.gov/parks/pittock-mansion', 'https://pittockmansion.org/faqs/', 'https://en.wikipedia.org/wiki/Pittock_Mansion']
 checked: '2026-12-23'
+visit: {parking: The main lot is paid. There are free gravel pullouts on Pittock Drive., bring: 'A camera, and a clear day if you can arrange one.', timing: 'Usually open daily, with later opening on Tuesdays. It often closes for part of January. Allow an hour inside.', address: '3229 NW Pittock Dr, Portland', price: 'About $18 for adults, $16 for seniors and students, $15 for ages 6 to 18. The grounds are free.', phone: 503-823-3623}
 ---
-Henry Pittock's boss owed him back wages, so in 1860 he gave him the newspaper instead. It was the *Oregonian*. Few late paychecks have worked out this well.
+Pittock Mansion is a grand stone house from 1914 on a hilltop west of downtown, with one of the best views in the city. Henry Pittock's boss owed him back wages, so in 1860 he gave him the newspaper instead. It was the *Oregonian*. Few late paychecks have worked out this well.
 
 The paper made Pittock rich, and in 1909 he and his wife, Georgiana, began building a house about 1,000 feet above the sea. San Francisco architect Edward Foulkes designed it in the style of a French chateau. It was finished in 1914.
 

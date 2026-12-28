@@ -8,7 +8,8 @@ region: wine-country
 entry: Free to browse
 setting: Indoors
 tip: Allow twice as long as you planned.
+visit: {parking: A free lot on site., bring: Measurements and self-control., timing: Usually open daily from 10 a.m. to 5 p.m., address: '748 3rd St (Highway 99W), Lafayette', price: Free to look around}
 ---
-Every classroom in this school is full of things your grandmother wishes she'd kept.
+The Lafayette Schoolhouse is a 1912 school that's now an antique mall, with around 100 dealers on three floors. Every classroom in this school is full of things your grandmother wishes she'd kept.
 
-The school was built in 1912, and it now has around 100 antique dealers spread over three floors and the old gym. You'll find lamps, records, farm tools, quilts and toys you'd forgotten about. Lafayette itself is one of the oldest towns in the county, and it was once the county seat. The stairs creak, the blackboards are still there, and nobody rings a bell when it's time to go.
+The dealers have filled the old gym too. You'll find lamps, records, farm tools, quilts and toys you'd forgotten about. Lafayette itself is one of the oldest towns in the county, and it was once the county seat. The stairs creak, the blackboards are still there, and nobody rings a bell when it's time to go.

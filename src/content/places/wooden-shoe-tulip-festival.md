@@ -19,8 +19,9 @@ look_for: The wooden shoes. They're big enough to stand in for a photo.
 nearby: []
 sources: ['https://pdxparent.com/series/2026-wooden-shoe-tulip-festival/', 'https://www.woodenshoe.com/', 'https://aftontickets.com/event/buyticket/z59r7l8kjq']
 checked: '2026-12-23'
+visit: {parking: 'On site, on grass and gravel.', bring: Rubber boots and a rain jacket., timing: Usually late March to early May. Mornings are quieter., address: '33814 S Meridian Rd, Woodburn', price: A ticket is needed and costs more on weekends}
 ---
-For most of the year, this is a farm. For about six weeks in spring, it's a paint box.
+Wooden Shoe is a family tulip farm near Woodburn, about 45 minutes south of Portland, which opens its fields to visitors each spring. For most of the year, this is a farm. For about six weeks in spring, it's a paint box.
 
 There are 40 acres of tulips here, in around 100 different kinds, planted in long straight rows. Stand at the end of a field and the stripes run away from you in red, yellow, purple and pink. On a clear day, Mount Hood sits behind them, looking pleased with itself.
 

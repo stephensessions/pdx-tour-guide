@@ -8,7 +8,8 @@ part: north
 entry: Ticket needed
 setting: Indoors
 tip: Shows sell out. Book ahead if there's a name you know.
+visit: {parking: Free street parking nearby., bring: 'ID, and earplugs if you like to stand near the speakers.', timing: 'Evenings, on show nights.', address: '3939 N Mississippi Ave, Portland', price: Depends on the show}
 ---
-This building was a church, and people still come here to stand quietly and face the front.
+Mississippi Studios is a small music hall on Mississippi Avenue, with live bands most nights. The building was a church, and people still come here to stand quietly and face the front.
 
-Mississippi Studios is a concert hall for a few hundred people. It was once a Baptist church. Musicians rebuilt it, and some of the old church went back into the new room. Bands like it because the sound is good, and listeners like it because nobody is far from the stage. Next door, Bar Bar serves burgers on a patio.
+It was a Baptist church, and the hall holds a few hundred people. Musicians rebuilt it, and some of the old church went back into the new room. Bands like it because the sound is good, and listeners like it because nobody is far from the stage. Next door, Bar Bar serves burgers on a patio.

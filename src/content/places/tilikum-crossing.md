@@ -17,10 +17,11 @@ look_for: The color of the cables. It shows the temperature of the river.
 nearby: [omsi, portland-aerial-tram]
 sources: ['https://trimet.org/tilikum/', 'https://en.wikipedia.org/wiki/Tilikum_Crossing', 'https://www.fox13seattle.com/news/portland-opens-unique-bike-pedestrian-friendly-bridge']
 checked: '2026-12-23'
+visit: {parking: Limited at both ends. Take the MAX Orange Line or the streetcar., bring: A windproof layer., timing: 'Always open. Dusk is best, when the lights come on.', address: 'From South Waterfront to OMSI, across the Willamette River, Portland', price: Free to walk or bike across}
 ---
-Portland built a bridge 1,720 feet long, then didn't let cars on it.
+Tilikum Crossing is a long white bridge for trains, buses, bikes and people on foot. Portland built it 1,720 feet long, then didn't let cars on it. Nobody has complained about the traffic.
 
-Tilikum Crossing opened on September 12, 2015. Trains, streetcars, buses, bicycles and people on foot can use it. The only other vehicles allowed are for emergencies. TriMet, which runs the city's buses and trains, says it was the first bridge of its kind in the United States.
+It opened on September 12, 2015. The only other vehicles allowed are for emergencies. TriMet, which runs the city's buses and trains, says it was the first bridge of its kind in the United States.
 
 *Tilikum* means people, tribe and relatives in Chinuk Wawa, a language still spoken today. The full name is Tilikum Crossing, Bridge of the People. On opening day, a procession of Native people crossed first, ahead of the first train.
 

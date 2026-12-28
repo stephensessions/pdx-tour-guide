@@ -17,12 +17,13 @@ look_for: The outline of the state of Oregon around the words.
 nearby: []
 sources: ['https://en.wikipedia.org/wiki/White_Stag_sign']
 checked: '2026-12-23'
+visit: {parking: Paid lots and meters in Old Town. MAX stops nearby., bring: A camera and a warm layer for the bridge., timing: After dark. The red nose usually appears after Thanksgiving., address: '70 NW Couch St, Portland. The best view is from the Burnside Bridge.', price: Free}
 ---
-Every December, this leaping stag gets a red nose, like a certain famous reindeer.
+The White Stag sign is a big neon sign over Old Town, with a leaping deer and the words "Portland Oregon". Every December the stag gets a red nose, like a certain famous reindeer.
 
 The sign wasn't always about Portland, and it wasn't always about a deer. It was first lit in 1940 to sell sugar. Later it advertised White Stag, a local clothing company, and that's when the animal arrived. After that it sold visitors on a chain of gift shops.
 
-In 2010 the city took it over. That November the words were changed to "Portland Oregon." So it's still an advertisement. The product is where you're standing.
+In 2010 the city took it over. That November the words were changed. So it's still an advertisement. The product is where you're standing.
 
 The best time to see it is after sunset, when the neon comes on over the river. Walk partway across the Burnside Bridge and turn around. You'll have the sign, the water and the lights of downtown in one picture.
 

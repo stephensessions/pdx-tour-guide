@@ -18,13 +18,14 @@ look_for: Kalmiopsis leachiana, the small pink flower named after the couple.
 nearby: []
 sources: ['https://www.portland.gov/parks/leach-botanical-garden', 'https://oregonencyclopedia.org/articles/leach_lilla_1886_1980_/', 'https://www.leachgarden.org/about/garden-history', 'https://www.theintertwine.org/node/4146']
 checked: '2026-12-23'
+visit: {parking: A free lot at the upper entrance and some street parking., bring: Good shoes and a rain jacket., timing: Usually open Tuesday to Sunday from 10 a.m., address: '6704 SE 122nd Ave, Portland', price: About $8 for adults. Check for free days., phone: 503-823-9503}
 ---
-Lilla Leach found a flower that nobody in science had ever described. Then they named it after her.
+Leach is a 17-acre garden in a wooded canyon in Southeast Portland, with a walkway up in the trees. Lilla Leach, who made it, found a flower that nobody in science had ever described. Then they named it after her. That's a fair trade.
 
 She was a botanist who spent her summers hunting for plants in the wildest corners of Oregon. Her husband John was a pharmacist, and on these trips he ran the camp and looked after the mules. Of the day she came upon the pink flower, she said, "I have never seen anything so beautiful before."
 
 It's called *Kalmiopsis leachiana*. A whole wilderness in southern Oregon is named after it.
 
-In the early 1930s they bought land here beside Johnson Creek and built a stone cabin. They called it Sleepy Hollow, and they left it to the city. It's now a garden of 17 acres.
+In the early 1930s they bought land here beside Johnson Creek and built a stone cabin. They called it Sleepy Hollow, and they left it to the city.
 
 Start with the tree walk, a path three stories up among the branches. Then follow the trails down to the creek, where it's cool and green and very easy to stay too long.

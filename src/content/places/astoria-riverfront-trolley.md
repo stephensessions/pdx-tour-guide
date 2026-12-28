@@ -10,7 +10,8 @@ setting: Both
 tip: Bring small cash for the fare.
 sources: ['https://en.wikipedia.org/wiki/Astoria,_Oregon']
 checked: '2026-12-24'
+visit: {parking: Free lots near the Riverwalk stops., bring: 'Cash, and a jacket.', timing: 'Usually spring to early fall, from around noon, when the weather is good.', address: 'Stops all along the Riverwalk, Astoria', price: A dollar or two a ride}
 ---
-Old 300 was built in 1913, and it was found many years later in need of rather a lot of paint.
+The Astoria Riverfront Trolley is a restored 1913 streetcar, called Old 300, that runs along the waterfront. It was found many years after it retired, in need of rather a lot of paint.
 
-The trolley was built to work in San Antonio, Texas. Local people restored it, and it has been running along Astoria's waterfront since 1999. Volunteers drive it and tell stories about the town as you roll past the canneries and ships. You can wave it down almost anywhere, or get on at a stop. It runs from spring to fall, when the weather is behaving.
+The trolley was built to work in San Antonio, Texas. Local people restored it, and it has been running since 1999. Volunteers drive it and tell stories about the town as you roll past the canneries and ships. You can wave it down almost anywhere, or get on at a stop. It runs from spring to fall, when the weather is behaving.

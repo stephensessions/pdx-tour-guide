@@ -18,8 +18,9 @@ look_for: The grass. Riders come off onto a green lawn in the middle of the aren
 nearby: []
 sources: ['https://traveloregon.com/things-to-do/events/fairs-festivals/let-er-buck-this-summer/', 'https://en.wikipedia.org/wiki/Pendleton_Round-Up', 'https://www.pendletonroundup.com/']
 checked: '2026-12-23'
+visit: {parking: Local lots and gardens charge by the day. Come early., bring: 'A hat, sunscreen, a jacket for the evening and a room you booked months ago.', timing: Usually the second full week of September., address: '1330 SW Court Ave, Pendleton', price: Tickets depend on the seat and the day}
 ---
-For one week each September, a quiet city in wheat country becomes the center of the cowboy world. Finding a parking space for your horse is up to you.
+The Pendleton Round-Up is a week of rodeo, parades and concerts in eastern Oregon, about three hours from Portland. Finding a parking space for your horse is up to you. For the rest of the year, Pendleton is a quiet city in wheat country.
 
 The Pendleton Round-Up began in 1910, and it's now one of the ten biggest rodeos anywhere. About 50,000 people come. They fill every hotel for miles.
 

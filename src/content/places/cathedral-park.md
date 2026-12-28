@@ -18,8 +18,9 @@ look_for: The Wall of History in the Memorial Garden. A time capsule sealed insi
 nearby: [forest-park]
 sources: ['https://www.portland.gov/parks/cathedral-park', 'https://en.wikipedia.org/wiki/St._Johns_Bridge', 'https://www.opb.org/news/article/oregon-bridges-green-paint-history', 'https://trimet.org/servicechanges/2026august.htm']
 checked: '2026-12-23'
+visit: {parking: 'A free lot beside the boat ramp, and free street parking.', bring: A picnic and a camera., timing: 'Open every day, from early morning to midnight. Late afternoon light is best for photos.', address: 'N Edison St and N Pittsburg Ave, Portland', price: Free}
 ---
-This bridge was nearly painted in yellow and black stripes, like a very large wasp. Some officials wanted pilots to see it, because an airport was close by. The engineer, David Steinman, wanted green to match the wooded hills. He won, and the color was announced on St. Patrick's Day in 1931.
+Cathedral Park is a grassy riverside park in North Portland, right underneath the tall green arches of the St. Johns Bridge. The bridge was nearly painted in yellow and black stripes, like a very large wasp. Some officials wanted pilots to see it, because an airport was close by. The engineer, David Steinman, wanted green to match the wooded hills. He won, and the color was announced on St. Patrick's Day in 1931.
 
 The St. Johns Bridge opened that June, during the Rose Festival. Its towers are 400 feet tall. At the opening, Steinman said, "It is the most beautiful bridge in the world, we feel." He had designed it, so he may have been biased.
 

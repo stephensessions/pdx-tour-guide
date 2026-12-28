@@ -8,7 +8,8 @@ part: north
 entry: Varies
 setting: Indoors
 tip: It's a short walk from the Kenton MAX station.
+visit: {parking: Free street parking nearby., timing: 'Usually open on Fridays, Saturdays and Sundays in the afternoon. Check what''s on.', address: '8371 N Interstate Ave, Portland', price: Usually free or by donation}
 ---
-People used to come to this building to knock things down. Now they come to look at them carefully.
+Oregon Contemporary is an art center in Kenton that shows new work by living artists, many of them from the Northwest. It's in a former bowling alley. People used to come here to knock things down. Now they come to look at them carefully.
 
-Oregon Contemporary is an art center in Kenton, in a big old building that was once a bowling alley. It used to be called Disjecta. The main hall shows new work, much of it by artists from the Northwest, and a large exhibition of Oregon artists fills the place every few years. Smaller groups run galleries and studios under the same roof.
+It used to be called Disjecta. A large exhibition of Oregon artists fills the main hall every few years, and smaller groups run galleries and studios under the same roof.

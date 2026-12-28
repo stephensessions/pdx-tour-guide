@@ -18,12 +18,13 @@ look_for: The park's own sign, which takes up a good share of the land.
 nearby: []
 sources: ['https://www.portland.gov/parks/mill-ends-park']
 checked: '2026-12-23'
+visit: {parking: Don't stop on Naito Parkway. Park in a garage and walk over., bring: A camera that focuses up close., timing: Any time. St. Patrick's Day usually brings decorations., address: 'SW Naito Parkway at SW Taylor St, Portland', price: Free}
 ---
-Portland has a park you could cover with an umbrella.
+Mill Ends is a city park two feet across, in the middle of a busy road downtown. You could cover it with an umbrella.
 
 It began as a mistake. In the 1940s, someone dug a hole here for a light pole, and the pole never came. Weeds moved in. Dick Fagan, who wrote for a local newspaper, got tired of looking at the hole, so he planted flowers in it.
 
-Then he began to write about it. Fagan told his readers that a colony of leprechauns lived there, and he reported their news for years. The city later made it an official park. It's just two feet across.
+Then he began to write about it. Fagan told his readers that a colony of leprechauns lived there, and he reported their news for years. The city later made it an official park.
 
 For decades it held the record as the smallest park in the world. In 2025 the title went to a tiny park in Nagaizumi, Japan. Portland is being very brave about it.
 

@@ -8,7 +8,8 @@ region: mt-hood
 entry: Free
 setting: Indoors
 tip: A good place to warm up, and to ask about conditions.
+visit: {parking: 'Free, with a Sno-Park permit in winter.', timing: Usually open daily from 9 a.m. to 5 p.m., address: '88900 Government Camp Loop, Government Camp', price: 'Free, and donations are welcome', phone: 503-272-3301}
 ---
-The skis in here are eight feet long and made of wood. The people who used them had no helmets, no lifts and apparently no fear.
+The Mount Hood Cultural Center is a small free museum in Government Camp about climbing, skiing and life on the mountain. The skis in here are eight feet long and made of wood. The people who used them had no helmets, no lifts and apparently no fear.
 
-This small free museum is on the main street of Government Camp. It tells the story of the first climbers, the early ski days, the building of Timberline Lodge and the plants and animals of the mountain. There's an art gallery, a good rack of maps, and staff who know which trails are muddy this week.
+It also covers the building of Timberline Lodge and the plants and animals up here. There's an art gallery, a good rack of maps, and staff who know which trails are muddy this week.

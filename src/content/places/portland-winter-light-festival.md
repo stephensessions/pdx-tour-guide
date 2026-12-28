@@ -16,10 +16,11 @@ look_for: The bridges. The same group lights several of them.
 nearby: []
 sources: ['https://www.pdxwlf.com/', 'https://en.wikipedia.org/wiki/Portland_Winter_Light_Festival', 'https://www.travelportland.com/events/portland-winter-light-festival']
 checked: '2026-12-23'
+visit: {parking: Take transit if you can., bring: 'A warm raincoat, gloves and a hot drink.', timing: 'Usually the first half of February, from about 6 to 10 p.m.', address: Downtown and neighborhoods across Portland, price: Free}
 ---
-February in Portland is dark and wet, and people used to deal with that by staying in. Then somebody thought of plugging things in.
+The Winter Light Festival fills Portland with free glowing art for about nine nights in February. The month is dark and wet, and people used to deal with that by staying in. Then somebody thought of plugging things in.
 
-The first Winter Light Festival was in 2016. Artists set up glowing sculptures, moving lights and machines that breathe fire, and invited everyone to come out and see. They came. In 2026 the festival drew about 262,000 people.
+The first one was in 2016. Artists set up glowing sculptures, moving lights and machines that breathe fire, and invited everyone to come out and see. They came. In 2026 the festival drew about 262,000 people.
 
 It spreads across more than 100 places, from downtown squares to shop windows in the neighborhoods. There might be a parade with lanterns, a bike ride covered in lights or a dance party where everyone wears headphones. You're allowed to stand and stare.
 

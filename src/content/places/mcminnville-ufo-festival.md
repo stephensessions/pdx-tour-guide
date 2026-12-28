@@ -18,10 +18,11 @@ look_for: The Trent photographs, the two pictures that started it all.
 nearby: []
 sources: ['https://courthousenews.com/aliens-land-in-oregons-wine-country/', 'https://www.travelportland.com/article/ufo-festival/', 'https://ufofest.com/events/', 'https://visitmcminnville.com/?p=120655']
 checked: '2026-12-23'
+visit: {parking: 'Free street parking and lots, a walk from the main street.', bring: A costume and a tinfoil hat. They sell spares., timing: A weekend in mid-May., address: 'NE 3rd St, McMinnville', price: The parade and street fair are free. Talks need a ticket.}
 ---
-On May 11, 1950, Paul and Evelyn Trent said they saw a metal disk hanging silently in the sky above their farm near McMinnville. Paul took two pictures. People have been arguing about them ever since.
+The McMinnville UFO Festival is a weekend of parades, costumes and talks about visitors from space, in a wine country town. Thousands of people come, and a fair number of them are green. On May 11, 1950, Paul and Evelyn Trent said they saw a metal disk hanging silently in the sky above their farm near McMinnville. Paul took two pictures. People have been arguing about them ever since.
 
-Fifty years later, a local hotel threw a small party to mark the date. It grew. Now, for one weekend every May, thousands of people come to town, and a fair number of them are green.
+Fifty years later, a local hotel threw a small party to mark the date. It grew, and now it's held for one weekend every May.
 
 There's a parade down the main street on Saturday. There are costume contests for people, and one for pets, who look less sure about it. Serious speakers give serious talks about things in the sky. Outside, you can buy a tinfoil hat or a painted gourd with big black eyes.
 

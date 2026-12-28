@@ -8,7 +8,8 @@ part: southeast
 entry: Free
 setting: Outdoors
 tip: Rent a bike near the river and ride to Sellwood for lunch.
+visit: {parking: Street parking near the path. OMSI has a paid lot., bring: 'A bike, water and a rain jacket.', timing: Open every day in daylight., address: 'Riverside start: SE 4th Ave and SE Ivon St, Portland', price: Free}
 ---
-This railroad once carried picnickers to the country. Now the picnickers have to do the work themselves.
+The Springwater Corridor is a flat, paved path of more than 21 miles, good for walking and biking, from near OMSI to the town of Boring. This railroad once carried picnickers to the country. Now the picnickers have to do the work themselves.
 
-The Springwater Corridor is a paved trail of more than 21 miles along an old rail line. It starts near OMSI and follows the Willamette past Oaks Bottom, with wide views of the water. Then it turns east through Milwaukie and Gresham to the town of Boring. The first few miles, along the river to Sellwood, are the prettiest, and they're completely flat.
+It follows an old rail line along the Willamette past Oaks Bottom, with wide views of the water. Then it turns east through Milwaukie and Gresham. The first few miles, along the river to Sellwood, are the prettiest.

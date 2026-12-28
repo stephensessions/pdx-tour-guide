@@ -8,7 +8,8 @@ part: north
 entry: Free
 setting: Outdoors
 tip: A good stop between St. Johns and Mississippi Avenue.
+visit: {parking: Free street parking nearby., bring: A picnic., timing: 'Open every day, from early morning until late evening.', address: 'N Lombard St and N Woolsey Ave, Portland', price: Free}
 ---
-The city of Albina bought this park in 1891. Then it joined Portland, and Portland got the trees.
+Columbia Park is a shady neighborhood park of more than 30 acres on Lombard Street, full of tall old firs. The city of Albina bought this park in 1891. Then it joined Portland, and Portland got the trees.
 
-Columbia Park covers more than 30 acres along Lombard Street. Tall firs shade most of it, so it stays cool on hot days. There are paths, sports fields, a splash area and a small cottage that people rent for weddings and parties. It's a neighborhood park, with neighborhood dogs, and nobody will try to sell you anything.
+The trees keep it cool on hot days. There are paths, sports fields, a splash area and a small cottage that people rent for weddings and parties. It's full of neighborhood dogs, and nobody will try to sell you anything.

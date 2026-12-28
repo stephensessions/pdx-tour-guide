@@ -18,8 +18,9 @@ look_for: The old curved wall around the outdoor theater. It's where the idea be
 nearby: []
 sources: ['https://oregonencyclopedia.org/articles/oregon_shakespeare_festival/', 'https://osfashland.org/en/company/our-history/ashland-festival.aspx', 'https://www.osfashland.org/news-multimedia/news-announcements/2027-season-announcement']
 checked: '2026-12-23'
+visit: {parking: Street parking and a paid garage downtown., bring: A blanket and a warm coat for the outdoor theater., timing: Usually March to October. The outdoor stage runs in summer and early fall., address: '15 S Pioneer St, Ashland', price: Depends on the seat and the date, phone: 800-219-8161}
 ---
-In 1935, a young teacher named Angus Bowmer asked the town of Ashland to let him put on some Shakespeare. The town agreed, but it was worried about losing money. So it added boxing matches.
+The Oregon Shakespeare Festival is a theater company in Ashland, with plays on several stages for most of the year. It began in 1935, with boxing matches. That year a young teacher named Angus Bowmer asked the town to let him put on some Shakespeare. The town agreed, but it was worried about losing money, so it added the boxing.
 
 Bowmer didn't object. He said that Shakespeare's own audiences would have felt right at home.
 

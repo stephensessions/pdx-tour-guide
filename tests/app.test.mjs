@@ -492,6 +492,7 @@ await test('map circles: small, easy to tap, the city flag in Portland, one colo
     const spots = await page.evaluate(() => { const m = document.getElementById('map').getBoundingClientRect(); const c = document.getElementById('card').getBoundingClientRect();
       return [...document.querySelectorAll('.spot:not(.icon)')].filter((e) => { const r = e.getBoundingClientRect(); return r.left > m.left && r.right < m.right && r.top > m.top && r.bottom < c.top; }).map((e) => { const s = getComputedStyle(e, '::before'); return { flag: s.backgroundImage.includes('portland-flag.svg'), color: s.backgroundColor, dot: s.width, tap: e.offsetWidth }; }); });
     assert.ok(await page.evaluate(() => { const r = document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect(); return r.height > 0 && r.bottom <= document.getElementById('card').getBoundingClientRect().top + 1; }), `map credit is covered for ${slug}`);
+    if (slug === 'northwest') await shot(page, 'circles-northwest');
     assert.ok(spots.length, `no circles in view for ${slug}`);
     for (const s of spots) { assert.equal(s.dot, s.flag ? '20px' : '16px'); assert.equal(s.flag, s.color === 'rgb(4, 106, 56)'); assert.equal(s.tap, 32); }
     const hits = await page.locator('.spot, .crowd').evaluateAll((els) => { const c = els.map((e) => { const r = e.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, e.ariaLabel]; }); return c.flatMap((a, i) => c.slice(i + 1).filter((b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < 18).map((b) => `${a[2]} / ${b[2]}`)); });
@@ -597,6 +598,27 @@ await test('moving the map into another part of the city switches to it and name
     await page.goBack(); await page.waitForTimeout(400); assert.equal(page.url(), `${SITE}/`);
     await context.close();
   }
+});
+
+await test('place pages: "Before you go" shows the copy\'s list, and prices carry a note', async () => {
+  const { context, page } = await phone();
+  const list = async (id) => { await page.goto(`${SITE}/places/${id}/`); await page.getByRole('heading', { name: 'Before you go' }).waitFor(); return page.locator('main dl.facts').evaluate((d) => Object.fromEntries([...d.querySelectorAll('dt')].map((t) => [t.textContent, t.nextElementSibling.textContent]))); };
+  const square = await list('pioneer-courthouse-square'); await page.screenshot({ path: 'tests/shots/before-you-go.png', fullPage: true });
+  assert.equal(square.Price, 'Free'); assert.equal(square.Phone, '503-223-1613'); assert.ok(square.Parking && square.Timing && square.Address && square['What to bring']); assert.equal(square.Entry, undefined);
+  assert.equal(await page.getByRole('link', { name: '503-223-1613' }).getAttribute('href'), 'tel:+15032231613');
+  await page.evaluate(axe); assert.deepEqual((await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] }))).violations.map((v) => v.id), []);
+  const zoo = await list('oregon-zoo'); assert.match(zoo.Price, /\$\d.* Prices can change\.$/); await page.screenshot({ path: 'tests/shots/before-zoo.png', fullPage: true });
+  assert.match((await list('latourell-falls')).Price, /Prices can change\.$/);
+  await list('union-station'); await page.screenshot({ path: 'tests/shots/before-union.png', fullPage: true });
+  // No page shows the list twice, a gap in the copy, or a price without the note.
+  const { readdirSync } = await import('node:fs');
+  for (const id of readdirSync('dist/places').filter((d) => !d.includes('.') && !['all', 'in'].includes(d))) {
+    const html = readFileSync(`dist/places/${id}/index.html`, 'utf8');
+    assert.ok(!html.includes('[NEED') && !html.includes('<strong>Parking:</strong>') && html.includes('<dt>Price</dt>'), id);
+    const parking = html.match(/<dt>Parking<\/dt><dd>([^<]*)/)?.[1]; if (parking?.includes('$')) assert.ok(/Prices can change\.<\/dd>/.test(html), `${id}: ${parking}`);
+    const price = html.match(/<dt>Price<\/dt><dd>([^<]*)/)[1]; if (/\d/.test(price)) assert.ok(price.endsWith('Prices can change.'), `${id}: ${price}`);
+  }
+  await context.close();
 });
 
 await test('review fixes: pop-ups close, the walk can be started from its circle, Back needs one press', async () => {

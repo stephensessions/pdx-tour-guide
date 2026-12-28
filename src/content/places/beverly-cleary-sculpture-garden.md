@@ -17,11 +17,12 @@ look_for: The book titles cut into the stones around the fountain.
 nearby: []
 sources: ['https://oregonencyclopedia.org/articles/beverly_cleary_sculpture_garden/', 'https://en.wikipedia.org/wiki/Grant_Park_(Portland,_Oregon)', 'https://multcolib.org/es/node/29507']
 checked: '2026-12-23'
+visit: {parking: Free street parking around the park., bring: 'In summer, a towel and dry clothes for children.', timing: Open every day. The water usually runs in summer., address: 'Grant Park, NE 33rd Ave and NE Brazee St, Portland', price: Free}
 ---
-Ramona Quimby never lived in Portland, because she never lived. But you can visit her street.
+Three bronze characters from Beverly Cleary's children's books live in Grant Park, in Northeast Portland. Ramona Quimby never lived in the city, because she never lived. But you can visit her street.
 
-Beverly Cleary grew up in this neighborhood and played in this park. When she began writing books for children, she put them here. Henry Huggins hunts for worms in Grant Park. Ramona lives on Klickitat Street, which is a real street a few blocks north. Cleary said she liked the name because it reminded her of the sound of knitting needles.
+Cleary grew up in this neighborhood and played in this park. When she began writing books for children, she put them here. Henry Huggins hunts for worms in Grant Park. Ramona lives on Klickitat Street, which is a real street a few blocks north. Cleary said she liked the name because it reminded her of the sound of knitting needles.
 
-Three of her characters live in the park for good. Ramona is in her raincoat and boots, stamping in a puddle. Henry is close by, with his dog Ribsy. Portland artist Lee Hunt made them in bronze, and Cleary came to see them unveiled in October 1995. Fans of the books paid for it, after five years of raising money.
+In the park, Ramona is in her raincoat and boots, stamping in a puddle. Henry is close by, with his dog Ribsy. Portland artist Lee Hunt made them in bronze, and Cleary came to see them unveiled in October 1995. Fans of the books paid for it, after five years of raising money.
 
 In summer the fountain comes on, and real children stamp in the puddles too. Ramona looks delighted.

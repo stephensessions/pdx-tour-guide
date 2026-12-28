@@ -19,10 +19,11 @@ look_for: The bands in the cliff. Each one is a separate lava flow, and there ar
 nearby: [vista-house]
 sources: ['https://www.fs.usda.gov/r06/columbiarivergorge/recreation/multnomah-falls', 'https://en.wikipedia.org/wiki/Multnomah_Falls']
 checked: '2026-12-23'
+visit: {parking: The I-84 Exit 31 lot is free but fills up. In summer you need a timed permit for it. The small private lot on the old highway was about $20 in 2026., bring: 'A rain jacket for the spray, and good shoes if you''re climbing.', timing: 'Open every day. Go early or late in the day. Winter and spring have the most water. Permits usually apply from late May to early September, 9 a.m. to 6 p.m.', address: '53000 Historic Columbia River Highway, Bridal Veil', price: Free. The summer permit costs about $2 a car., phone: 541-308-1700}
 ---
-This waterfall has never taken a day off. Springs under Larch Mountain keep it running even in a dry August, and it drops 620 feet in two steps.
+Multnomah Falls is Oregon's tallest waterfall, dropping 620 feet in two steps, about 30 minutes east of Portland. It has never taken a day off. Springs under Larch Mountain keep it running even in a dry August.
 
-The bridge between them is named for Simon Benson, who hired Italian stonemasons to build it. Stand in the middle and you're 105 feet above the lower falls, with the taller one behind you. Bring a jacket, because the spray doesn't care what month it is.
+The stone bridge between the two falls is named for Simon Benson, who hired Italian stonemasons to build it. Stand in the middle and you're 105 feet above the lower falls, with the taller one behind you. Bring a jacket, because the spray doesn't care what month it is.
 
 At the bottom is a stone lodge from 1925. In September 2017, a huge wildfire burned through the Gorge and came close to it. The lodge survived, and by the end of November it was open again.
 

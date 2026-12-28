@@ -18,8 +18,9 @@ look_for: The person who's dressed as a tree. There's usually at least one.
 nearby: []
 sources: ['https://www.oregoncountryfair.org/faq/', 'https://relix.com/?p=158999', 'https://aftontickets.com/OCF2026']
 checked: '2026-12-23'
+visit: {parking: 'On site, for a charge. There are buses from Eugene.', bring: 'Water, sunscreen, cash, shoes for dust, and wings if you have them.', timing: 'Usually the second weekend of July, during the day.', address: '24207 Highway 126, Veneta', price: Day tickets must be bought ahead, phone: 541-343-4298}
 ---
-In 1969, a fair was held near Eugene to raise money for a children's school. It got a little out of hand.
+The Oregon Country Fair is three days of music, crafts, food and costumes in the woods at Veneta, near Eugene. In 1969, it was held to raise money for a children's school. It got a little out of hand. Nobody seems to have asked for it back.
 
 It's now three days long, and about 45,000 people come. For most of the year this is a quiet piece of woods beside a river. In July it turns into a small city of winding paths, with music on many stages and something odd around every bend.
 

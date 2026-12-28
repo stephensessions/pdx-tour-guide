@@ -17,8 +17,9 @@ look_for: Hay, water or tiny blankets. Some neighbors take good care of their ho
 nearby: []
 sources: ['https://39forks.com/PortlandHorseProject.html', 'https://en.wikipedia.org/wiki/Horse_rings_in_Portland,_Oregon', 'https://www.wweek.com/culture/2025/02/11/because-portland-still-has-horse-hitches-on-the-sidewalk/']
 checked: '2026-12-23'
+visit: {bring: A small plastic horse and some string., timing: Any walk in an older neighborhood., address: All over the city. The Pearl District and the inner east side are good places to look., price: Free}
 ---
-Someone in Portland looks after a horse that is four inches tall.
+Old iron horse rings are still set in many Portland curbs, and people tie toy horses to them. Someone in this city looks after a horse that is four inches tall.
 
 A century ago, people rode into town and tied their horses to metal rings set in the curb. The horses went away. Many of the rings stayed, and for years most people stepped over them without a glance.
 

@@ -18,8 +18,9 @@ look_for: The soil. It's red, because these hills are made of old lava.
 nearby: []
 sources: ['https://www.oregonwinepress.com/pioneering-the-willamette-valley', 'https://www.willamettevalley.org/articles/celebrating-40-years-of-the-willamette-valley-ava', 'https://trade.oregonwine.org/?p=27297', 'https://en.wikipedia.org/wiki/The_Eyrie_Vineyards']
 checked: '2026-12-23'
+visit: {parking: Most wineries have free parking., bring: 'A driver who isn''t tasting, water and snacks.', timing: 'Tasting rooms open all year. Summer is busiest, and harvest is around September and October.', address: Start around Dundee and Newberg on Highway 99W, price: 'Tastings are often $25 to $40 a person, and some are free if you buy bottles.'}
 ---
-When David and Diana Lett had their first Pinot noir to sell, they mailed a brochure to 400 wine lovers. Exactly one person answered.
+The Dundee Hills are the heart of Oregon wine country, with dozens of small wineries on red hillsides about an hour from Portland. When David and Diana Lett had their first Pinot noir to sell, they mailed a brochure to 400 wine lovers. Exactly one person answered.
 
 David had arrived in Oregon in 1965 with what the *Oregon Wine Press* calls "3,000 cuttings and a theory." The theory was that Pinot noir, the famous red grape of Burgundy in France, would do well here. His teachers in California had told him it wouldn't.
 

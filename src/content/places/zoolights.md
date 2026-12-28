@@ -19,8 +19,9 @@ look_for: Animals made of light. Some of them seem to move.
 nearby: []
 sources: ['https://www.oregonzoo.org/', 'https://www.travelportland.com/']
 checked: '2026-12-23'
+visit: {parking: A paid lot that fills early. MAX stops at the gate., bring: 'Warm coats, gloves and spare mittens.', timing: 'Late November to early January, after dark.', address: '4001 SW Canyon Rd, Portland', price: A separate ticket from the daytime zoo. The price changes with the night., phone: 503-226-1561}
 ---
-Every winter, the zoo stays open after dark, and the brightest animals are the ones that need a plug.
+ZooLights is the Oregon Zoo's winter light show, with more than a million bulbs and a good chance of hot chocolate. The brightest animals are the ones that need a plug.
 
 ZooLights fills the grounds with lights in the shapes of birds, fish and beasts of every size. You walk through tunnels of color, and a small train rolls past dozens of life-size lantern animals. Families shuffle along in thick coats, holding hot chocolate and somebody's lost mitten.
 

@@ -8,7 +8,8 @@ part: north
 entry: Free to browse
 setting: Indoors
 tip: Look up at the dome before the lights go down.
+visit: {parking: Free street parking nearby., timing: 'Usually open daily. Films are in the evening, with some afternoons.', address: '8203 N Ivanhoe St, Portland', price: A normal movie ticket. The pub is free to enter., phone: 503-283-8520}
 ---
-This building came to St. Johns by boat. It liked the place and stayed.
+The St. Johns Theater is a movie theater and pub in a round, domed building from the 1905 world's fair. The building came here by boat. It liked the place and stayed.
 
-In 1905, Portland held a world's fair called the Lewis and Clark Exposition. The National Cash Register company built a domed hall there to show off its machines. When the fair closed, the building was floated down the river on a barge. It has been a church, a movie house and a veterans' hall. The McMenamins company reopened it in 1998 as a cinema and pub.
+Portland's world's fair was called the Lewis and Clark Exposition. The National Cash Register company built the domed hall there to show off its machines. When the fair closed, it was floated down the river on a barge. It has been a church, a movie house and a veterans' hall. The McMenamins company reopened it in 1998 as a cinema and pub.

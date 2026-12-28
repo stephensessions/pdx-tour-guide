@@ -19,11 +19,21 @@ const { Content } = await render(place);
 const area = areas.find((a) => a.slug === slug);
 // "Wine country" and "the Gorge" read oddly after "in".
 const named = area && (area.kind === 'city' || ['vancouver', 'astoria', 'central-oregon', 'southern-oregon', 'eastern-oregon', 'washington'].includes(area.slug));
+const v = p.visit ?? {};
+// Leave out a fact the list already gives.
+const rides = (t = '') => t.match(/\b(MAX|streetcar|bus|buses|tram|trolley|shuttle|ferry|train|walk|bike|drive)\b/gi)?.map((w) => w.toLowerCase()) ?? [];
+const sameWay = v.parking && rides(p.getting_there).length > 0 && rides(p.getting_there).every((w) => rides(v.parking).includes(w));
+// Prices go out of date (Stephen, 2026-12-27). Plain "Free" doesn't need the note.
+const price = v.price && (/^Free\.?$/.test(v.price) || (/^Free\b/.test(v.price) && !/\$|dollar|charge|cost|permit|toll|ticket/i.test(v.price)) ? v.price : `${v.price.replace(/([^.!?])$/, '$1.')} Prices can change.`);
+const parking = v.parking && (/\$/.test(v.parking) && !price?.endsWith('Prices can change.') ? `${v.parking.replace(/([^.!?])$/, '$1.')} Prices can change.` : v.parking);
+const [, number, whose] = v.phone?.match(/^([\d-]+)(.*)$/) ?? [];
 const facts = [
-  ['Area', p.area], ['Kind', p.eat?.kind], ['Food', p.eat?.cuisine], ['Opened', p.eat?.opened], ['Usual time', p.when], ['Entry', p.entry === 'Varies' ? 'Cost varies' : p.entry], ['Setting', p.setting === 'Both' ? 'Indoors and outdoors' : p.setting],
-  ['Time needed', p.time_needed], ['Best time', p.best_time], ['Good for', p.good_for && p.good_for.join(', ').replace(/^./, (c) => c.toUpperCase())],
-].filter(([, v]) => v);
-const visit = [['Getting there', p.getting_there], ['Access', p.access], ['Dogs', p.dogs]].filter(([, v]) => v);
+  ['Parking', parking], ['Getting there', sameWay ? undefined : p.getting_there], ['What to bring', v.bring], ['Timing', v.timing],
+  ['Usual time', v.timing ? undefined : p.when], ['Best time', v.timing ? undefined : p.best_time], ['Time needed', /\ballow\b/i.test(v.timing ?? '') ? undefined : p.time_needed],
+  ['Address', v.address], ['Area', p.area], ['Price', price], ['Entry', price ? undefined : p.entry === 'Varies' ? 'Cost varies' : p.entry], ['Phone', number],
+  ['Kind', p.eat?.kind], ['Food', p.eat?.cuisine], ['Opened', p.eat?.opened], ['Setting', p.setting === 'Both' ? 'Indoors and outdoors' : p.setting],
+  ['Good for', p.good_for && p.good_for.join(', ').replace(/^./, (c) => c.toUpperCase())], ['Access', p.access], ['Dogs', p.dogs],
+].filter(([, x]) => x);
 ---
 <Base title={`${p.name} | PDX Tour Guide`} description={p.summary}>
   <p class="crumb">{area ? <a href={`/places/#${area.slug}`}>{area.full} on the map</a> : <a href="/places/all/">All places</a>}</p>
@@ -32,9 +42,9 @@ const visit = [['Getting there', p.getting_there], ['Access', p.access], ['Dogs'
   <Content />
   {p.look_for && <p><strong>Look for:</strong> {p.look_for}</p>}
   {p.tip && <p class="tip"><strong>Tip:</strong> {p.tip}</p>}
-  <h2>Plan your visit</h2>
-  <dl class="facts">{[...facts, ...visit].map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}</dl>
-  <CheckFirst name={p.name} where={area?.kind === 'region' ? `${p.area} ${['washington', 'vancouver'].includes(area.slug) ? 'Washington' : 'Oregon'}` : 'Portland Oregon'} at={p.at} official={p.official} more={beforeYouGo({ ...p, id: place.id, slug, body: place.body })} />
+  <h2>Before you go</h2>
+  <dl class="facts">{facts.map(([k, x]) => <><dt>{k}</dt><dd>{k === 'Phone' ? <><a href={`tel:+1${number!.replaceAll('-', '')}`}>{number}</a>{whose}</> : x}</dd></>)}</dl>
+  <CheckFirst name={p.name} where={area?.kind === 'region' ? `${p.area} ${['washington', 'vancouver'].includes(area.slug) ? 'Washington' : 'Oregon'}` : 'Portland Oregon'} at={p.at} official={p.official} more={beforeYouGo({ ...p, id: place.id, slug, body: `${place.body} ${Object.values(v).join(' ')}` })} />
   {near.length > 0 && <><h2>Nearby</h2><ul class="links">{near.map((n) => <li><a href={`/places/${n.id}/`}>{n.name}</a></li>)}</ul></>}
   {area && <p><a href={`/places/in/${area.slug}/`}>More places in {named ? area.full : 'this area'}</a></p>}
   {p.eat && <p><a href="/restaurants/">Top 99 Portland Restaurants</a></p>}

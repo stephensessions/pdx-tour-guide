@@ -18,8 +18,9 @@ look_for: The drinking troughs around the base. They were for animals.
 nearby: []
 sources: ['https://www.portland.gov/water/improvements/construction/thompson-elk-fountain-restoration-project']
 checked: '2026-12-23'
+visit: {parking: Street meters or a downtown garage., timing: Any time., address: 'SW Main St between SW 3rd and SW 4th avenues, Portland', price: Free}
 ---
-There's an elk standing in the middle of Main Street. Cars go around him, and he has never once moved over.
+The Thompson Elk is a life-size bronze elk on a stone fountain, standing in the middle of Main Street downtown. Cars go around him, and he has never once moved over.
 
 He's been here since 1900, on top of a stone fountain that was built to give water to people and animals. In those days, a thirsty horse was a normal thing to meet downtown.
 

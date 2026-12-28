@@ -16,8 +16,9 @@ look_for: The jail cell of Minoru Yasui.
 nearby: []
 sources: ['https://jamo.org/', 'https://wweek.com/culture/2024/06/11/japanese-american-museum-of-oregon', 'https://traveloregon.com/things-to-do/oregon-attractions/museums/japanese-american-museum-of-oregon/', 'https://www.orartswatch.org/resistance-relocating-minoru-yasuis-prison-cell/', 'https://artsandculture.google.com/story/lwUBzE66YobRcg']
 checked: '2026-12-23'
+visit: {parking: Street meters and paid lots. MAX stops a short walk away., timing: 'Usually open Wednesday to Sunday, from about 11 a.m. to 4 p.m.', address: '411 NW Flanders St, Portland. The entrance is on NW 4th Ave.', price: A small admission charge. Free on the first Sunday of the month., phone: 503-224-1458}
 ---
-Before the Second World War, the streets around this museum were Nihonmachi, Portland's Japantown. It was a busy center for Japanese communities across the Northwest.
+The Japanese American Museum of Oregon tells the story of Japanese American life in Oregon, from the first arrivals to today. Before the Second World War, the streets around this museum were Nihonmachi, Portland's Japantown. It was a busy center for Japanese communities across the Northwest.
 
 In 1942 the US government forced Japanese Americans from their homes and held them in camps. The museum tells what came before, what happened and how people rebuilt their lives. Its main exhibit is *Oregon's Nikkei: An American Story of Resilience.*
 

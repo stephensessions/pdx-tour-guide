@@ -10,7 +10,8 @@ setting: Outdoors
 tip: Pick up a picnic in the Pearl and come at sunset.
 sources: ['https://en.wikipedia.org/wiki/The_Fields_Park']
 checked: '2026-12-24'
+visit: {parking: Street meters., bring: A picnic and a ball., timing: 'Open every day, from early morning until late evening.', address: '1099 NW Overton St, Portland', price: Free}
 ---
-This is where the Pearl District keeps its dogs, its children and its sky.
+The Fields is a 3.2-acre park in the Pearl District, with a big oval lawn, a playground, a dog park and a view of the Fremont Bridge. This is where the Pearl District keeps its dogs, its children and its sky.
 
-The Fields is the largest of the Pearl District's new parks, at 3.2 acres. The oval lawn is good for lying down on, and the Fremont Bridge fills the view at one end. There's a fenced playground and a fenced dog park, and the fences are for different reasons. There's also a Portland Loo, a public toilet designed here and now sold to other cities.
+It's the largest of the Pearl's new parks. Both the playground and the dog park are fenced, for different reasons. There's also a Portland Loo, a public toilet designed here and now sold to other cities.

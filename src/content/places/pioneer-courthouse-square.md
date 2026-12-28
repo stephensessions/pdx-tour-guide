@@ -18,8 +18,9 @@ look_for: Pink and green spotted bugs crawling on the carved yellow roses of the
 nearby: [portland-art-museum, waterfront-park, powells-city-of-books]
 sources: ['https://www.portland.gov/parks/pioneer-courthouse-square', 'https://en.wikipedia.org/wiki/Pioneer_Courthouse_Square']
 checked: '2026-12-23'
+visit: {parking: 'Street meters and city SmartPark garages are nearby. It''s easier to come by MAX, which stops at the Square.', bring: 'Coffee, and a coat you can sit on in winter.', timing: 'Open every day. Come just before noon for the Weather Machine, and allow about 30 minutes.', address: 'SW Broadway and SW Yamhill St, Portland', price: Free, phone: 503-223-1613}
 ---
-In 1849 a shoemaker bought this whole block for $24 and a pair of boots. Today a dragon lives here in a metal column. It comes out at noon, but only when the weather is about to be terrible.
+Pioneer Courthouse Square is a big brick plaza in the middle of downtown, with steps to sit on, chess tables and something going on most days. In 1849 a shoemaker bought this whole block for $24 and a pair of boots. Today a dragon lives here in a metal column. It comes out at noon, but only when the weather is about to be terrible.
 
 The block held a school first, and then the Portland Hotel, which opened in 1890 and was the center of the city's social life for decades. It was torn down in 1951 to park cars. In 1969 planners turned down an 800-car garage and asked for a public plaza instead. A design contest drew 162 entries, and more than 10,000 people came to the opening on April 6, 1984.
 

@@ -18,8 +18,9 @@ look_for: The blacksmiths, who show how iron tools were made in the 1800s.
 nearby: []
 sources: ['https://www.nps.gov/places/fortvancouver.htm', 'https://www.visitvancouverwa.com/things-to-do/historic-sites-and-museums/fort-vancouver/', 'https://www.recreation.gov/sitepass/2708']
 checked: '2026-12-23'
+visit: {parking: Free lots at the fort and the visitor center., bring: A hat and water in summer. The site is wide open., timing: 'Usually open Tuesday to Saturday, from 9 a.m. Allow two hours or more.', address: '1001 E 5th St, Vancouver, Washington', price: 'About $10 for ages 16 and up, for the rebuilt fort. The grounds, visitor center and air museum are free.', phone: 360-816-6230}
 ---
-There are two Vancouvers, and this is the one that keeps having to explain itself.
+Fort Vancouver is a rebuilt British fur trading post, with a visitor center and free air museum, just across the river in Vancouver, Washington. There are two Vancouvers, and this is the one that keeps having to explain itself. Its story takes in half the world.
 
 In the 1840s, the fort here had the largest Native Hawaiian community outside Hawaii. They worked beside French Canadians, Scots, Irish, English and Métis people, and members of more than 25 Native nations.
 

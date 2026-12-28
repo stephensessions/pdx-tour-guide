@@ -1,5 +1,6 @@
 import city from '../data/water-and-loos.json';
 import { walks } from '../data/walks';
+import { CITY, areas } from '../data/areas';
 import { areaOf } from './areas';
 import { metres, type LngLat } from './geo';
 import { allPlaces } from './places';
@@ -16,7 +17,9 @@ function share(pins: Pin[]): Pin[] {
   }
   return out;
 }
-const places = async (): Promise<Pin[]> => (await allPlaces()).filter((p) => p.at && p.slug).map((p) => ({ name: p.name, text: p.summary, at: p.at!, href: `/places/${p.id}/`, kind: p.eat ? 'restaurant' : 'place', ...(p.eat && { kinds: ['restaurant', 'place'] }), area: p.slug! }));
+// A place far outside the city but listed with one of its parts, such as Warrior Rock Lighthouse, would stretch that part's map. It shows in lists, with directions.
+const farOut = (slug: string, [, y]: number[]) => areas.find((a) => a.slug === slug)?.kind === 'city' && (y > CITY[3] + 0.05 || y < CITY[1] - 0.05);
+const places = async (): Promise<Pin[]> => (await allPlaces()).filter((p) => p.at && p.slug && !farOut(p.slug, p.at)).map((p) => ({ name: p.name, text: p.summary, at: p.at!, href: `/places/${p.id}/`, kind: p.eat ? 'restaurant' : 'place', ...(p.eat && { kinds: ['restaurant', 'place'] }), area: p.slug! }));
 export const placePins = async () => share(await places());
 const walkPins = (): Pin[] => walks.map((w) => ({ name: /walk|crawl/i.test(w.title) ? w.title : `${w.title} walk`, text: `Starts here. ${w.distance}.`, at: w.stops[0].at, href: `/walks/${w.slug}/`, kind: 'walk', area: areaOf(w.title, w.stops[0].at) }));
 // Seven of the 99 are already on the map as places.

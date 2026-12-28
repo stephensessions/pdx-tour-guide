@@ -18,13 +18,14 @@ look_for: The waterfall rocks. They came from Mount Hood and Mount Adams.
 nearby: []
 sources: ['https://www.portland.gov/parks/crystal-springs-rhododendron-garden', 'https://www.travelportland.com/directory/crystal-springs-rhododendron-garden', 'https://en.wikipedia.org/wiki/Crystal_Springs_Rhododendron_Garden']
 checked: '2026-12-23'
+visit: {parking: A small lot at the gate and street parking. Both fill in spring., bring: 'A camera. Leave the bread at home, because it''s bad for ducks.', timing: Usually open every day from 10 a.m. The best flowers are from April to Mother's Day., address: 'SE 28th Ave and SE Woodstock Blvd, Portland', price: 'About $9 for adults, $8 for seniors, $6 for ages 6 to 18'}
 ---
-Before the flowers, there was Shakespeare. Students from Reed College, next door, once had an outdoor theater here. When they left, the blackberries moved in, and people called the spot Shakespeare Island.
+Crystal Springs is a nine-acre garden around a lake, with more than 2,500 rhododendrons and a great many ducks. Before the flowers, there was Shakespeare. Students from Reed College, next door, once had an outdoor theater here. When they left, the blackberries moved in, and people called the spot Shakespeare Island.
 
-In 1950, local members of the American Rhododendron Society cleared it for a test garden. The test seems to have gone well. Today there are more than 2,500 rhododendrons, azaleas and other plants.
+In 1950, local members of the American Rhododendron Society cleared it for a test garden. The test seems to have gone well. There are azaleas here too, along with the rhododendrons.
 
 A rhododendron is a big evergreen bush that does very little for most of the year, then shows off. The first flowers open in early spring. The largest display comes around Mother's Day in May.
 
-A lake fed by springs wraps around much of the garden, and ducks and geese treat it as their own. Follow the paths over the bridges, and find the waterfalls. The rocks came all the way from Mount Hood and Mount Adams. That's two volcanoes in one garden.
+The lake is fed by springs, and the ducks and geese treat it as their own. Follow the paths over the bridges, and find the waterfalls. The rocks came all the way from Mount Hood and Mount Adams. That's two volcanoes in one garden.
 
 Volunteers have looked after the garden since it began.

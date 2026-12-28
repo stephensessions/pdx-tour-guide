@@ -17,12 +17,11 @@ look_for: 'Three volcanoes on a clear day: Mount Hood, Mount St. Helens and Moun
 nearby: [omsi]
 sources: ['https://www.portland.gov/transportation/portland-aerial-tram', 'https://www.travelportland.com/attractions/portland-aerial-tram/']
 checked: '2026-12-23'
+visit: {parking: Very limited. Take the streetcar or the MAX Orange Line., bring: A camera and a clear day., timing: 'Monday to Saturday, except major holidays. The ride takes about four minutes. The middle of the day is quieter.', address: '3303 S Bond Ave, Portland', price: About $8.75 for a round trip. Transit passes don't work here., phone: 503-865-8726}
 ---
-Most people on this ride aren't sightseeing. They're going to work, to class or to see a doctor, and they stopped noticing long ago that they were flying.
+The Portland Aerial Tram is a cable car that climbs 500 feet from the riverside to a hospital on the hill, with wide views of the city and the mountains. Most people on this ride aren't sightseeing. They're going to work, to class or to see a doctor, and they stopped noticing long ago that they were flying.
 
-The tram links the riverside with a hospital and university at the top of Marquam Hill.
-
-You can ride it anyway, for a few minutes of floating over the city. The cabin rises 500 feet and travels at 22 miles per hour. You cross a freeway and the rooftops of an old neighborhood. If the freeway is jammed, try not to wave.
+You can ride it anyway, for a few minutes of floating over the city. The cabin travels at 22 miles per hour. You cross a freeway and the rooftops of an old neighborhood. If the freeway is jammed, try not to wave.
 
 The two silver cabins have names. Jean honors the first woman to earn an engineering degree at Oregon State University. Walt honors the first African American graduate of the University of Oregon Medical School.
 

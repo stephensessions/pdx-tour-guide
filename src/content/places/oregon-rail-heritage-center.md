@@ -16,8 +16,9 @@ look_for: The wheels on number 4449. Stand next to one and see who's taller.
 nearby: []
 sources: ['https://orhf.org/locomotives/', 'https://www.travelportland.com/directory/oregon-rail-heritage-center', 'https://en.wikipedia.org/wiki/Oregon_Rail_Heritage_Center', 'https://en.wikipedia.org/wiki/Southern_Pacific_4449']
 checked: '2026-12-23'
+visit: {parking: A small free lot. MAX and the streetcar stop beside it., timing: Usually open Thursday to Sunday afternoons., address: '2250 SE Water Ave, Portland', price: 'About $6 for adults, $5 for seniors, $4 for children', phone: 503-233-1156}
 ---
-The city of Portland owns three steam locomotives. Most cities make do with buses.
+The Oregon Rail Heritage Center is a working engine house near OMSI, with three giant steam locomotives inside. They belong to the city of Portland. Most cities make do with buses.
 
 They were a gift. In 1958 the railroads had no more use for them, so they gave them to Portland, and the engines were parked beside Oaks Park. Most people thought they'd never move again. A railroad worker named Jack Holst kept oiling their moving parts anyway, just in case.
 

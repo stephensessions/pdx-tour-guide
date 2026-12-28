@@ -19,8 +19,9 @@ look_for: The carved posts on the staircases. Many of the carvers were beginners
 nearby: []
 sources: ['https://oregonencyclopedia.org/articles/timberline_lodge/', 'https://timberlinelodge.com/about-us/history', 'https://en.wikipedia.org/wiki/Timberline_Lodge', 'https://timberlinelodge.com/hotel-policies/', 'https://timberlinelodge.com/plan-your-trip/parking-ev-charging/']
 checked: '2026-12-23'
+visit: {parking: Free in summer. In winter you need a Sno-Park permit. The lot fills on snowy weekends., bring: 'A warm coat all year, and tire chains in winter.', timing: Open every day. Skiing runs for much of the year. Allow an hour or two., address: '27500 E Timberline Rd, Government Camp', price: Free to look around, phone: 503-272-3311}
 ---
-Many of the people who built this hotel were learning as they went. Hotels don't usually admit that.
+Timberline Lodge is a huge wood and stone hotel from the 1930s, 6,000 feet up Mount Hood, and you're welcome to walk in and look around. Many of the people who built this hotel were learning as they went. Hotels don't usually admit that.
 
 It was built in the 1930s to give people work during the Great Depression. Interior designer Margery Hoffman Smith said that "carpenters became cabinet makers."
 
@@ -30,4 +31,4 @@ Then it nearly fell apart. The lodge closed during World War II, and by 1955 it 
 
 If the outside looks familiar, you may have seen *The Shining*. It played the hotel in the 1980 film. The real one is much friendlier.
 
-It is still a working hotel, 6,000 feet up Mount Hood, and more than two million people visit each year. You don't need a room to come in and look around, because the lodge is open to the public every day.
+It is still a working hotel, and more than two million people visit each year. You don't need a room to come in.

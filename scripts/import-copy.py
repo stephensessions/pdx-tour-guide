@@ -57,6 +57,14 @@ def official(v):
     if not isinstance(v, dict) or '[NEED' in str(v) or v['url'] in NO_ANSWER: return None
     return {**v, 'url': v['url'].replace('https://', 'https://www.')} if v['url'] in WWW else v
 
+# Since copy version 8, a story ends with a list of facts in bold labels. The page shows that list as "Before you go".
+LABELS = {'Parking': 'parking', 'What to bring': 'bring', 'Timing': 'timing', 'Address': 'address', 'Price': 'price', 'Phone': 'phone'}
+def before_you_go(slug, body):
+    story, found = re.split(r'\n+(?=- \*\*)', body, maxsplit=1)[0], re.findall(r'^- \*\*(.+?):\*\* (.+)$', body, re.M)
+    if not found: return body, None
+    assert story + '\n\n' + '\n'.join(f'- **{a}:** {b}' for a, b in found) == body, f'{slug}: the list at the end is not in the usual shape'
+    return story, {LABELS[a]: re.sub(r'\*([^*\n]+)\*', r'\1', b.strip()) for a, b in found}
+
 # --- the food groups people can filter by; the copy's own `cuisine` is too exact for that ---
 FOOD = {
     'Thai and Vietnamese': 'langbaan eem nongs-khao-man-gai paadee yaowarat luc-lac ha-vl rose-vl-deli memoire-ca-phe the-paper-bridge pho-oregon',
@@ -97,7 +105,6 @@ for f in sorted(COPY.glob('batch-*.md')):
         slug = re.findall(r'^#+ .*?([a-z0-9-]+)\.md', s[:m.start()], re.M)[-1]
         d, body = yaml.safe_load(m[1]), m[2].strip()
         assert '[NEED' not in body, slug
-        if slug == 'belmont': body = body.replace("Closer to the river there's Avalon", "There's also Avalon")  # the map says otherwise; waiting for Stephen
         d['sources'] = d.get('sources') or []
         d['checked'] = None if '[NEED' in str(d.get('checked')) else str(d['checked'])
         at = d['at'] if isinstance(d['at'], list) and slug not in NO_PIN else None
@@ -113,6 +120,7 @@ for f in sorted(COPY.glob('batch-*.md')):
         e = dict(name=d['name'], summary=d['summary'], order=d.get('order') or 100 + n, at=at, area=d['area'], region=d.get('region'), part=None if d.get('region') else PARTS.get(n) or ({'citywide': None}.get(says[-1], says[-1]) if says else None),
                  entry=d['entry'], setting=d['setting'], tip=clean(d.get('tip')), official=official(d['official']), when=clean(d.get('when')), time_needed=clean(d.get('time_needed')), best_time=clean(d.get('best_time')),
                  getting_there=clean(d.get('getting_there')), access=clean(d.get('access')), dogs=clean(d.get('dogs')), good_for=clean(d.get('good_for')), look_for=clean(d.get('look_for')), nearby=d.get('nearby'), sources=d['sources'] or None, checked=d['checked'] if d['sources'] else None)
+        body, e['visit'] = before_you_go(slug, body)
         places[slug] = ({k: v for k, v in e.items() if v is not None}, body)
 kept = sorted(set(existing) - set(places))  # in the app, but not in this folder
 for p in PLACES.glob('*.md'):

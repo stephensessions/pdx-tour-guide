@@ -18,10 +18,11 @@ look_for: Balsa wood planes gliding down from the top. You can buy one and send 
 nearby: [haystack-rock]
 sources: ['https://www.opb.org/article/2026/03/21/astoria-oregon-celebrates-astoria-column-centennial-/', 'https://oregonencyclopedia.org/articles/astoria_column/']
 checked: '2026-12-23'
+visit: {parking: 'At the column, with a yearly permit you buy there.', bring: 'Good shoes, a jacket, and a dollar or two for a toy plane.', timing: Open every day. The stairs close in some bad weather. Allow about 45 minutes., address: '1 Coxcomb Dr, Astoria', price: 'Free to climb. Parking is about $10 a car, good for the year.', phone: 503-325-2963}
 ---
-Buy a balsa wood plane before you climb. People throw them from the top, and a donor nobody has named helps keep them cheap.
+The Astoria Column is a painted tower on a hilltop, with 164 steps inside and views of the river, the ocean and the town. Buy a balsa wood plane before you climb. People throw them from the top, and a donor nobody has named helps keep them cheap.
 
-It's 164 steps up a spiral staircase, with no elevator. You'll come out 125 feet above the hill. Look for the Columbia River and the town below.
+The staircase is a spiral, with no elevator. You'll come out 125 feet above the hill. Look for the Columbia River and the town below.
 
 The outside of the column is a long picture, wrapped around it like a ribbon. It begins with the Clatsop and Chinook peoples and ends with the arrival of the railroad in 1893. Artist Attilio Pusterla scratched the scenes through layers of colored plaster in 1926.
 

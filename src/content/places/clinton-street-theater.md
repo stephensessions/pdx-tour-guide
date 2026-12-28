@@ -10,7 +10,8 @@ setting: Indoors
 tip: If it's your first Rocky Horror, say so. They'll be kind, mostly.
 sources: ['https://en.wikipedia.org/wiki/Cinemas_in_Portland,_Oregon']
 checked: '2026-12-24'
+visit: {parking: Free street parking nearby., bring: A costume on Saturdays., timing: Most evenings., address: '2522 SE Clinton St, Portland', price: A normal movie ticket, phone: 503-897-0744}
 ---
-People have been shouting at the screen in this cinema for over 45 years. It's always the same film, and they're always ready.
+The Clinton Street Theater is a small movie house from 1915 that has shown *The Rocky Horror Picture Show* every Saturday night since 1978. People shout at the screen. They're supposed to.
 
-The Clinton began showing films in 1915, and it's one of the oldest cinemas in the country still at work. Since 1978 it has shown *The Rocky Horror Picture Show* every Saturday night. When theaters had to close in 2020, one person kept playing it to an empty room, so as not to break the run. The rest of the week there are documentaries, strange old films, local work and the odd concert.
+It's one of the oldest cinemas in the country still at work. When theaters had to close in 2020, one person kept playing the film to an empty room, so as not to break the run. The rest of the week there are documentaries, strange old films, local work and the odd concert.

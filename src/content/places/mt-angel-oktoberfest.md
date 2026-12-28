@@ -17,8 +17,9 @@ look_for: The Fruchtsaeule, a 20-foot tower covered in the year's harvest.
 nearby: []
 sources: ['https://oregonencyclopedia.org/articles/mt_angel_oktoberfest', 'https://www.travelportland.com/event/6839a97c6db9061d7eb9cacb/']
 checked: '2026-12-23'
+visit: {parking: 'Paid lots in fields around the town. Follow the signs, and arrive early.', bring: 'Cash, comfortable shoes and your own leather shorts, if you own any.', timing: 'Usually the second full week of September, Thursday to Sunday.', address: 'Downtown Mt. Angel, around Church and Garfield streets', price: The town and family areas are free. The beer and wine gardens charge at the door.}
 ---
-In 1966, about 1,700 people lived in Mt. Angel. That September they held a party, and about 39,000 guests came. Somebody must have been told to bring more chairs.
+Mt. Angel Oktoberfest is a four-day harvest party each September, with German music, beer, sausages and dancing, in a small town about an hour south of Portland. In 1966, about 1,700 people lived in Mt. Angel. That September they held a party, and about 39,000 guests came. Somebody must have been told to bring more chairs.
 
 The town was settled largely by German and Swiss families, so they borrowed the idea from Bavaria. The first beer garden was a tent. Today the festival fills the town for four days, with music, dancing, sausages and four places to raise a glass. Many people dress for it, so don't be surprised if the person behind you is in leather shorts.
 

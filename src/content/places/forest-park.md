@@ -18,8 +18,9 @@ look_for: The Stone House, a landmark on the hiking routes from Lower Macleay.
 nearby: [pittock-mansion, cathedral-park]
 sources: ['https://www.portland.gov/parks/forest-park', 'https://oregonencyclopedia.org/articles/forest_park/', 'https://www.portland.gov/parks/nature/trail-closures-and-delays', 'https://en.wikipedia.org/wiki/Forest_Park_(Portland,_Oregon)']
 checked: '2026-12-23'
+visit: {parking: Small free lots at the trailheads. Lower Macleay fills early on weekends., bring: 'Water, good shoes, a rain jacket and a saved map.', timing: 'Open every day in daylight, all year. Trails are muddy in winter.', address: 'Lower Macleay entrance, 2960 NW Upshur St, Portland', price: Free}
 ---
-Forest Park was dedicated in 1948 at an abandoned oil well. Nobody had found any oil, which disappointed everyone except the trees.
+Forest Park is one of the largest city forests in the country, with more than 5,100 acres of trees and miles of trails. It was dedicated in 1948 at an abandoned oil well. Nobody had found any oil, which disappointed everyone except the trees.
 
 People had tried to make a living from these hills before. Settlers claimed the land and cut the timber, but the bare slopes slid, and they gave up. In 1903 the Olmsted Brothers, a famous firm of park designers, told the city to save the forest instead. It took 45 years, and the park opened with 4,200 acres. Today it has more than 5,100 and stretches for over eight miles.
 

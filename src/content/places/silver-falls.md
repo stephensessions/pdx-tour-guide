@@ -19,8 +19,9 @@ look_for: The back of a waterfall. The trail goes behind four of them.
 nearby: []
 sources: ['https://stateparks.oregon.gov/park_211.php', 'https://willamettevalley.org/silver-falls-state-park-history', 'https://oregonencyclopedia.org/articles/silver_falls_state_park/']
 checked: '2026-12-23'
+visit: {parking: Large lots at South Falls and North Falls. A permit is needed., bring: 'Good shoes, a rain jacket, water and a flashlight in winter.', timing: 'Open every day in daylight. Spring has the most water, and October the best color.', address: '20024 Silver Falls Highway SE, Sublimity', price: Parking is $10 a day for Oregon cars and $12 for others., phone: 503-873-8681}
 ---
-In the late 1920s, the owner of South Falls pushed junk cars over the edge, and charged people to watch.
+Silver Falls is a state park with ten big waterfalls on one loop trail, about an hour and a quarter from Portland. You can walk behind several of them. In the late 1920s, the owner of South Falls pushed junk cars over the edge, and charged people to watch.
 
 A photographer from nearby Silverton, June Drake, had a better idea. In 1931 he proposed that Salem's Chamber of Commerce buy the land around the falls and pass it to the state. He worked on it with Samuel Boardman, Oregon's first parks chief, and the park opened in July 1933. Workers from the Civilian Conservation Corps, a jobs program of the 1930s, then built many of its structures.
 

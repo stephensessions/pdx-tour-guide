@@ -18,8 +18,9 @@ look_for: The bare rock near the basketball court. That's the inside of the volc
 nearby: []
 sources: ['https://www.portland.gov/parks/mt-tabor-park', 'https://www.travelportland.com/attractions/mount-tabor-park/', 'https://en.wikipedia.org/wiki/Mount_Tabor_(Oregon)']
 checked: '2026-12-23'
+visit: {parking: Free lots inside the park and street parking. The roads close to cars on Wednesdays., bring: 'Water, good shoes and something to eat at sunset.', timing: Open every day from 5 a.m. to midnight. Sunset is the favorite hour., address: 'SE 60th Ave and SE Salmon St, Portland', price: Free}
 ---
-Portland bought this hill for a park in 1909. Then, a few years later, workers digging a road found out it was a volcano. By then it was too late to ask for the money back.
+Mount Tabor is a forested park on an extinct volcano in Southeast Portland, with trails, open reservoirs and views across the city. Portland bought this hill for a park in 1909. Then, a few years later, workers digging a road found out it was a volcano. By then it was too late to ask for the money back.
 
 There's no need to hurry your sandwich. Mount Tabor belongs to a group of volcanoes that has been quiet for more than 300,000 years. The workers gathered up the cinders they'd found and used them to surface the park's roads.
 

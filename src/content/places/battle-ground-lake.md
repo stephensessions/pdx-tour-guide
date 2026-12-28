@@ -10,7 +10,8 @@ setting: Outdoors
 tip: The water is cold and gets deep quickly. A state parking pass is needed.
 sources: ['https://en.wikipedia.org/wiki/List_of_Washington_state_parks']
 checked: '2026-12-24'
+visit: {parking: 'On site, with a Washington Discover Pass you can buy there.', bring: 'A swimsuit, a towel, life jackets and good shoes.', timing: Open every day in daylight. Summer weekends fill up., address: '18002 NE 249th St, Battle Ground, Washington', price: 'Free. Parking is $10 a day, or $45 for a yearly Discover Pass.', phone: 360-687-4621}
 ---
-There was no battle at Battle Ground. There was an argument, and it was settled politely.
+Battle Ground Lake is a small round lake in an old volcanic crater, inside a state park of fir forest about 40 minutes from Portland. There was no battle at Battle Ground. There was an argument, and it was settled politely.
 
-The lake sits in the crater left by an ancient volcano, like a much smaller cousin of Crater Lake. The state park around it covers about 280 acres of fir forest. There's a swimming area, a boat launch, a trail around the shore and more trails for horses and bikes. The town's name comes from 1855, when settlers expected a fight between soldiers and a group of Klickitat people. It never happened.
+It's like a much smaller cousin of Crater Lake. There's a swimming area, a boat launch, a trail around the shore and more trails for horses and bikes. The town's name comes from 1855, when settlers expected a fight between soldiers and a group of Klickitat people. It never happened.

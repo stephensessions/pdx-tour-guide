@@ -15,11 +15,12 @@ look_for: The stained-glass skylight, once the coffee has stopped burning.
 nearby: []
 sources: ['https://www.oregonencyclopedia.org/articles/hubers/']
 checked: '2026-12-23'
+visit: {parking: Street meters and paid garages. MAX stops close by., timing: 'Usually open for lunch and dinner on weekdays, and from late afternoon on Sundays. Book ahead for the holidays.', address: '411 SW 3rd Ave, Portland', price: Mid-range restaurant prices, phone: 503-228-5686}
 eat: {kind: Restaurant and bar, cuisine: Roast turkey and Spanish coffee, food: American and Northwest, opened: '1879', era: classic}
 ---
-In 1894 the river flooded downtown Portland, and Huber's went on serving food from a rowboat.
+Huber's is an old downtown restaurant that opened in 1879, known for roast turkey and flaming Spanish coffee. In 1894 the river flooded downtown, and Huber's went on serving food from a rowboat.
 
-It was already an old place by then. Huber's opened as a saloon in 1879, and it may be the oldest restaurant in the city. The man in the rowboat was Jim Louie. He came from China at the age of 11, and he was in charge of the roast turkey here for decades. His family has owned the restaurant for more than a century.
+It was already an old place by then. It began as a saloon, and it may be the oldest restaurant in the city. The man in the rowboat was Jim Louie. He came from China at the age of 11, and he was in charge of the roast turkey here for decades. His family has owned the restaurant for more than a century.
 
 Roast turkey is still the dish the place is known for, so Thanksgiving never really ends.
 

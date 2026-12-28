@@ -16,10 +16,11 @@ look_for: The building itself. The family had it built for the business.
 nearby: []
 sources: ['https://www.nps.gov/places/dean-s-beauty-salon-and-barber-shop.htm', 'https://www.npr.org/transcripts/1117658748', 'https://ww1.up.edu/news/2022/12/a-sacred-and-historic-space.html']
 checked: '2026-12-23'
+visit: {parking: Free street parking nearby., timing: The outside can be seen any day. Appointments are by arrangement., address: '215 NE Hancock St, Portland', price: Free to see from outside}
 ---
-In the early 1940s, Benjamin and Mary Rose Dean left Birmingham, Alabama, with their three children, for a new life in Portland. He worked as a welder in the shipyards. She did hair.
+Dean's is a family-owned beauty salon and barber shop in Northeast Portland, in the same building since 1956. In the early 1940s, Benjamin and Mary Rose Dean left Birmingham, Alabama, with their three children, for a new life in Portland. He worked as a welder in the shipyards. She did hair.
 
-They saved, and in 1956 their own building opened here on Hancock Street, with a beauty salon and a barber shop side by side. It was one of many in the neighborhood in those years, when Lower Albina was home to most of Portland's Black community.
+They saved, and opened their own building here on Hancock Street, with the salon and the barber shop side by side. It was one of many in the neighborhood in those years, when Lower Albina was home to most of Portland's Black community.
 
 Most of the others are gone. Dean's is still open, and still in the family. The National Park Service calls it one of the oldest Black-owned salons in the city to have stayed in business without a break. In 2022 it was added to the National Register of Historic Places.
 

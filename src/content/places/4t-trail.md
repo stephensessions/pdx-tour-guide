@@ -13,8 +13,9 @@ look_for: Council Crest, at the top. It's a good place for lunch.
 nearby: []
 sources: ['https://henryehooper.blog/running-council-crest/']
 checked: '2026-12-23'
+visit: {parking: Leave the car at your hotel. The loop starts and ends on public transit., bring: 'Water, good shoes, a rain jacket, a saved map and a card to tap on MAX.', timing: 'Monday to Saturday, when the tram runs. Allow about half a day.', address: 'Start at the Washington Park MAX station, or anywhere on the loop', price: 'A tram ticket, plus a TriMet fare. The walk is free.'}
 ---
-The four Ts are trail, tram, trolley and train. Put them together and you get a loop around Portland without driving a mile.
+The 4T is a loop around Portland by trail, tram, trolley and train. It's a good day out for anyone who likes hiking but also likes sitting down. Put the four together and you get around the city without driving a mile.
 
 The trail comes first. You walk through the woods of the West Hills and up to Council Crest, one of the highest spots in the city. Then the path drops through a forest park toward the hospital on Marquam Hill.
 

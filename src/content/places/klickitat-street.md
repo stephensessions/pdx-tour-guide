@@ -8,7 +8,8 @@ part: northeast
 entry: Free
 setting: Outdoors
 tip: The people who live here are used to it, but stay on the sidewalk.
+visit: {parking: Free street parking nearby., bring: A copy of the book., timing: Any time in daylight., address: 'NE Klickitat St, near NE 33rd Ave, Portland', price: Free}
 ---
-Fans of Ramona Quimby come here from all over the world to look at a perfectly normal street.
+Klickitat Street is the real street where Beverly Cleary's Ramona Quimby lives, in Northeast Portland. Fans come from all over the world to look at it. It's perfectly normal.
 
-Beverly Cleary set her stories about Ramona, Beezus, Henry Huggins and Ribsy on and around Klickitat Street. She grew up a few blocks away. It's a quiet street of modest houses and big trees, now marked as a route for bicycles. Nothing much has changed, which is exactly the point. Bronze statues of the characters are in Grant Park, a short walk south.
+Beverly Cleary set her stories about Ramona, Beezus, Henry Huggins and Ribsy on and around it. She grew up a few blocks away. It's a quiet street of modest houses and big trees, now marked as a route for bicycles. Nothing much has changed, which is exactly the point. Bronze statues of the characters are in Grant Park, a short walk south.

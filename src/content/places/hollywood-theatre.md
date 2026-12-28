@@ -15,8 +15,9 @@ look_for: The white tower over the door, covered in carved decoration.
 nearby: []
 sources: ['https://oregonencyclopedia.org/articles/hollywood_theatre/', 'https://www.wweek.com/culture/2024/11/12/2010-saving-the-hollywood-theatre/', 'https://www.travelportland.com/culture/hollywood-theatre/']
 checked: '2026-12-23'
+visit: {parking: Free street parking on the side streets. MAX stops a short walk away., timing: 'Films most evenings, and some afternoons.', address: '4122 NE Sandy Blvd, Portland', price: A normal movie ticket. Special shows cost more., phone: 503-493-1128}
 ---
-Some theaters are named after their neighborhood. Here it happened the other way around. When the Hollywood opened on July 17, 1926, people nearby were so impressed that they renamed the whole district after it.
+The Hollywood is a grand 1926 movie palace on Sandy Boulevard, run by a nonprofit and showing everything from classics to the very strange. Some theaters are named after their neighborhood. Here it happened the other way around. When it opened on July 17, 1926, people nearby were so impressed that they renamed the whole district after it.
 
 You can see why. The front is white glazed clay in a Spanish style. The inside was modeled on the baths of ancient Rome. Opening night had a comedy, an eight-piece orchestra, live acts and an organ, and children got in for a dime.
 

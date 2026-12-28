@@ -11,7 +11,8 @@ tip: Keep your windows as the signs tell you. Go early, when the animals are mor
 official: {label: Wildlife Safari website, url: 'https://wildlifesafari.net'}
 sources: ['https://en.wikipedia.org/wiki/Wildlife_Safari']
 checked: '2026-12-24'
+visit: {parking: Free lots at the village., bring: 'A full tank, snacks and a clean windshield.', timing: 'Usually open daily from 9 a.m., until 6 in summer and 4 in winter.', address: '1790 Safari Rd, Winston', price: 'About $33 for adults, $30 for seniors, $26 for ages 3 to 12', phone: 541-679-6761}
 ---
-In most traffic jams, you wonder who's holding things up. Here it's a bison, and he isn't in a hurry.
+Wildlife Safari is a 600-acre drive-through animal park in Winston, near Roseburg, with lions, giraffes, bears and bison. In most traffic jams, you wonder who's holding things up. Here it's a bison, and he isn't in a hurry.
 
-The park opened in 1972 on about 600 acres of southern Oregon hills. You drive your own car through it, past giraffes, rhinos, elephants, lions and bears, in areas named for different parts of the world. Some of them will come and look at you, which is only fair. There's also a village with smaller animals and a petting zoo.
+The park opened in 1972. You drive your own car through it, in areas named for different parts of the world. Some of them will come and look at you, which is only fair. There's also a village with smaller animals and a petting zoo.

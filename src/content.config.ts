@@ -27,6 +27,7 @@ const places = defineCollection({
     when: line, // usual time of year, for yearly events
     time_needed: line, best_time: line, getting_there: line, access: line, dogs: line, look_for: line,
     good_for: lines, nearby: lines,
+    visit: z.object({ parking: line, bring: line, timing: line, address: line, price: line, phone: line }).optional(), // the "Before you go" list
     eat: z.object(eat).optional(), // also one of the Top 99 restaurants
     sources, checked,
   }).refine((p) => !p.sources === !p.checked, 'sources and checked go together'),

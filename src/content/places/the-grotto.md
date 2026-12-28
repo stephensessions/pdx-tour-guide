@@ -18,8 +18,9 @@ look_for: The brick labyrinth in the Peace Garden, on the upper level.
 nearby: []
 sources: ['https://oregonencyclopedia.org/articles/grotto_the/', 'https://www.travelportland.com/attractions/the-grotto/', 'https://thegrotto.org/visit/faq-garden-etiquette/']
 checked: '2026-12-23'
+visit: {parking: Free lot at the entrance., bring: A warm layer. It's shady under the cliff., timing: 'Usually open every day from 9 a.m. to late afternoon. The Festival of Lights runs from late November to December 30. The elevator to the upper gardens has been closed for updating, so check first.', address: '8840 NE Skidmore St, Portland. The entrance is on NE Sandy Blvd at 85th.', price: The lower level is free. The upper gardens are about $10 for adults. The Festival of Lights was about $18 in 2026., phone: 503-254-7371}
 ---
-In 1892 a boy named Ambrose Mayer prayed that his sick mother would live. She did. He grew up to become a priest, and he founded this place to give thanks.
+The Grotto is a Catholic shrine and garden in Northeast Portland, with a cave chapel cut into a tall cliff and quiet paths through the trees. Everyone is welcome. In 1892 a boy named Ambrose Mayer prayed that his sick mother would live. She did. He grew up to become a priest, and he founded this place to give thanks.
 
 He found a cliff on the edge of the city that belonged to a railroad. The land was bought in 1923, and a cave was carved into the foot of the rock. The first Mass was held here in May 1924.
 

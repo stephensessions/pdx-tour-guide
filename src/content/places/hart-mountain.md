@@ -11,7 +11,8 @@ tip: The roads are gravel and the nearest fuel is far away. Bring everything you
 official: {label: Hart Mountain National Antelope Refuge website, url: 'https://www.fws.gov/refuge/hart_mountain'}
 sources: ['https://en.wikipedia.org/wiki/Hart_Mountain_National_Antelope_Refuge']
 checked: '2026-12-24'
+visit: {parking: Free at the headquarters and campground., bring: 'Fuel, water, food, a spare tire, binoculars and a swimsuit for the hot spring.', timing: Best from about June to October., address: 'Refuge headquarters, 38782 Hart Mountain Rd, Plush', price: Free}
 ---
-The pronghorn can run at more than 50 miles an hour. Nothing alive on this continent can catch it. It keeps running anyway, just in case.
+Hart Mountain is a wildlife refuge of high desert and cliffs in southeast Oregon, home to pronghorn and bighorn sheep. The pronghorn can run at more than 50 miles an hour. Nothing alive on this continent can catch it. It keeps running anyway, just in case.
 
-The refuge was created in 1936, when few pronghorn were left. They came back. It now covers more than 420 square miles of high desert, cliffs and shallow lakes, and it's home to bighorn sheep, mule deer and sage grouse. There's no cattle grazing. A natural hot spring sits in the middle of it all, under a very large sky.
+The refuge was created in 1936, when few pronghorn were left. They came back. It now covers more than 420 square miles, with mule deer and sage grouse too. There's no cattle grazing. A natural hot spring sits in the middle of it all, under a very large sky.

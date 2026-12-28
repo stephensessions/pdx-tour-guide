@@ -16,6 +16,7 @@ look_for: The rebuilt store, with goods that Portland families saved.
 nearby: []
 sources: ['https://artsandculture.google.com/story/hgWhh8I9LccDNw', 'https://www.smithsonianmag.com/museumday/venues/museum/portland-chinatown-museum-HWI/', 'https://www.opb.org/news/article/portland-oregon-new-chinatown-museum']
 checked: '2026-12-23'
+visit: {parking: Street meters and paid lots. MAX stops a short walk away., timing: 'Usually open Friday to Sunday, 11 a.m. to 3 p.m. Check first.', address: '127 NW 3rd Ave, Portland', price: 'About $8 for adults, $6 for seniors, $5 for students', phone: 503-224-0008}
 ---
 This is Oregon's first museum about Chinese American history, art and culture. Many of the objects inside came from local families, who kept them for generations and then chose to share them.
 

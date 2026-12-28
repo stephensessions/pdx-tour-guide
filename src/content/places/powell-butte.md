@@ -18,10 +18,11 @@ look_for: The mountain finder at the top. It's a circle that points to every pea
 nearby: []
 sources: ['https://www.portland.gov/parks/powell-butte-nature-park', 'https://www.oregonhikers.org/field_guide/Powell_butte_summit_loop_hike', 'https://friendsofpowellbutte.org/the-park/']
 checked: '2026-12-23'
+visit: {parking: A free lot by the visitor center. It's small., bring: 'Water, a hat and good shoes. There''s little shade on top.', timing: 'Usually open 7 a.m. to evening, and later in summer. Spring wildflowers are lovely.', address: '16160 SE Powell Blvd, Portland', price: Free}
 ---
-You're walking on a volcano, and under your feet is the city's drinking water.
+Powell Butte is a big nature park on an old volcano in far Southeast Portland, with meadows, forest and mountain views. Under your feet is the city's drinking water.
 
-Powell Butte is one of Portland's old, quiet volcanoes. The city bought it in 1925 as a place to store water, and then spent more than fifty years getting around to it. In the meantime, a Swiss family named Anderegg kept dairy cows on the meadows.
+The city bought it in 1925 as a place to store water, and then spent more than fifty years getting around to it. In the meantime, a Swiss family named Anderegg kept dairy cows on the meadows.
 
 Now two huge tanks are buried in the hillside. Each one holds 50 million gallons, and you'd never know they were there. A big piece of pipe at the visitor center shows the size of the plumbing. You can walk right through it.
 
