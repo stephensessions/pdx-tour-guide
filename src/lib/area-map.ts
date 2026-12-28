@@ -3,6 +3,7 @@ import parts from '../data/portland-parts.json';
 import shapes from '../data/region-shapes.json';
 import { areas, CITY, REGION, type Area } from '../data/areas';
 import type { Bounds } from './offline';
+import { inside, type LngLat } from './geo';
 import { createMap, Marker, NavigationControl, Popup } from './map';
 import type { Pin } from './pins';
 import { found } from './surprise';
@@ -13,6 +14,13 @@ const around = (pins: Pin[], start: Bounds = [180, 90, -180, -90]) => pins.reduc
 const corners = ([w, s, e, n]: Bounds): [[number, number], [number, number]] => [[w, s], [e, n]];
 
 const small = (p: Pin) => p.kind === 'bubbler' || p.kind === 'loo';
+
+/** What each choice in Layers shows. */
+const LAYERS: Record<string, { kinds: Pin['kind'][]; name: string }> = {
+  sights: { kinds: ['place', 'walk'], name: 'sights and walks' }, restaurants: { kinds: ['restaurant'], name: 'restaurants' },
+  bubblers: { kinds: ['bubbler'], name: 'Benson Bubblers' }, loos: { kinds: ['loo'], name: 'Portland Loos' },
+};
+const inCity = new Set(areas.filter((a) => a.kind === 'city').map((a) => a.slug));
 
 export function startAreaMap() {
   const box = document.getElementById('map')!;
@@ -28,6 +36,15 @@ export function startAreaMap() {
   const say = (t: string) => { msg.textContent = t; msg.hidden = !t; };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let picked: Area | undefined;
+  let layers: string[] = []; // when any are on, the map shows only those, all over Portland
+  const wanted = () => new Set(layers.flatMap((l) => LAYERS[l].kinds));
+  const visible = () => {
+    if (!layers.length) return pins.filter((p) => p.area === picked?.slug);
+    const want = wanted();
+    return pins.filter((p) => inCity.has(p.area) && (p.kinds ?? [p.kind]).some((k) => want.has(k as Pin['kind'])));
+  };
+  /** A circle that holds a sight and a restaurant looks like the one that was asked for. */
+  const look = (p: Pin) => { const want = wanted(); return !want.size || want.has(p.kind) ? p.kind : p.kinds!.find((k) => want.has(k as Pin['kind']))!; };
 
   let map: ReturnType<typeof createMap>;
   try { map = createMap(box, { center: [-122.665, 45.545], zoom: 9.4, minZoom: 5.5 }); } catch (e) {
@@ -37,6 +54,8 @@ export function startAreaMap() {
     return;
   }
   find.hidden = false;
+  const chooser = document.getElementById('layers');
+  if (chooser) chooser.hidden = false;
   get('no-map').remove(); // the plain list was there while the map loaded
   map.addControl(new NavigationControl({ showCompass: false }), 'top-right');
   let trouble = false;
@@ -70,7 +89,7 @@ export function startAreaMap() {
     el.type = 'button';
     el.className = 'spot';
     const color = areas.find((a) => a.slug === p.area)?.pin;
-    if (['restaurant', 'bubbler', 'loo'].includes(p.kind)) el.classList.add('icon', p.kind);
+    if (['restaurant', 'bubbler', 'loo'].includes(look(p))) el.classList.add('icon', look(p));
     else if (color) el.style.setProperty('--spot', color); else el.classList.add('city'); // Portland's carry the city flag
     el.setAttribute('aria-label', p.name);
     const body = document.createElement('div');
@@ -91,7 +110,8 @@ export function startAreaMap() {
     el.type = 'button';
     el.className = 'crowd';
     el.textContent = `${group.length}`;
-    if (group.every((p) => p.kind === 'restaurant')) el.classList.add('food');
+    const only = Object.keys(LAYERS).find((l) => group.every((p) => LAYERS[l].kinds.includes(look(p) as Pin['kind'])));
+    if (only) el.classList.add(only);
     el.style.setProperty('--spot', areas.find((a) => a.slug === group[0].area)?.pin ?? '#046a38');
     el.setAttribute('aria-label', `${group.length} places close together: ${group.map((p) => p.name).join(', ')}. Zoom in.`);
     const [w, s, e, n] = around(group);
@@ -101,7 +121,8 @@ export function startAreaMap() {
   };
   let shown = '';
   function mark() {
-    const groups = pins.filter((p) => p.area === picked?.slug && !small(p)).map((p) => ({ ...map.project(p.at as [number, number]), pins: [p] }));
+    const all = visible();
+    const groups = all.filter((p) => layers.length || !small(p)).map((p) => ({ ...map.project(p.at as [number, number]), pins: [p] }));
     // Join the closest two until no two circles touch. A joined circle sits in the middle of its places.
     for (;;) {
       let best = 30, a = 0, b = 0;
@@ -111,10 +132,10 @@ export function startAreaMap() {
       groups[a] = { x: (g.x * n + h.x * m) / (n + m), y: (g.y * n + h.y * m) / (n + m), pins: [...g.pins, ...h.pins] };
       groups.splice(b, 1);
     }
-    // Bubblers and Loos never join a numbered circle. Each shows once there's room for it, so zooming in brings out more.
+    // In an area, bubblers and Loos never join a numbered circle. Each shows once there's room for it, so zooming in brings out more.
     const taken = groups.map(({ x, y, pins: { length } }) => ({ x, y, room: length > 1 ? 32 : 28 }));
-    for (const p of pins) {
-      if (p.area !== picked?.slug || !small(p)) continue;
+    for (const p of layers.length ? [] : all) {
+      if (!small(p)) continue;
       const { x, y } = map.project(p.at as [number, number]);
       if (taken.some((t) => Math.hypot(t.x - x, t.y - y) < t.room)) continue;
       taken.push({ x, y, room: 26 });
@@ -129,14 +150,15 @@ export function startAreaMap() {
 
   function draw() {
     const near = map.getZoom() >= CLOSE;
-    buttons.forEach((b) => (b.el.hidden = !!picked || (b.kind === 'city') !== near));
-    portland.hidden = !!picked || near;
-    back.hidden = !picked;
-    wide.hidden = !!picked;
-    if (!picked) prompt.textContent = near ? box.dataset.prompt! : 'Tap an area to zoom in.';
+    const busy = !!picked || layers.length > 0;
+    buttons.forEach((b) => (b.el.hidden = busy || (b.kind === 'city') !== near));
+    portland.hidden = busy || near;
+    back.hidden = !busy;
+    wide.hidden = busy;
+    if (!busy) prompt.textContent = near ? box.dataset.prompt! : 'Tap an area to zoom in.';
     wide.textContent = near ? 'See beyond Portland' : 'Back to Portland';
-    if (map.getLayer('parts')) for (const id of ['parts', 'parts-edge', 'regions', 'regions-edge', 'portland', 'portland-edge']) map.setLayoutProperty(id, 'visibility', picked ? 'none' : 'visible');
-    if (map.getLayer('place-names')) map.setLayoutProperty('place-names', 'visibility', picked ? 'visible' : 'none');
+    if (map.getLayer('parts')) for (const id of ['parts', 'parts-edge', 'regions', 'regions-edge', 'portland', 'portland-edge']) map.setLayoutProperty(id, 'visibility', busy ? 'none' : 'visible');
+    if (map.getLayer('place-names')) map.setLayoutProperty('place-names', 'visibility', busy ? 'visible' : 'none');
   }
 
   map.on('load', () => {
@@ -175,18 +197,48 @@ export function startAreaMap() {
     // Step back through history where we can, so the phone's back button does not need an extra press.
     if (history.state?.pdx) { stayPut = true; history.back(); } else { history.replaceState(null, '', location.pathname); pick('stay put'); }
   });
+  // Moving the map into another part of the city switches to that part, and says so (Stephen, 2026-12-27).
+  const nowIn = get('now-in');
+  let next = '', waiting: ReturnType<typeof setTimeout> | undefined, fading: ReturnType<typeof setTimeout> | undefined;
+  const middle = () => { const { x, y } = map.project(map.getCenter()); const p = map.unproject([x, y - card.offsetHeight / 2]); return [p.lng, p.lat] as LngLat; };
+  const partHere = () => { const at = middle(); return parts.features.find((f) => inside(at, f.geometry.coordinates[0] as LngLat[]))?.properties.slug; };
+  const drift = () => {
+    waiting = undefined;
+    const slug = partHere();
+    if (!slug || !picked || slug === picked.slug) return;
+    const from = settled; // zooming out still lets go at the same point
+    history.replaceState(history.state, '', `#${slug}`);
+    pick('drift');
+    settled = from;
+    nowIn.textContent = picked!.full.replace(/^(North|South)(east|west) /, (_, a, b) => `${a[0]}${b[0].toUpperCase()} `);
+    nowIn.classList.add('on');
+    clearTimeout(fading);
+    fading = setTimeout(() => nowIn.classList.remove('on'), 1600);
+  };
+  map.on('move', (e) => {
+    // Only when a person moves the map, or asks where they are. Not while it flies to something they tapped.
+    if (picked?.kind !== 'city' || !(e.originalEvent || (e as { here?: boolean }).here)) return;
+    const slug = partHere();
+    if (!slug || slug === picked.slug) { clearTimeout(waiting); waiting = undefined; next = ''; }
+    else if (slug !== next || !waiting) { clearTimeout(waiting); next = slug; waiting = setTimeout(drift, 120); } // a moment's wait, so clipping a corner does not flicker
+  });
   let stayPut = false;
+  const boxes = [...(chooser?.querySelectorAll('input') ?? [])];
 
   // The picked area lives in the address, so the phone's back button works.
   const go = (slug: string) => { location.hash = slug; history.replaceState({ pdx: true }, ''); };
-  function pick(how: 'move' | 'jump' | 'stay put' = 'move') {
+  function pick(how: 'move' | 'jump' | 'stay put' | 'drift' = 'move') {
     const was = picked;
     picked = areas.find((a) => a.slug === location.hash.slice(1));
+    layers = chooser ? (location.hash.match(/^#show=([a-z,]+)$/)?.[1].split(',') ?? []).filter((l) => Object.hasOwn(LAYERS, l)) : [];
     settled = undefined;
     pinMarkers.forEach((p) => { p.close(); p.remove(); });
     pinMarkers = []; shown = '';
     card.hidden = !picked;
     prompt.textContent = picked ? section === 'map' && picked.kind === 'city' ? 'Blue is food, copper is free drinking water, silver is a free toilet. Zoom in to see more.' : 'Tap a circle to read about it.' : box.dataset.prompt!;
+    if (layers.length) prompt.textContent = `Showing ${new Intl.ListFormat('en').format(layers.map((l) => LAYERS[l].name))}. Tap a circle to read about it.`;
+    boxes.forEach((b) => (b.checked = layers.includes(b.value)));
+    chooser?.querySelector('#layers-open')!.classList.toggle('on', layers.length > 0);
     if (picked) {
       const n = counts[picked.slug] ?? 0;
       const h = Object.assign(document.createElement('h2'), { textContent: picked.full, tabIndex: -1 });
@@ -194,20 +246,35 @@ export function startAreaMap() {
       const places = Object.assign(document.createElement('a'), { href: `/places/in/${picked.slug}/`, textContent: n === 1 ? '1 place to see' : `${n} places to see` });
       const about = Object.assign(document.createElement('a'), { href: `/neighborhoods/${picked.slug}/`, textContent: picked.kind === 'city' ? 'Neighborhoods' : 'About this area' });
       if (section === 'places') { places.className = 'button'; places.textContent = n === 1 ? 'See 1 place' : `See ${n} places`; }
-      if (section === 'neighborhoods') { about.className = 'button'; if (picked.kind === 'city') about.textContent = 'Read the neighborhood guide'; }
       const eat = eats[picked.slug] ? [Object.assign(document.createElement('a'), { href: `/restaurants/?part=${picked.slug}`, textContent: eats[picked.slug] === 1 ? '1 place to eat' : `${eats[picked.slug]} places to eat` })] : [];
-      card.replaceChildren(h, p, ...(section === 'map' ? [places, ...eat, about] : section === 'places' ? [places] : [about]));
-      h.focus();
+      card.replaceChildren(h, p, ...(section === 'map' ? [places, ...eat, about] : [places]));
+      if (how !== 'drift') h.focus();
     }
-    box.style.setProperty('--lift', `${card.hidden ? 0 : card.offsetHeight}px`); // keeps the map credit above the card
+    box.parentElement!.style.setProperty('--lift', `${card.hidden ? 0 : card.offsetHeight}px`); // keeps the map credit above the card
     draw();
-    const all = around(pins.filter((p) => p.area === picked?.slug && !small(p)), picked?.view);
-    if (how !== 'stay put') show(picked ? all : was?.kind === 'region' ? REGION : CITY, how === 'move');
+    const all = around(visible().filter((p) => layers.length || !small(p)), picked?.view);
+    if (how === 'move' || how === 'jump') show(picked || layers.length ? all : was?.kind === 'region' ? REGION : CITY, how === 'move');
     mark();
   }
   addEventListener('hashchange', () => { pick(stayPut ? 'stay put' : 'move'); stayPut = false; });
-  back.onclick = () => { if (history.state?.pdx) history.back(); else location.hash = ''; };
+  back.onclick = () => leave();
   buttons.forEach(({ el }) => el.addEventListener('click', () => setTimeout(() => history.replaceState({ pdx: true }, ''), 0)));
+  const list = document.getElementById('layer-list'), opener = document.getElementById('layers-open');
+  const open = (yes: boolean) => { if (!list || !opener) return; list.hidden = !yes; opener.setAttribute('aria-expanded', `${yes}`); };
+  const leave = () => { if (history.state?.pdx) history.back(); else location.hash = ''; };
+  opener?.addEventListener('click', () => open(!!list!.hidden));
+  document.getElementById('layers-done')?.addEventListener('click', () => { open(false); opener!.focus(); });
+  document.getElementById('layers-clear')?.addEventListener('click', () => { open(false); opener!.focus(); if (layers.length) leave(); });
+  chooser?.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !list!.hidden) { open(false); opener!.focus(); } });
+  map.on('click', () => open(false));
+  boxes.forEach((b) => b.addEventListener('change', () => {
+    const on = boxes.filter((x) => x.checked).map((x) => x.value).join();
+    if (!on) return leave();
+    // The first choice is a new step for the phone's back button. Later ones, or leaving an area, replace the current step.
+    if (!picked && !layers.length) return go(`show=${on}`);
+    history.replaceState(history.state, '', `#show=${on}`);
+    pick('move');
+  }));
   pick('jump');
 
   let dot: InstanceType<typeof Marker> | undefined;
@@ -222,7 +289,7 @@ export function startAreaMap() {
         el.setAttribute('aria-label', 'You are here');
         dot = new Marker({ element: el }).setLngLat(at).addTo(map);
       } else dot.setLngLat(at);
-      map.easeTo({ center: at, zoom: Math.max(map.getZoom(), 13), animate: !calm });
+      map.easeTo({ center: at, zoom: Math.max(map.getZoom(), 13), animate: !calm }, { here: true });
       say('');
     }, () => say('Location is off or unavailable. You can allow it in your browser settings.'), { enableHighAccuracy: true, timeout: 15000 });
   };

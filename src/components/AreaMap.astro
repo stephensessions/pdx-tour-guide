@@ -1,5 +1,5 @@
 ---
-// The map people see first in Portland map, Neighborhood guides and Don't-miss places.
+// The map people see first in Portland map and Don't-miss places.
 import type { Pin } from '../lib/pins';
 import { areas } from '../data/areas';
 import { allPlaces } from '../lib/places';
@@ -8,11 +8,18 @@ interface Props {
   title: string; prompt: string;
   /** Where an area's list page is. The area's slug is added to the end. */
   to: string;
-  section: 'map' | 'neighborhoods' | 'places';
+  section: 'map' | 'places';
   list?: { href: string; label: string };
   pins: Pin[];
 }
 const { title, prompt, to, section, list, pins } = Astro.props;
+// What the Layers button offers. One layer can cover more than one kind of circle.
+const layers = [
+  { id: 'sights', icon: '/portland-flag.svg', label: 'Sights and walks' },
+  { id: 'restaurants', icon: '/icons/restaurant.svg', label: 'Restaurants' },
+  { id: 'bubblers', icon: '/icons/bubbler.svg', label: 'Benson Bubblers (free water)' },
+  { id: 'loos', icon: '/icons/loo.svg', label: 'Portland Loos (free toilets)' },
+];
 const counts: Record<string, number> = {};
 for (const p of await allPlaces()) if (p.slug) counts[p.slug] = (counts[p.slug] ?? 0) + 1;
 const eats: Record<string, number> = {};
@@ -37,6 +44,17 @@ if (section === 'map') for (const r of await restaurants()) eats[r.slug] = (eats
       <button id="wide" class="chip" type="button" hidden>See beyond Portland</button>
       <button id="find" class="chip" type="button" hidden>Find me</button>
     </div>
+    {section === 'map' && <div class="layers" id="layers" hidden>
+      <div id="layer-list" hidden>
+        <fieldset>
+          <legend>Show only these, all over Portland</legend>
+          {layers.map((l) => <label><input type="checkbox" value={l.id} /><img src={l.icon} alt="" width="24" height="24" />{l.label}</label>)}
+        </fieldset>
+        <button id="layers-clear" type="button">Clear</button><button id="layers-done" type="button">Done</button>
+      </div>
+      <button id="layers-open" class="chip" type="button" aria-expanded="false" aria-controls="layer-list">Layers</button>
+    </div>}
+    <p id="now-in" role="status"></p>
     <p id="msg" role="status" hidden></p>
     <aside id="card" hidden></aside>
   </div>
@@ -59,6 +77,17 @@ if (section === 'map') for (const r of await restaurants()) eats[r.slug] = (eats
   .top { position: absolute; z-index: 2; left: 0.75rem; right: 3.5rem; top: 0.75rem; display: flex; flex-wrap: wrap; gap: 0.5rem; pointer-events: none; }
   .chip { pointer-events: auto; min-height: 2.75rem; padding: 0.25rem 0.875rem; border: 1px solid var(--line); border-radius: 4px; background: var(--card); color: var(--bridge); font-weight: 700; font-size: var(--small); }
   .chip:hover { border-color: var(--bridge); }
+  .layers { position: absolute; z-index: 3; left: 0.75rem; bottom: calc(var(--lift, 0px) + 2rem); display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; pointer-events: none; }
+  .layers[hidden], #layer-list[hidden] { display: none; }
+  .layers .chip[aria-expanded='true'], .layers .chip.on { background: var(--bridge); border-color: var(--bridge); color: #fff; }
+  #layer-list { pointer-events: auto; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0.75rem 1rem 0.25rem; }
+  #layer-list fieldset { border: 0; padding: 0; margin: 0; } #layer-list legend { padding: 0; font-weight: 800; }
+  #layer-list label { display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; cursor: pointer; }
+  #layer-list input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--bridge); } #layer-list img { width: 1.5rem; height: 1.5rem; border-radius: 50%; object-fit: cover; }
+  #layer-list button { min-height: 2.75rem; padding: 0 1rem 0 0; border: 0; background: none; color: var(--bridge); font-weight: 700; text-decoration: underline; }
+  /* Names the part of town as people move into it, then gets out of the way. */
+  #now-in { position: absolute; z-index: 2; left: 50%; top: 38%; transform: translate(-50%, -50%); padding: 0.75rem 1.5rem; border-radius: 4px; background: rgb(23 72 58 / 0.82); color: #fff; font-size: var(--h2, 1.5rem); font-weight: 800; white-space: nowrap; pointer-events: none; visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0s 0.3s; }
+  #now-in:global(.on) { visibility: visible; opacity: 1; transition: opacity 0.15s; }
   #msg { position: absolute; z-index: 2; left: 0.75rem; right: 0.75rem; top: 4rem; background: var(--sign); padding: 0.625rem 0.875rem; border-radius: 4px; font-size: var(--small); }
   #card { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; max-width: 42rem; margin: 0 auto; background: var(--card); border-top: 3px solid var(--bridge); padding: 0.75rem 1rem; }
   #card :global(h2) { font-size: var(--h3); } #card :global(h2:focus) { outline: none; }

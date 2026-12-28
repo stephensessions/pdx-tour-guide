@@ -1,7 +1,7 @@
 // Built from scripts/sw.template.js. Do not edit the copy in dist.
 const SHELL_CACHE = 'pdx-shell-__VERSION__';
 const PAGES = 'pdx-pages'; // pages people have opened, so they can be read again without a signal
-const MAP_PAGES = ['/map/', '/places/', '/neighborhoods/']; // useless without the map itself
+const MAP_PAGES = ['/map/', '/places/']; // useless without the map itself
 const SHELL = ["__SHELL__"];
 // Downloaded walks live in caches named "pdx-walk-…". They are never cleared here.
 

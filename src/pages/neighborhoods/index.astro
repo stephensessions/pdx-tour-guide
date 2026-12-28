@@ -1,11 +1,27 @@
 ---
+// A plain list, never a map (Stephen, 2026-12-27). Portland first, then everywhere else, nearest first.
 import Base from '../../layouts/Base.astro';
-import AreaMap from '../../components/AreaMap.astro';
-import { neighborhoodPins, placePins } from '../../lib/pins';
-import { areas } from '../../data/areas';
-// Outside the city there are no neighborhoods, so those areas show their places.
-const outside = (await placePins()).filter((p) => areas.find((a) => a.slug === p.area)!.kind === 'region');
+import { areas, OUTWARD } from '../../data/areas';
+import { neighborhoods } from '../../data/neighborhoods';
+import { areaOf } from '../../lib/areas';
+import { anchor } from '../../lib/pins';
+const parts = ['southwest', 'northwest', 'northeast', 'southeast', 'north', 'south'].map((slug) => areas.find((a) => a.slug === slug)!);
+const beyond = OUTWARD.map((slug) => areas.find((a) => a.slug === slug)!);
 ---
-<Base title="Portland neighborhood guides for visitors | PDX Tour Guide" description="Pick a part of Portland, Oregon on the map to see what its neighborhoods are like, or zoom out to explore the region." wide>
-  <AreaMap title="Neighborhood guides" prompt="Which part of the city?" to="/neighborhoods/" section="neighborhoods" pins={[...neighborhoodPins(), ...outside]} list={{ href: '/neighborhoods/all/', label: 'Show all neighborhoods as a list' }} />
+<Base title="Portland neighborhood guides for visitors | PDX Tour Guide" description="Guides to Portland, Oregon's neighborhoods, from Old Town Chinatown to St. Johns, then the places beyond the city, nearest first.">
+  <h1>Neighborhood guides</h1>
+  <h2>Portland</h2>
+  {parts.map((a) => (
+    <section>
+      <h3><a href={`/neighborhoods/${a.slug}/`}>{a.full}</a></h3>
+      <ul class="list">{neighborhoods.filter((n) => areaOf(n.name, n.at) === a.slug).map((n) => <li><a class="row" href={`/neighborhoods/${a.slug}/#${anchor(n.name)}`}><strong>{n.name}</strong>{n.sentence}</a></li>)}</ul>
+    </section>
+  ))}
+  <h2>Beyond Portland</h2>
+  <p>Nearest first.</p>
+  <ul class="list" id="beyond">{beyond.map((a) => <li><a class="row" href={`/neighborhoods/${a.slug}/`}><strong>{a.full}</strong>{a.trip}</a></li>)}</ul>
 </Base>
+<style>
+  h2 { margin-top: var(--s4); } section { margin-top: var(--s3, 1.25rem); }
+  h3 a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+</style>

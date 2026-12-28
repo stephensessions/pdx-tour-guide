@@ -15,6 +15,9 @@ export const checked = '2026-12-24';
 export const CITY: Bounds = [-122.86, 45.435, -122.47, 45.655];
 export const REGION: Bounds = [-124.3, 43.45, -120.15, 46.7];
 
+/** Regions from nearest to farthest by road, using the distances in the copy. Where a region is wide, it goes by the place most people visit: Salem and Silver Falls, Cannon Beach, Bend, Seattle, Pendleton, Ashland. */
+export const OUTWARD = ['vancouver', 'gorge', 'wine-country', 'willamette-valley', 'mt-hood', 'coast', 'astoria', 'central-oregon', 'washington', 'eastern-oregon', 'southern-oregon'];
+
 // The words come from the copywriter's batches, through scripts/import-copy.py.
 const places: Omit<Area, 'text' | 'trip' | 'sources'>[] = [
   { slug: 'north', name: 'North', full: 'North Portland', kind: 'city', label: [-122.725, 45.597], view: [-122.79, 45.53, -122.66, 45.625], color: '#6cb8e6', },

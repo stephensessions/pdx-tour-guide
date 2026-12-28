@@ -375,8 +375,8 @@ const overlaps = (page) => page.locator('.area:visible').evaluateAll((els) => {
   return hits;
 });
 
-await test('all three sections open to the map with six parts, and zoom out to eleven areas', async () => {
-  for (const [w, h] of [[390, 844], [360, 640]]) for (const [button, path] of [['Portland map', 'map'], ['Neighborhood guides', 'neighborhoods'], ["Don't-miss places", 'places']]) {
+await test('both map sections open to the map with six parts, and zoom out to eleven areas', async () => {
+  for (const [w, h] of [[390, 844], [360, 640]]) for (const [button, path] of [['Portland map', 'map'], ["Don't-miss places", 'places']]) {
     const { context, page } = await phone({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
     await page.goto(SITE);
     await page.getByRole('link', { name: button }).click();
@@ -397,7 +397,7 @@ await test('all three sections open to the map with six parts, and zoom out to e
 
 await test('both rivers and the three freeways show on every map, close and far', async () => {
   const { context, page } = await phone({ reducedMotion: 'reduce' });
-  for (const p of ['map', 'neighborhoods', 'places']) {
+  for (const p of ['map', 'places']) {
     await page.goto(`${SITE}/${p}/`); await page.waitForTimeout(1500); await mapDrawn(page, false);
     if (p === 'map') await shot(page, 'rivers-city');
     await page.locator('#wide').click(); await page.waitForTimeout(900);
@@ -406,8 +406,8 @@ await test('both rivers and the three freeways show on every map, close and far'
   await context.close();
 });
 
-await test('on all three maps: tap a shape, it zooms in, its button opens the list, zooming out brings the colors back', async () => {
-  for (const [p, button, next] of [['places', /See \d+ places/, 'places/in'], ['neighborhoods', 'Read the neighborhood guide', 'neighborhoods'], ['map', /\d+ places to see/, 'places/in']]) {
+await test('on both maps: tap a shape, it zooms in, its button opens the list, zooming out brings the colors back', async () => {
+  for (const [p, button, next] of [['places', /See \d+ places/, 'places/in'], ['map', /\d+ places to see/, 'places/in']]) {
     const { context, page } = await phone({ reducedMotion: 'reduce' });
     await page.goto(`${SITE}/${p}/`); await page.waitForTimeout(1200);
     const b = await page.getByRole('link', { name: 'Southeast Portland', exact: true }).boundingBox();
@@ -535,6 +535,65 @@ await test('map icons: restaurants, Benson Bubblers and Portland Loos', async ()
   await context.close();
 });
 
+await test('layers: only what was ticked, all over Portland', async () => {
+  const { context, page } = await phone({ reducedMotion: 'reduce' });
+  await page.goto(`${SITE}/`); await page.goto(`${SITE}/map/`); await page.waitForTimeout(900); await shot(page, 'layers-button');
+  const opener = page.getByRole('button', { name: 'Layers' }); await opener.click(); await shot(page, 'layers-open');
+  await page.evaluate(axe); assert.deepEqual((await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] }))).violations.map((v) => v.id), []);
+  const total = () => page.evaluate(() => [...document.querySelectorAll('.spot, .crowd')].reduce((n, e) => n + (e.matches('.crowd') ? +e.textContent : 1), 0));
+  const loos = page.getByLabel('Portland Loos'), water = page.getByLabel('Benson Bubblers'), food = page.getByLabel('Restaurants'), sights = page.getByLabel('Sights and walks');
+  await loos.check(); await page.waitForTimeout(900);
+  assert.equal(await total(), 14); assert.equal(await page.locator('.spot:not(.loo), .crowd:not(.loos)').count(), 0); assert.equal(await page.locator('.area:visible').count(), 0);
+  await page.getByText('Showing Portland Loos.').waitFor(); await shot(page, 'layers-loos');
+  await water.check(); await page.waitForTimeout(500); assert.equal(await total(), 126);
+  await loos.uncheck(); await page.waitForTimeout(500); assert.equal(await total(), 112); await page.getByRole('button', { name: 'Done' }).click(); await shot(page, 'layers-bubblers');
+  await page.evaluate(axe); assert.deepEqual((await page.evaluate(() => axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21aa', 'best-practice'] }))).violations.map((v) => v.id), []);
+  await opener.click(); await food.check(); await water.uncheck(); await page.waitForTimeout(500);
+  const pins = await page.locator('#map').evaluate((e) => JSON.parse(e.dataset.pins)); const city = ['north', 'northeast', 'southeast', 'south', 'southwest', 'northwest'];
+  const count = (...k) => pins.filter((p) => city.includes(p.area) && (p.kinds ?? [p.kind]).some((x) => k.includes(x))).length;
+  assert.equal(await total(), count('restaurant')); assert.ok(count('restaurant') > 80); assert.equal(await page.locator('.spot:not(.restaurant), .crowd:not(.restaurants)').count(), 0);
+  await food.uncheck(); await page.waitForTimeout(700); assert.equal(new URL(page.url()).hash, ''); await page.getByRole('link', { name: 'North Portland', exact: true }).waitFor();
+  await sights.check(); await page.waitForTimeout(700); assert.equal(await total(), count('place', 'walk')); await page.getByRole('button', { name: 'Done' }).click(); await shot(page, 'layers-sights');
+  await page.goBack(); await page.waitForTimeout(600); await page.getByRole('link', { name: 'Southwest Portland', exact: true }).click(); await page.waitForTimeout(700);
+  await opener.click(); await shot(page, 'layers-in-area'); await loos.check(); await page.waitForTimeout(700); assert.equal(await total(), 14);
+  await page.keyboard.press('Escape'); assert.equal(await page.locator('#layer-list').isVisible(), false);
+  await page.getByRole('button', { name: 'All areas' }).click(); await page.waitForTimeout(700); await page.getByRole('link', { name: 'North Portland', exact: true }).waitFor();
+  await page.goBack(); await page.waitForTimeout(500); assert.equal(page.url(), `${SITE}/`);
+  await page.goto(`${SITE}/map/#show=loos`); await page.waitForTimeout(900); assert.equal(await total(), 14);
+  await page.goto(`${SITE}/places/`); await page.waitForTimeout(700); assert.equal(await page.locator('#layers').count(), 0);
+  await context.close();
+});
+
+await test('neighborhood guides: a list, never a map. Portland first, then nearest to farthest', async () => {
+  const { context, page } = await phone();
+  await page.goto(SITE); await page.getByRole('link', { name: 'Neighborhood guides' }).click(); await page.waitForURL('**/neighborhoods/');
+  assert.equal(await page.locator('#map, canvas').count(), 0); await page.screenshot({ path: 'tests/shots/hood-list.png', fullPage: true });
+  assert.equal(await page.locator('main section .list > li').count(), 18);
+  assert.deepEqual(await page.locator('#beyond strong').allTextContents(), ['Vancouver, Washington', 'Columbia River Gorge', 'Wine country', 'Willamette Valley', 'Mt. Hood', 'Oregon Coast', 'Astoria', 'Central Oregon', 'Washington', 'Eastern Oregon', 'Southern Oregon']);
+  await page.getByRole('link', { name: /^Hawthorne/ }).click(); await page.waitForURL('**/neighborhoods/southeast/#hawthorne');
+  assert.ok(await page.locator('#hawthorne h2').evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.top < innerHeight / 2; }), 'Hawthorne is not in view');
+  await page.getByRole('link', { name: 'All neighborhood guides' }).click(); await page.getByRole('link', { name: /^Mt. Hood/ }).click(); await page.waitForURL('**/neighborhoods/mt-hood/');
+  await context.close();
+});
+
+await test('moving the map into another part of the city switches to it and names it', async () => {
+  for (const p of ['map', 'places']) {
+    const { context, page } = await phone({ reducedMotion: 'reduce' });
+    await page.goto(`${SITE}/`); await page.goto(`${SITE}/${p}/`); await page.waitForTimeout(900);
+    await page.getByRole('link', { name: 'Northeast Portland', exact: true }).click(); await page.waitForTimeout(900);
+    assert.equal(await page.locator('#now-in.on').count(), 0, 'no label when a part is tapped');
+    const drag = async (dy) => { await page.mouse.move(200, dy < 0 ? 430 : 180); await page.mouse.down(); for (let i = 1; i <= 10; i++) { await page.mouse.move(200, (dy < 0 ? 430 : 180) + (dy * i) / 10); await page.waitForTimeout(20); } await page.waitForTimeout(250); };
+    for (let n = 0; n < 4 && !page.url().endsWith('#southeast'); n++) { await drag(-240); if (page.url().endsWith('#southeast')) break; await page.mouse.up(); await page.waitForTimeout(300); }
+    assert.ok(page.url().endsWith('#southeast'), page.url()); await page.locator('#now-in.on').getByText('SE Portland').waitFor(); await page.waitForTimeout(250); await shot(page, `drift-${p}`);
+    await page.mouse.up(); await page.waitForTimeout(500);
+    await page.getByRole('heading', { name: 'Southeast Portland' }).waitFor(); assert.ok(await page.locator('.spot, .crowd').count() > 0, 'no circles after the switch');
+    await page.waitForTimeout(1800); assert.equal(await page.locator('#now-in').isVisible(), false);
+    await page.getByRole('button', { name: 'All areas' }).click(); await page.waitForTimeout(600); await page.getByRole('link', { name: 'North Portland', exact: true }).waitFor();
+    await page.goBack(); await page.waitForTimeout(400); assert.equal(page.url(), `${SITE}/`);
+    await context.close();
+  }
+});
+
 await test('review fixes: pop-ups close, the walk can be started from its circle, Back needs one press', async () => {
   const { context, page } = await phone({ reducedMotion: 'reduce' });
   await page.goto(`${SITE}/`); await page.goto(`${SITE}/map/`); await page.waitForTimeout(900);
@@ -582,7 +641,7 @@ await test('a page read once can be read again without a signal', async () => {
 await test('no map graphics: every area can still be opened', async () => {
   const { context, page } = await phone({ viewport: { width: 320, height: 568 } });
   await context.addInitScript(() => { const real = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : real.call(this, kind, ...rest); }; });
-  for (const [p, next] of [['map', 'places/in'], ['places', 'places/in'], ['neighborhoods', 'neighborhoods']]) {
+  for (const [p, next] of [['map', 'places/in'], ['places', 'places/in']]) {
     await page.goto(`${SITE}/${p}/`); await page.locator('#no-map').waitFor();
     if (p === 'map') await shot(page, 'no-map-320');
     assert.equal(await page.locator('#no-map a').count(), 17);
