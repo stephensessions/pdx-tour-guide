@@ -3,5 +3,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "pdx-tour-guide",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  // Lets Cloudflare publish a separate preview of every branch that is not main.
+  "previews": {}
 }
