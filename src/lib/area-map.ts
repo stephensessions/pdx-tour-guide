@@ -12,6 +12,8 @@ const CLOSE = 8.7; // closer than this, the city shows as six parts. Further out
 const around = (pins: Pin[], start: Bounds = [180, 90, -180, -90]) => pins.reduce<Bounds>(([w, s, e, n], { at: [x, y] }) => [Math.min(w, x), Math.min(s, y), Math.max(e, x), Math.max(n, y)], start);
 const corners = ([w, s, e, n]: Bounds): [[number, number], [number, number]] => [[w, s], [e, n]];
 
+const small = (p: Pin) => p.kind === 'bubbler' || p.kind === 'loo';
+
 export function startAreaMap() {
   const box = document.getElementById('map')!;
   const get = (id: string) => document.getElementById(id)!;
@@ -68,12 +70,16 @@ export function startAreaMap() {
     el.type = 'button';
     el.className = 'spot';
     const color = areas.find((a) => a.slug === p.area)?.pin;
-    if (color) el.style.setProperty('--spot', color); else el.classList.add('city'); // Portland's carry the city flag
+    if (['restaurant', 'bubbler', 'loo'].includes(p.kind)) el.classList.add('icon', p.kind);
+    else if (color) el.style.setProperty('--spot', color); else el.classList.add('city'); // Portland's carry the city flag
     el.setAttribute('aria-label', p.name);
     const body = document.createElement('div');
-    const a = Object.assign(document.createElement('a'), { href: p.href, textContent: p.name });
+    const a = Object.assign(document.createElement(small(p) ? 'strong' : 'a'), { href: p.href, textContent: p.name });
     a.style.fontWeight = '800';
     body.append(a, Object.assign(document.createElement('p'), { textContent: p.text }));
+    if (small(p)) body.append(
+      Object.assign(document.createElement('a'), { href: `https://www.google.com/maps/dir/?api=1&destination=${p.at[1]},${p.at[0]}&travelmode=walking`, textContent: 'Get directions' }),
+      Object.assign(document.createElement('a'), { href: p.href, textContent: p.kind === 'loo' ? 'About Portland Loos' : 'The story of the Benson Bubblers' }));
     for (const x of p.also ?? []) body.append(Object.assign(document.createElement('a'), { href: x.href, textContent: x.text }));
     const marker = new Marker({ element: el }).setLngLat(p.at as [number, number]).setPopup(new Popup({ offset: 12, closeButton: false }).setDOMContent(body)).addTo(map);
     return { close: () => { if (marker.getPopup()?.isOpen()) marker.togglePopup(); }, remove: () => { marker.remove(); } };
@@ -85,6 +91,7 @@ export function startAreaMap() {
     el.type = 'button';
     el.className = 'crowd';
     el.textContent = `${group.length}`;
+    if (group.every((p) => p.kind === 'restaurant')) el.classList.add('food');
     el.style.setProperty('--spot', areas.find((a) => a.slug === group[0].area)?.pin ?? '#046a38');
     el.setAttribute('aria-label', `${group.length} places close together: ${group.map((p) => p.name).join(', ')}. Zoom in.`);
     const [w, s, e, n] = around(group);
@@ -94,7 +101,7 @@ export function startAreaMap() {
   };
   let shown = '';
   function mark() {
-    const groups = pins.filter((p) => p.area === picked?.slug).map((p) => ({ ...map.project(p.at as [number, number]), pins: [p] }));
+    const groups = pins.filter((p) => p.area === picked?.slug && !small(p)).map((p) => ({ ...map.project(p.at as [number, number]), pins: [p] }));
     // Join the closest two until no two circles touch. A joined circle sits in the middle of its places.
     for (;;) {
       let best = 30, a = 0, b = 0;
@@ -104,7 +111,16 @@ export function startAreaMap() {
       groups[a] = { x: (g.x * n + h.x * m) / (n + m), y: (g.y * n + h.y * m) / (n + m), pins: [...g.pins, ...h.pins] };
       groups.splice(b, 1);
     }
-    const now = groups.map((g) => g.pins.map((p) => p.href).join()).join('|');
+    // Bubblers and Loos never join a numbered circle. Each shows once there's room for it, so zooming in brings out more.
+    const taken = groups.map(({ x, y, pins: { length } }) => ({ x, y, room: length > 1 ? 32 : 28 }));
+    for (const p of pins) {
+      if (p.area !== picked?.slug || !small(p)) continue;
+      const { x, y } = map.project(p.at as [number, number]);
+      if (taken.some((t) => Math.hypot(t.x - x, t.y - y) < t.room)) continue;
+      taken.push({ x, y, room: 26 });
+      groups.push({ x, y, pins: [p] } as (typeof groups)[number]);
+    }
+    const now = groups.map((g) => g.pins.map((p) => p.name).join()).join('|');
     if (now === shown) return; // nothing joined or came apart, so leave any open pop-up alone
     shown = now;
     pinMarkers.forEach((p) => { p.close(); p.remove(); });
@@ -170,7 +186,7 @@ export function startAreaMap() {
     pinMarkers.forEach((p) => { p.close(); p.remove(); });
     pinMarkers = []; shown = '';
     card.hidden = !picked;
-    prompt.textContent = picked ? 'Tap a circle to read about it.' : box.dataset.prompt!;
+    prompt.textContent = picked ? section === 'map' && picked.kind === 'city' ? 'Blue is food, copper is free drinking water, silver is a free toilet. Zoom in to see more.' : 'Tap a circle to read about it.' : box.dataset.prompt!;
     if (picked) {
       const n = counts[picked.slug] ?? 0;
       const h = Object.assign(document.createElement('h2'), { textContent: picked.full, tabIndex: -1 });
@@ -185,7 +201,7 @@ export function startAreaMap() {
     }
     box.style.setProperty('--lift', `${card.hidden ? 0 : card.offsetHeight}px`); // keeps the map credit above the card
     draw();
-    const all = around(pins.filter((p) => p.area === picked?.slug), picked?.view);
+    const all = around(pins.filter((p) => p.area === picked?.slug && !small(p)), picked?.view);
     if (how !== 'stay put') show(picked ? all : was?.kind === 'region' ? REGION : CITY, how === 'move');
     mark();
   }

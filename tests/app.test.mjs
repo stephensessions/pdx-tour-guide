@@ -490,7 +490,7 @@ await test('map circles: small, easy to tap, the city flag in Portland, one colo
   for (const slug of ['north', 'northeast', 'southeast', 'south', 'southwest', 'northwest', 'vancouver', 'gorge', 'mt-hood', 'astoria', 'coast', 'wine-country', 'willamette-valley', 'central-oregon', 'southern-oregon', 'eastern-oregon', 'washington']) {
     await page.goto(`${SITE}/about/`); await page.goto(`${SITE}/map/#${slug}`); await page.waitForTimeout(900);
     const spots = await page.evaluate(() => { const m = document.getElementById('map').getBoundingClientRect(); const c = document.getElementById('card').getBoundingClientRect();
-      return [...document.querySelectorAll('.spot')].filter((e) => { const r = e.getBoundingClientRect(); return r.left > m.left && r.right < m.right && r.top > m.top && r.bottom < c.top; }).map((e) => { const s = getComputedStyle(e, '::before'); return { flag: s.backgroundImage.includes('portland-flag.svg'), color: s.backgroundColor, dot: s.width, tap: e.offsetWidth }; }); });
+      return [...document.querySelectorAll('.spot:not(.icon)')].filter((e) => { const r = e.getBoundingClientRect(); return r.left > m.left && r.right < m.right && r.top > m.top && r.bottom < c.top; }).map((e) => { const s = getComputedStyle(e, '::before'); return { flag: s.backgroundImage.includes('portland-flag.svg'), color: s.backgroundColor, dot: s.width, tap: e.offsetWidth }; }); });
     assert.ok(await page.evaluate(() => { const r = document.querySelector('.maplibregl-ctrl-attrib').getBoundingClientRect(); return r.height > 0 && r.bottom <= document.getElementById('card').getBoundingClientRect().top + 1; }), `map credit is covered for ${slug}`);
     assert.ok(spots.length, `no circles in view for ${slug}`);
     for (const s of spots) { assert.equal(s.dot, s.flag ? '20px' : '16px'); assert.equal(s.flag, s.color === 'rgb(4, 106, 56)'); assert.equal(s.tap, 32); }
@@ -505,6 +505,33 @@ await test('map circles: small, easy to tap, the city flag in Portland, one colo
   for (const slug of ['north', 'northeast', 'southeast', 'south', 'southwest', 'northwest']) assert.deepEqual([...seen.get(slug)], [green], slug);
   assert.equal(new Set(regions).size, 11);
   await page.goto(`${SITE}/about/`); await page.goto(`${SITE}/map/`); await page.waitForTimeout(900); await page.locator('#wide').click(); await page.waitForTimeout(900); await shot(page, 'circles-key');
+  await context.close();
+});
+
+await test('map icons: restaurants, Benson Bubblers and Portland Loos', async () => {
+  const { context, page } = await phone({ reducedMotion: 'reduce' });
+  await page.goto(`${SITE}/map/#southwest`); await page.waitForTimeout(900);
+  for (const n of ['restaurant', 'bubbler', 'loo']) assert.equal((await page.request.get(`${SITE}/icons/${n}.svg`)).status(), 200);
+  await page.getByText('copper is free drinking water').waitFor(); await shot(page, 'icons-southwest');
+  const pins = await page.locator('#map').evaluate((e) => JSON.parse(e.dataset.pins));
+  assert.equal(pins.filter((p) => p.kind === 'loo').length, 14); assert.equal(pins.filter((p) => p.kind === 'bubbler').length, 112);
+  assert.equal(pins.filter((p) => p.kind === 'restaurant').length > 80, true);
+  const loose = await page.locator('.crowd').evaluateAll((els) => els.filter((e) => /Bubbler,|Portland Loo/.test(e.ariaLabel)).length); assert.equal(loose, 0);
+  const few = await page.locator('.spot.bubbler').count(); assert.ok(few > 0);
+  await page.locator('.crowd[aria-label*="Pioneer Courthouse Square"]').click(); await page.waitForTimeout(700);
+  await shot(page, 'icons-close'); assert.ok(await page.locator('.spot.bubbler').count() > few, 'zooming in should bring out more bubblers');
+  for (const k of ['restaurant', 'bubbler', 'loo']) {
+    if (!(await page.locator(`.spot.${k}`).count())) continue;
+    const s = await page.locator(`.spot.${k}`).first().evaluate((e) => { const c = getComputedStyle(e, '::before'); return [c.backgroundImage.includes(`/icons/${e.classList[2]}.svg`) || c.backgroundImage, c.width, e.offsetWidth]; });
+    assert.deepEqual(s.slice(1), ['24px', 32], k);
+  }
+  for (const [k, text] of [['loo', 'Free public toilet'], ['bubbler', 'Free drinking water']]) {
+    if (k === 'loo') { await page.mouse.move(250, 560); await page.mouse.down(); await page.mouse.move(250, 280, { steps: 8 }); await page.waitForTimeout(200); await page.mouse.up(); await page.waitForTimeout(900); }
+    const near = await page.locator(`.spot.${k}`).evaluateAll((els) => { const m = document.getElementById('map').getBoundingClientRect(); const d = (e) => { const r = e.getBoundingClientRect(); return Math.hypot(r.x - m.x - m.width / 2, r.y - m.y - m.height / 2); }; return els.map(d).reduce((b, x, i, l) => (x < l[b] ? i : b), 0); });
+    const spot = page.locator(`.spot.${k}`).nth(near); await spot.click(); const pop = page.locator('.maplibregl-popup').last();
+    await pop.getByText(text).waitFor(); assert.match(await pop.getByRole('link', { name: 'Get directions' }).getAttribute('href'), /destination=45\.\d+,-122\.\d+/);
+    await page.waitForTimeout(300); await shot(page, `icons-popup-${k}`); await spot.click();
+  }
   await context.close();
 });
 
